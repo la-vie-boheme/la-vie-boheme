@@ -64,7 +64,6 @@
 .lvb-ico-onglet[aria-pressed="true"] {
   opacity: 1;
   color: var(--textColorAccent);
-  border-bottom-color: currentColor !important;
 }
 
 .lvb-ico-cherche {
