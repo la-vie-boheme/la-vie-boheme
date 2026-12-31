@@ -1774,3 +1774,8 @@ highlight {
   box-sizing: border-box;
   scroll-snap-align: start;
 }
+/* le cercle autour de la photo de profil : toujours rond */
+cadreinsta nostory {
+  height: auto !important;
+  aspect-ratio: 1;
+}
