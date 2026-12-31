@@ -1,0 +1,1232 @@
+/* ============================================================
+   LA VIE BOHÈME · TICKET AESTHETIC · ACCUEIL
+   Accueil, catégories, qui est en ligne, image à gauche des forums.
+   ============================================================ */
+
+/* PAGE PRINCIPALE, INDEX */
+
+
+/* CATEGORIES */
+
+.category {
+  margin-bottom: 56px;
+}
+
+
+body {
+  counter-reset: ticket;
+}
+
+.category {
+  counter-reset: seat;
+}
+
+.forum {
+  counter-increment: seat ticket;
+}
+
+.serial_l::before {
+  content: var(--seat, none);
+}
+
+.serial_r::before {
+  content: "n° 0" counter(ticket, decimal-leading-zero);
+}
+
+/* La phrase devant le titre : petites capitales fines */
+.forum_sub {
+  display: block;
+  max-width: 100%;
+  padding: 0 12px;
+  font-family: var(--fontAccent);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--textColor);
+  text-shadow: 0 0 14px rgba(0, 0, 0, .9), 0 0 4px rgba(0, 0, 0, .9);
+  width: 0;
+  min-width: 100%;
+}
+
+/* En mode sombre : blanc pur, avec un halo sombre pour bien ressortir du contour */
+html[data-color-scheme="dark"] .forum_sub{
+  color: #ffffff;
+  text-shadow:
+    0 0 1px #000000,
+    0 1px 3px #000000,
+    0 0 10px rgba(0, 0, 0, .95),
+    0 0 22px rgba(0, 0, 0, .9),
+    0 0 8px rgba(255, 255, 255, .18);
+}
+
+/* En mode clair : contour du titre plus pâle et halo de la couleur du fond autour de la phrase */
+html:not([data-color-scheme="dark"]) .forum_sub {
+  text-shadow: 0 0 2px var(--neutralDark), 0 0 4px var(--neutralDark), 0 0 8px var(--neutralDark), 0 0 14px var(--neutralDark);
+}
+
+
+.forum_sub::before {
+  content: var(--sub, none);
+}
+
+.forums {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--accentClr) 35%, transparent);
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+}
+
+.forum, .topicslist_row, .post_row, .lvb-pages-nav, .lvb-page {
+  --b: var(--accentClrDark);
+  --f: color-mix(in srgb, var(--accentClr) 45%, transparent);
+  --tk-frame: radial-gradient(circle at 0 0, #0000 16px, var(--b) 16px 18px, #0000 18px), radial-gradient(circle at 0 100%, #0000 16px, var(--b) 16px 18px, #0000 18px), radial-gradient(circle at 100% 0, #0000 16px, var(--b) 16px 18px, #0000 18px), radial-gradient(circle at 100% 100%, #0000 16px, var(--b) 16px 18px, #0000 18px), radial-gradient(circle at -8px -8px, #0000 24px, var(--f) 24px 25px, #0000 25px) left 8px top 8px/16px 16px no-repeat, radial-gradient(circle at -8px calc(100% + 8px), #0000 24px, var(--f) 24px 25px, #0000 25px) left 8px bottom 8px/16px 16px no-repeat, radial-gradient(circle at calc(100% + 8px) -8px, #0000 24px, var(--f) 24px 25px, #0000 25px) right 8px top 8px/16px 16px no-repeat, radial-gradient(circle at calc(100% + 8px) calc(100% + 8px), #0000 24px, var(--f) 24px 25px, #0000 25px) right 8px bottom 8px/16px 16px no-repeat, linear-gradient(var(--f) 0 0) left 23px top 8px/calc(100% - 46px) 1px no-repeat, linear-gradient(var(--f) 0 0) left 23px bottom 8px/calc(100% - 46px) 1px no-repeat, linear-gradient(var(--f) 0 0) left 8px top 23px/1px calc(100% - 46px) no-repeat, linear-gradient(var(--f) 0 0) right 8px top 23px/1px calc(100% - 46px) no-repeat, var(--neutral);
+  position: relative;
+  display: flex;
+  min-height: 183px;
+  color: var(--textColor);
+}
+
+[data-color-scheme="dark"] :is(.forum, .topicslist_row, .post_row, .lvb-pages-nav, .lvb-page) {
+  --b: color-mix(in srgb, var(--accentClr) 45%, transparent);
+  --f: color-mix(in srgb, var(--accentClrDark) 38%, transparent);
+}
+
+.forum_main, .topicslist_main, .post_body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px 28px;
+  border: 2px solid var(--b);
+  border-right: none;
+  background: var(--tk-frame);
+  background-origin: border-box;
+  -webkit-mask: var(--tk-r);
+  mask: var(--tk-r);
+  -webkit-mask-composite: source-in, source-in, source-in, source-in, source-over, source-over, source-over, source-over;
+  mask-composite: intersect, intersect, intersect, intersect, add, add, add, add;
+}
+
+.forum_stub, .topicslist_stub, .post_profile {
+  flex: none;
+  width: 170px;
+  display: flex;
+  padding: 16px 18px;
+  border: 2px solid var(--b);
+  border-left: none;
+  background: var(--tk-frame);
+  background-origin: border-box;
+  -webkit-mask: var(--tk-l);
+  mask: var(--tk-l);
+  -webkit-mask-composite: source-in, source-in, source-in, source-in, source-over, source-over, source-over, source-over;
+  mask-composite: intersect, intersect, intersect, intersect, add, add, add, add;
+}
+
+.stub_in {
+  width: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.adm {
+  align-self: start;
+  font-family: var(--fontTitle);
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 4px;
+  white-space: nowrap;
+  color: var(--accentClrDark);
+}
+
+:is(.new, .forum_new, .cat_new, .forum:has(img[src*="unread"])) .neon {
+  text-shadow: 0 0 1px color-mix(in srgb, var(--accentClr) 50%, transparent), 0 0 6px color-mix(in srgb, var(--accentClr) 45%, transparent), 0 0 12px color-mix(in srgb, var(--glow) 50%, transparent);
+}
+
+[data-color-scheme="dark"] :is(.new, .forum_new, .cat_new, .forum:has(img[src*="unread"])) .neon {
+  text-shadow: 0 0 1px var(--nav), 0 0 4px var(--glow), 0 0 9px var(--accentClr), 0 0 16px var(--accentClr);
+}
+
+.ticket_serial {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--accentClrDark);
+}
+
+.indic, .ticket_new {
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--soft);
+  color: var(--accentClrDark);
+}
+
+.indic {
+  margin-right: 6px;
+}
+
+.ticket_new {
+  display: none;
+}
+
+:is(.new, .forum_new, .cat_new, .forum:has(img[src*="unread"])) .ticket_new {
+  display: inline-block;
+}
+
+.forum-img {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+a.forumtitle, .topictitle {
+  font-family: var(--fontTitle);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 2px;
+  line-height: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+
+.forum_desc {
+  font-size: 13px;
+  line-height: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.forum_details, .topic_details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px 12px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--f);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+
+.forum_lastpost {
+  --i-quote: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4-4 5'/%3E%3Cpath d='M19 11h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4-4 5'/%3E%3C/svg%3E");
+  --i-date: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='4' y='5' width='16' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M4 11h16'/%3E%3C/svg%3E");
+  --i-name: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2'/%3E%3C/svg%3E");
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  color: var(--textColor);
+}
+
+.lastpost_link {
+  --i: var(--i-quote);
+  grid-column: 1;
+  justify-self: start;
+  max-width: 100%;
+  font-style: italic;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--textColor);
+}
+
+.forum_lastdate {
+  --i: var(--i-date);
+  grid-column: 2;
+}
+
+.forum_lastwho {
+  --i: var(--i-name);
+  grid-column: 3;
+  justify-self: end;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lastpost_link::before, .forum_lastdate::before, .forum_lastwho::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 5px;
+  vertical-align: -2px;
+  background: var(--accent2);
+  -webkit-mask: var(--i) center / contain no-repeat;
+  mask: var(--i) center / contain no-repeat;
+}
+
+.lastpost_link:empty, .forum_lastwho br, .forum_lastwho .last-post-icon {
+  display: none;
+}
+
+.forum_lastwho:not(:has(span, strong))::before {
+  content: none;
+}
+
+.forum_lastwho :is(a, span, strong) {
+  font-weight: 500;
+  color: var(--accentClrDark) !important;
+}
+
+.forum_avatar, .topicslist-avatar-lastpost {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 5px;
+  box-shadow: 0 0 0 2px var(--neutral), 0 0 0 3px var(--f);
+}
+
+.forum_avatar img, .topicslist-avatar-lastpost img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 5px;
+  filter: grayscale(100%);
+  transition: filter .5s ease;
+}
+
+.forum_avatar img:hover, .topicslist-avatar-lastpost img:hover {
+  filter: grayscale(0%);
+}
+
+.forum_stats {
+  align-self: end;
+  font-size: 11px;
+  line-height: 14px;
+  text-transform: uppercase;
+  color: var(--accent2Dark);
+}
+
+/* QUI EST EN LIGNE */
+
+.qeel {
+  background: var(--neutralDark);
+  border-radius: 5px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 30% 40% 30%;
+  grid-gap: 1px;
+  margin-bottom: 10px;
+}
+
+.qeel>div {
+  background: var(--neutral);
+  padding: 15px 10px;
+}
+
+.qeel-left {
+  border-radius: 5px 0 0 5px;
+}
+
+#last_user {
+  display: flex;
+  align-items: center;
+}
+
+#lastuser_avatar img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 5px;
+  margin-right: 10px;
+}
+
+a.groups {
+  display: block;
+  background: var(--neutralDark);
+  border-radius: 5px;
+  text-align: center;
+  padding: 2px 0;
+  margin-bottom: 5px;
+  opacity: 1;
+}
+
+a.groups:hover {
+  opacity: 0.7;
+}
+
+a.groups:last-child {
+  margin-bottom: 0;
+}
+
+#online_users {
+  height: 95px;
+  overflow: auto;
+}
+
+#online_users br {
+  display: none;
+}
+
+.credits {
+  font-size: var(--little-size);
+  border: var(--border);
+  border-radius: 5px;
+  padding: 5px;
+  margin-top: 5px;
+}
+
+.qeel-right {
+  border-radius: 0 5px 5px 0;
+  text-align: justify;
+}
+
+/* ===================================================== */
+/* ===== IMAGE À GAUCHE DE CHAQUE FORUM (accueil + sous-forums) ===== */
+/* ===================================================== */
+
+/* l'image s'ajoute dans Panneau d'admin > Général > Catégories et forums, */
+/* en modifiant chaque forum (champ « Adresse de l'image ») */
+/* taille idéale : environ 110 x 165 px, en portrait */
+
+
+/* place pour l'image à gauche du billet */
+
+.forum.row .forum_main {
+  position: relative;
+  padding-left: 148px !important;
+}
+
+
+/* l'image se glisse dans le cadre intérieur du billet, */
+/* avec les mêmes coins creusés */
+
+.forum.row .forum_main .forum-img,
+.forum.row .forum_main .forum_desc > img:first-child {
+  position: absolute !important;
+  left: 7px !important;
+  top: 7px !important;
+  width: 110px !important;
+  height: calc(100% - 14px) !important;
+  margin: 0;
+  opacity: 1 !important;
+  clip: auto !important;
+  clip-path: none !important;
+  box-sizing: border-box;
+  object-fit: cover;
+  object-position: center;
+  border: none !important;
+  border-right: 1px solid var(--f) !important; /* simple bordure fine au bord droit de l'image, comme le trait intérieur du billet */
+  border-radius: 0 !important;
+  -webkit-mask:
+    radial-gradient(circle 25px at -9px -9px, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 25px at -9px calc(100% + 9px), #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 25px at -9px -9px, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 25px at -9px calc(100% + 9px), #0000 98%, #000) bottom / 100% 51% no-repeat;
+  filter: grayscale(100%);
+  transition: filter .5s ease;
+}
+
+
+/* en couleur au survol du billet, comme l'avatar du talon */
+
+.forum.row:hover .forum_main .forum-img,
+.forum.row:focus-within .forum_main .forum-img,
+.forum.row:hover .forum_main .forum_desc > img:first-child,
+.forum.row:focus-within .forum_main .forum_desc > img:first-child {
+  filter: grayscale(0%);
+}
+
+
+/* l'image ajoutée dans « Adresse de l'image » (admin du forum) : ForumActif la met dans la description, on la replace dans le cadre */
+.forum.row .forum_desc > img:first-child {
+  float: none !important;
+  max-width: none;
+}
+
+.forum.row .forum_content:has(.forum_desc > img:first-child) .forum-img {
+  display: none;
+}
+
+/* forum sans image : un cadre rayé discret à la place de l'icône par défaut */
+
+.forum.row .forum-img[src*="i/fa/modernbb/forum"] {
+  object-position: -9999px 0;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, var(--accentClr) 12%, transparent) 8px 9px),
+    var(--neutralDark);
+}
+
+
+/* petits écrans : l'image passe au-dessus du texte */
+
+@media (max-width: 640px) {
+  .forum.row .forum_main {
+    padding-left: 28px !important;
+    padding-top: 112px !important;
+  }
+
+  .forum.row .forum_main .forum-img,
+.forum.row .forum_main .forum_desc > img:first-child {
+    width: calc(100% - 18px) !important;
+    height: 90px !important;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forum.row .forum_main .forum-img,
+.forum.row .forum_main .forum_desc > img:first-child {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   (seulement sur l'accueil : classe lvb-index)
+   ------------------------------------------------------------ */
+
+html.lvb-index .lvb-still .slide:first-child {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.lvb-index .slide:first-child {
+    opacity: 1;
+  }
+
+}
+
+html.lvb-index .theatre {
+  display: flex;
+  flex-direction: column;
+  height: var(--hdr);
+  background: rgba(var(--band), .55);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+html.lvb-index .chart {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.3fr 1.5fr 1.5fr 1.3fr;
+  grid-template-rows: minmax(0, 1fr) 196px;
+  grid-template-areas: "boxL orch orch boxR" "boxL mezzL mezzR boxR";
+  gap: 12px;
+  padding: 14px;
+}
+
+html.lvb-index .boxL {
+  grid-area: boxL;
+}
+
+html.lvb-index .boxR {
+  grid-area: boxR;
+}
+
+html.lvb-index .orch {
+  grid-area: orch;
+}
+
+html.lvb-index .mezzL {
+  grid-area: mezzL;
+}
+
+html.lvb-index .mezzR {
+  grid-area: mezzR;
+}
+
+html.lvb-index .seat {
+  --fc: color-mix(in srgb, var(--accentClr) 60%, transparent);
+  --fc2: color-mix(in srgb, var(--accentClr) 38%, transparent);
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 22px;
+  background: radial-gradient(circle at 0 0, #0000 15px, var(--fc) 15px 16.5px, #0000 16.5px) left top/17px 17px no-repeat, radial-gradient(circle at 100% 0, #0000 15px, var(--fc) 15px 16.5px, #0000 16.5px) right top/17px 17px no-repeat, radial-gradient(circle at 0 100%, #0000 15px, var(--fc) 15px 16.5px, #0000 16.5px) left bottom/17px 17px no-repeat, radial-gradient(circle at 100% 100%, #0000 15px, var(--fc) 15px 16.5px, #0000 16.5px) right bottom/17px 17px no-repeat, linear-gradient(var(--fc) 0 0) left 16px top 0/calc(100% - 32px) 1.5px no-repeat, linear-gradient(var(--fc) 0 0) left 16px bottom 0/calc(100% - 32px) 1.5px no-repeat, linear-gradient(var(--fc) 0 0) left 0 top 16px/1.5px calc(100% - 32px) no-repeat, linear-gradient(var(--fc) 0 0) right 0 top 16px/1.5px calc(100% - 32px) no-repeat, radial-gradient(circle at -6px -6px, #0000 21.5px, var(--fc2) 21.5px 22.5px, #0000 22.5px) left 6px top 6px/16px 16px no-repeat, radial-gradient(circle at calc(100% + 6px) -6px, #0000 21.5px, var(--fc2) 21.5px 22.5px, #0000 22.5px) right 6px top 6px/16px 16px no-repeat, radial-gradient(circle at -6px calc(100% + 6px), #0000 21.5px, var(--fc2) 21.5px 22.5px, #0000 22.5px) left 6px bottom 6px/16px 16px no-repeat, radial-gradient(circle at calc(100% + 6px) calc(100% + 6px), #0000 21.5px, var(--fc2) 21.5px 22.5px, #0000 22.5px) right 6px bottom 6px/16px 16px no-repeat, linear-gradient(var(--fc2) 0 0) left 22px top 6px/calc(100% - 44px) 1px no-repeat, linear-gradient(var(--fc2) 0 0) left 22px bottom 6px/calc(100% - 44px) 1px no-repeat, linear-gradient(var(--fc2) 0 0) left 6px top 22px/1px calc(100% - 44px) no-repeat, linear-gradient(var(--fc2) 0 0) right 6px top 22px/1px calc(100% - 44px) no-repeat;
+}
+
+html.lvb-index .boxL,
+html.lvb-index .boxR,
+html.lvb-index .orch {
+  contain: size;
+  align-self: stretch;
+}
+
+html.lvb-index .mezzL,
+html.lvb-index .mezzR {
+  padding: 16px 22px;
+  gap: 8px;
+}
+
+html.lvb-index .boxL {
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 26px 26px 22px;
+}
+
+html.lvb-index .leaders {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+  align-content: center;
+}
+
+html.lvb-index .lead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  color: var(--textColor);
+}
+
+html.lvb-index .lic {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--accentClr);
+}
+
+html.lvb-index .lic svg {
+  width: 14px;
+  height: 14px;
+}
+
+html.lvb-index .lk {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+html.lvb-index .ldots {
+  flex: 1;
+  min-width: 10px;
+  border-bottom: 1px dotted var(--line);
+  transform: translateY(3px);
+}
+
+html.lvb-index .lv {
+  font-size: 12px;
+  font-style: italic;
+  white-space: nowrap;
+  color: var(--accentClrDark);
+}
+
+html.lvb-index .lead:hover .lic {
+  background: var(--soft);
+  border-color: var(--accentClr);
+}
+
+html.lvb-index .lead:hover :is(.lv,
+html.lvb-index .lk) {
+  color: var(--accentClrDark);
+}
+
+html.lvb-index .lsep {
+  height: 1px;
+  margin: 4px 18%;
+  background: var(--line);
+}
+
+html.lvb-index .qwrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 36px;
+}
+
+html.lvb-index .qcenter {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+html.lvb-index .big {
+  margin: 0;
+  font-size: clamp(34px, 4.2vw, 54px);
+  letter-spacing: 5px;
+  line-height: 1.15;
+  text-wrap: balance;
+  text-align: center;
+}
+
+html.lvb-index .oquote {
+  margin: 4px 0 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+html.lvb-index .oq {
+  font-size: 17px;
+  letter-spacing: 2px;
+  font-style: italic;
+  color: var(--ink);
+}
+
+html.lvb-index .oqsrc {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accentClrDark);
+}
+
+html.lvb-index .season {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+html.lvb-index .smc2 {
+  font-variant: small-caps;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+html.lvb-index .syear {
+  font-size: 17px;
+  letter-spacing: 3px;
+  color: var(--ink);
+}
+
+html.lvb-index .shows {
+  position: relative;
+  width: 80%;
+  height: 110px;
+}
+
+html.lvb-index .slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  animation: showfade 20s infinite;
+}
+
+html.lvb-index .slide span {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 14px 18px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  font-size: 11px;
+  font-style: italic;
+  text-align: center;
+  color: var(--accentClrDark);
+}
+
+html.lvb-index .pblock {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+
+html.lvb-index .pmasks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+html.lvb-index .pmask {
+  --maskfill: color-mix(in srgb, var(--accentClr) 10%, transparent);
+  color: var(--accentClr);
+  transition: color .3s, transform .3s;
+}
+
+html.lvb-index .pmask:hover {
+  --maskfill: color-mix(in srgb, var(--accentClr) 25%, transparent);
+  color: var(--accentClrDark);
+  transform: translateY(-2px);
+}
+
+html.lvb-index .plinks {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: .5px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--accent2Dark);
+}
+
+html.lvb-index .plinks a {
+  font-weight: 400;
+  color: inherit;
+}
+
+html.lvb-index .mezzR {
+  container-type: inline-size;
+}
+
+@container (max-width: 345px) {
+  html.lvb-index .plinks {
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+
+  html.lvb-index .plinks span {
+    display: none;
+  }
+
+}
+
+@container (max-width: 300px) {
+  html.lvb-index .pmasks {
+    gap: 8px;
+  }
+
+  html.lvb-index .pmask svg {
+    width: 24px;
+    height: 21px;
+  }
+
+  html.lvb-index .tsrow {
+    gap: 14px;
+  }
+
+}
+
+html.lvb-index .tsblock {
+  position: relative;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+html.lvb-index .tsblock::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 1px;
+  background: color-mix(in srgb, var(--accentClr) 55%, transparent);
+}
+
+html.lvb-index .tsrow {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+}
+
+html.lvb-index .tsk {
+  display: grid;
+  color: var(--accent2Dark);
+  transition: color .3s, transform .3s;
+}
+
+html.lvb-index .tsk:hover {
+  color: var(--accentClr);
+  transform: translateY(-2px);
+}
+
+html.lvb-index .scn-chart {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 26px;
+  padding: 0 8px;
+}
+
+html.lvb-index .grp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+html.lvb-index .grp:first-child {
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+}
+
+html.lvb-index .gh {
+  display: flex;
+  justify-content: center;
+}
+
+html.lvb-index .cast {
+  width: 100%;
+  display: grid;
+  gap: 5px;
+}
+
+html.lvb-index .grp:first-child .cast {
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 8px;
+  scrollbar-color: var(--accentClr) var(--soft);
+}
+
+html.lvb-index .cast a {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 9px;
+  align-items: center;
+  font-weight: 400;
+  color: var(--textColor);
+}
+
+html.lvb-index .cic {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accentClr);
+}
+
+html.lvb-index .cic.plus {
+  border-style: dashed;
+}
+
+html.lvb-index .cast a:hover .cic {
+  background: var(--soft);
+}
+
+html.lvb-index .ctx2 {
+  display: grid;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.lvb-index .tony .ctx2 {
+  white-space: normal;
+  overflow: visible;
+}
+
+html.lvb-index .ctx2 b {
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent2Dark);
+}
+
+html.lvb-index .cast a:hover .ctx2 {
+  color: var(--accentClrDark);
+}
+
+@media (min-width: 1001px) and (max-width: 1200px) {
+  html.lvb-index .boxL {
+    padding: 26px 14px 22px;
+  }
+
+  html.lvb-index .boxR {
+    padding: 22px 12px;
+  }
+
+  html.lvb-index .lk {
+    letter-spacing: 1px;
+  }
+
+  html.lvb-index .ldots {
+    min-width: 4px;
+  }
+
+  html.lvb-index .ctx2 {
+    white-space: normal;
+  }
+
+}
+
+@media (max-width: 1000px) {
+  html.lvb-index .theatre {
+    height: auto;
+  }
+
+  html.lvb-index .chart {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "orch orch" "boxL boxR" "mezzL mezzR";
+  }
+
+  html.lvb-index .boxL,
+  html.lvb-index .boxR,
+  html.lvb-index .orch {
+    contain: none;
+  }
+
+  html.lvb-index .orch {
+    min-height: 170px;
+  }
+
+  html.lvb-index .scn-chart {
+    height: auto;
+  }
+
+}
+
+
+/* ------------------------------------------------------------
+   qui est en ligne (seulement sur l'accueil)
+   ------------------------------------------------------------ */
+
+html.lvb-index .lvb-qeel {
+  margin-top: 48px;
+  margin-bottom: 56px;
+}
+
+html.lvb-index .lvb-qeel .cate_head {
+  margin-bottom: 18px;
+}
+
+/* Le cadre, comme les boîtes de l'en-tête */
+html.lvb-index .lvb-salle {
+  --c1: color-mix(in srgb, var(--accentClr) 60%, transparent);
+  --c2: color-mix(in srgb, var(--accentClr) 38%, transparent);
+  padding: 28px 34px 24px;
+  background: radial-gradient(circle at 0 0, #0000 15px, var(--c1) 15px 16.5px, #0000 16.5px) 0 0 / 17px 17px no-repeat, radial-gradient(circle at 100% 0, #0000 15px, var(--c1) 15px 16.5px, #0000 16.5px) 100% 0 / 17px 17px no-repeat, radial-gradient(circle at 0 100%, #0000 15px, var(--c1) 15px 16.5px, #0000 16.5px) 0 100% / 17px 17px no-repeat, radial-gradient(circle at 100% 100%, #0000 15px, var(--c1) 15px 16.5px, #0000 16.5px) 100% 100% / 17px 17px no-repeat, linear-gradient(var(--c1), var(--c1)) 16px 0 / calc(100% - 32px) 1.5px no-repeat, linear-gradient(var(--c1), var(--c1)) 16px 100% / calc(100% - 32px) 1.5px no-repeat, linear-gradient(var(--c1), var(--c1)) 0 16px / 1.5px calc(100% - 32px) no-repeat, linear-gradient(var(--c1), var(--c1)) 100% 16px / 1.5px calc(100% - 32px) no-repeat, radial-gradient(circle at -6px -6px, #0000 21.5px, var(--c2) 21.5px 22.5px, #0000 22.5px) 6px 6px / 16px 16px no-repeat, radial-gradient(circle at calc(100% + 6px) -6px, #0000 21.5px, var(--c2) 21.5px 22.5px, #0000 22.5px) calc(100% - 6px) 6px / 16px 16px no-repeat, radial-gradient(circle at -6px calc(100% + 6px), #0000 21.5px, var(--c2) 21.5px 22.5px, #0000 22.5px) 6px calc(100% - 6px) / 16px 16px no-repeat, radial-gradient(circle at calc(100% + 6px) calc(100% + 6px), #0000 21.5px, var(--c2) 21.5px 22.5px, #0000 22.5px) calc(100% - 6px) calc(100% - 6px) / 16px 16px no-repeat, linear-gradient(var(--c2), var(--c2)) 22px 6px / calc(100% - 44px) 1px no-repeat, linear-gradient(var(--c2), var(--c2)) 22px calc(100% - 6px) / calc(100% - 44px) 1px no-repeat, linear-gradient(var(--c2), var(--c2)) 6px 22px / 1px calc(100% - 44px) no-repeat, linear-gradient(var(--c2), var(--c2)) calc(100% - 6px) 22px / 1px calc(100% - 44px) no-repeat;
+}
+
+/* Les trois sections */
+html.lvb-index .lvb-trois {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 1px 300px;
+  gap: 0 30px;
+}
+
+html.lvb-index .lvb-sep {
+  margin: 4px 0;
+  background: color-mix(in srgb, var(--accentClr) 45%, transparent);
+}
+
+html.lvb-index .lvb-titre-section {
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accentClrDark);
+}
+
+html.lvb-index .lvb-liste {
+  max-height: 190px;
+  overflow-y: auto;
+  margin: 0;
+  padding-right: 8px;
+  font-size: 13.5px;
+  line-height: 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accentClr) transparent;
+}
+
+html.lvb-index .lvb-liste a :is(span,
+html.lvb-index strong) {
+  font-weight: 500;
+}
+
+html.lvb-index .lvb-liste:focus-visible {
+  outline: 1px solid var(--accentClrDark);
+  outline-offset: 2px;
+}
+
+/* Le dernier inscrit */
+html.lvb-index .lvb-arrivant {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+html.lvb-index .lvb-arrivant-img {
+  display: block;
+  width: 84px;
+  height: 84px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--neutralDark);
+  box-shadow: 0 0 0 2px var(--neutral), 0 0 0 3px color-mix(in srgb, var(--accentClrDark) 38%, transparent);
+}
+
+html.lvb-index #lastuser_avatar.lvb-arrivant-img img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: filter .5s ease;
+}
+
+html.lvb-index #lastuser_avatar.lvb-arrivant-img:hover img {
+  filter: grayscale(0%);
+}
+
+html.lvb-index .lvb-arrivant-txt {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+html.lvb-index .lvb-arrivant-txt .lvb-titre-section {
+  margin: 0;
+}
+
+html.lvb-index .lvb-arrivant-nom {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Les lignes avec pointillés, comme « in this theatre » */
+html.lvb-index .lvb-lignes {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html.lvb-index .lvb-ligne {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+}
+
+html.lvb-index .lvb-ic {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accentClr) 45%, transparent);
+  border-radius: 5px;
+  color: var(--accentClr);
+}
+
+html.lvb-index .lvb-ic svg {
+  width: 15px;
+  height: 15px;
+}
+
+html.lvb-index .lvb-nom-ligne {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--textColor);
+}
+
+html.lvb-index .lvb-points {
+  flex: 1;
+  min-width: 10px;
+  height: 1px;
+  border-bottom: 1px dotted color-mix(in srgb, var(--accentClr) 45%, transparent);
+}
+
+html.lvb-index .lvb-valeur {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--accentClrDark);
+}
+
+/* Les groupes */
+html.lvb-index .lvb-groupes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  margin: 22px 0 0;
+  padding: 18px 0 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--accentClr) 30%, transparent);
+}
+
+html.lvb-index .lvb-groupe {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  color: var(--textColor);
+}
+
+html.lvb-index .lvb-groupe .lvb-ic {
+  color: var(--groupe);
+  border-color: var(--groupe);
+}
+
+html.lvb-index .lvb-groupe .lvb-nom-ligne {
+  letter-spacing: 1.5px;
+}
+
+html.lvb-index a.lvb-groupe:hover .lvb-nom-ligne {
+  color: var(--accentClrDark);
+}
+
+/* Petits écrans : tout s'empile */
+@media (max-width: 900px) {
+  html.lvb-index .lvb-trois {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  html.lvb-index .lvb-sep {
+    height: 1px;
+    margin: 0;
+  }
+
+}

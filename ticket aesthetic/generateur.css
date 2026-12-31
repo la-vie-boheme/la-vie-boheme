@@ -1,0 +1,134 @@
+/* ============================================================
+   LA VIE BOHÈME · TICKET AESTHETIC · GÉNÉRATEUR
+   Le générateur de message (présentation, options).
+   ============================================================ */
+
+/* Un seul message : présentation, options (au théâtre / au quotidien), générateurs.
+   Utilise les variables du forum : suit le thème clair/sombre et les saisons. */
+.rpg-boite {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.rpg-intro {
+  margin: 0 0 18px;
+  font-family: var(--font);
+  font-size: var(--normal-size);
+  line-height: 1.6;
+}
+
+/* Les options */
+.rpg-menu {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin: 0 0 6px;
+  padding-bottom: 14px;
+  border-bottom: var(--border);
+}
+
+.rpg-menu button {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px 6px;
+  border-bottom: 2px solid transparent;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--textColor);
+  opacity: .5;
+  cursor: pointer;
+}
+
+.rpg-menu button::before {
+  content: "\25C7";
+  font-size: 12px;
+}
+
+.rpg-menu button:hover {
+  opacity: .8;
+}
+
+.rpg-menu button[aria-selected="true"] {
+  opacity: 1;
+  color: var(--sauge);
+  border-bottom-color: currentColor;
+}
+
+.rpg-menu button[aria-selected="true"]::before {
+  content: "\25C6";
+}
+
+.rpg-menu button:focus-visible {
+  outline: 2px solid var(--textColorAccent);
+  outline-offset: 4px;
+}
+
+/* Un générateur */
+.rpg-gen {
+  padding: 18px 0 4px;
+  color: var(--textColor);
+  font-family: var(--font);
+  font-size: var(--normal-size);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.rpg-sur {
+  display: block;
+  font-family: var(--fontAccent);
+  font-size: var(--little-size);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--sauge);
+}
+
+.rpg-gen .rpg-titre {
+  margin: 4px 0 14px;
+  font-family: var(--fontTitle);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--textColorAccent);
+}
+
+.rpg-texte {
+  min-height: 4.8em;
+  margin: 0 0 16px;
+  font-family: var(--font);
+  font-size: var(--normal-size);
+  color: var(--textColorAccent);
+}
+
+.rpg-gen .rpg-bouton {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-block;
+  min-height: 40px;
+  padding: 9px 20px;
+  border: 1px solid var(--sauge);
+  border-radius: 5px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--sauge);
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.rpg-gen .rpg-bouton:hover {
+  background: var(--sauge);
+  color: var(--neutral);
+}
+
+.rpg-gen .rpg-bouton:focus-visible {
+  outline: 2px solid var(--textColorAccent);
+  outline-offset: 3px;
+}

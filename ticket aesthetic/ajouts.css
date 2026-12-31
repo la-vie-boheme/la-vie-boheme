@@ -1,0 +1,306 @@
+/* ============================================================
+   LA VIE BOHÈME · TICKET AESTHETIC · AJOUTS
+   Barre du haut, menu du pseudo et flèches (avec le template overall_header).
+   ============================================================ */
+
+/* BARRE DU HAUT, MENU DU PSEUDO ET FLÈCHES : dans le template overall_header (balise style dans le head) */
+/* Pseudos hors des messages : couleur lisible de la palette du groupe du membre (et non la couleur brute du groupe) */
+.lvb-nom,
+.lvb-nom strong {
+  color: var(--accentClrDark) !important;
+}
+
+/* Billets : liens des sous-forums retires (toujours accessibles depuis la page du forum) */
+.forum_details > .subforum {
+  display: none !important;
+}
+
+/* Billets sans message : la ligne du bas garde sa place, avec un petit texte.
+   Pour changer le texte, modifiez seulement la phrase entre guillemets ici : */
+:root {
+  --txtRelache: "ce soir : relâche";
+}
+
+.forum_details .forum_lastpost:not(:has(.lastpost_link)) {
+  min-height: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.forum_details .forum_lastpost:not(:has(.lastpost_link))::before {
+  content: var(--txtRelache);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--textColor);
+  opacity: .75;
+}
+
+/* RECHERCHE RAPIDE (clic sur "rechercher" dans la barre du haut) */
+.navbar li:has(.overview) {
+  position: relative;
+}
+
+.overview {
+  --fc: var(--accentClr);
+  position: absolute !important;
+  top: calc(100% + 14px) !important;
+  left: 0 !important;
+  right: auto !important;
+  width: min(340px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  margin: 0 !important;
+  padding: 18px 18px 14px;
+  border: 0;
+  border-radius: 0;
+  isolation: isolate;
+  background: none;
+  font: 400 13px/1.5 var(--font);
+  color: var(--textColor);
+  text-align: left;
+}
+
+.overview::before,
+.overview::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.overview::before {
+  inset: 0;
+  z-index: -1;
+  background: var(--neutral);
+  border: 1px solid color-mix(in srgb, var(--fc) 50%, transparent);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+.overview::after {
+  inset: 5px;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--fc) 25%, transparent);
+}
+
+.overview form {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.overview div {
+  margin: 0;
+}
+
+/* le champ et sa loupe */
+.overview .input-wrap {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid color-mix(in srgb, var(--fc) 55%, transparent);
+}
+
+.overview .inputbox {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  margin: 0;
+  padding: 0 4px;
+  border: 0 !important;
+  border-radius: 0;
+  background: none !important;
+  font: 400 14px var(--font);
+  color: var(--textColorAccent);
+}
+
+.overview .inputbox::placeholder {
+  color: var(--textColor);
+  opacity: .8;
+  font-style: italic;
+}
+
+.overview button[type="submit"] {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: none !important;
+  font-size: 18px;
+  color: var(--accentClr);
+  cursor: pointer;
+}
+
+.overview button[type="submit"]:hover {
+  color: var(--textColorAccent);
+}
+
+/* "resultats par" : messages / sujets */
+.overview .label-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  font-size: 11px;
+}
+
+.overview .label-group > span {
+  font: 500 10px/1.6 var(--font);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+
+.overview .label-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 11px/1.6 var(--font);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.overview .label-group input {
+  margin: 0;
+  accent-color: var(--accentClr);
+}
+
+/* recherche avancee : comme "repondre au sujet" */
+.overview a {
+  float: none;
+  justify-self: end;
+  padding: 3px 0 4px;
+  font: 600 11px/1.4 var(--font);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accentClr);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--accentClr) 55%, transparent);
+}
+
+.overview a:hover {
+  color: var(--textColorAccent);
+}
+
+/* lvb : notifications, les liens du bas comme les autres liens du forum */
+#notiffi_panel .notiffi_manage {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--accentClr) 30%, transparent);
+}
+
+#notiffi_panel .notiffi_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+#notiffi_panel .notiffi_see_all,
+#notiffi_panel .notiffi_actions button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 !important;
+  padding: 2px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none;
+  cursor: pointer;
+  font: 500 10.5px/1.6 var(--font);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--textColor);
+}
+
+#notiffi_panel .notiffi_see_all::before,
+#notiffi_panel .notiffi_actions button::before {
+  font-family: bootstrap-icons;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--accentClr);
+}
+
+#notiffi_panel .notiffi_see_all::before {
+  content: "\f18a";
+}
+
+#notiffi_mark_as_read::before {
+  content: "\f26f";
+}
+
+#notiffi_delete_all::before {
+  content: "\f5de";
+}
+
+#notiffi_panel .notiffi_see_all:hover,
+#notiffi_panel .notiffi_actions button:hover {
+  color: var(--accentClrDark);
+}
+
+#notiffi_panel .notiffi_see_all:focus-visible,
+#notiffi_panel .notiffi_actions button:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+}
+
+/* lvb : notifications sur grand écran (le panneau y fait 325px de large), « marquer comme lu » et « tout supprimer » côte à côte */
+@media (min-width: 1460px) {
+  #notiffi_panel .notiffi_actions {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+}
+
+/* lvb : fiches du staff, pas de grande icône en vue « messages » ni sur petit écran */
+.post_message [onglet] .lvb-fiche-icone {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .lvb-fiche-icone {
+    display: none;
+  }
+
+}
+
+/* lvb : liens avec icône, au survol une seule ligne sous l’icône et le texte */
+.links_bar a:not(.buttons):hover,
+.sort-btn:hover,
+.sort-btn[aria-expanded="true"] {
+  text-decoration: none !important;
+  box-shadow: inset 0 -1px 0 currentColor;
+}
+
+/* lvb : fiches en onglets, mêmes coins que les messages */
+:is(.lvb-pages-nav,
+.lvb-page)::before {
+  border: 2px solid var(--b) !important;
+  background: var(--tk-frame) !important;
+  background-origin: border-box !important;
+  -webkit-mask: var(--tk-r);
+  mask: var(--tk-r);
+  mask-composite: intersect, intersect, intersect, intersect, add, add, add, add;
+}
+
+:is(.lvb-pages-nav,
+.lvb-page)::after {
+  display: none;
+}
+
+/* ===== bouton mode clair / sombre : une seule icône, centrée ===== */
+.lvb-tools .lvb-tool.color-scheme-toggle {
+  place-items: center;
+  overflow: hidden;
+}
+
+[data-color-scheme="dark"] .color-scheme-toggle .icon.dark,
+html:not([data-color-scheme="dark"]) .color-scheme-toggle .icon.light {
+  display: none;
+}

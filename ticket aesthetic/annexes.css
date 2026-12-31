@@ -1,0 +1,360 @@
+/* ============================================================
+   LA VIE BOHÈME · TICKET AESTHETIC · PAGES ANNEXES
+   Envoi d'un message, recherche, connexion, éléments flottants, pied de page, petites fenêtres.
+   ============================================================ */
+
+/* PAGES ANNEXES */
+
+
+/* PAGE D’ENVOI D’UN MESSAGE */
+
+.message-edition {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+}
+
+#preview {
+  background: var(--neutral);
+  padding: 10px;
+  border: var(--border);
+  border-radius: 5px;
+}
+
+
+/* EDITION DE PROFIL */
+
+#tabs ul {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0 10px;
+}
+
+#tabs li {
+  padding: 5px 10px;
+  border: 1px solid transparent;
+}
+
+#tabs li.activetab {
+  background: var(--neutralDark);
+  border: var(--border);
+  border-radius: 5px;
+}
+
+#tabs li:hover {
+  background: var(--neutralDark);
+  border-radius: 5px;
+  border: var(--border);
+}
+
+div#tabs li:nth-child(5) {
+  display: none;
+}
+
+.profil_preferences dl, .profil_editavatar dl {
+  grid-template-columns: 40% auto;
+}
+
+.profil_preferences .italic {
+  font-size: var(--little-size);
+}
+
+#parent_editor_simple>#smiley-box {
+  float: left;
+}
+
+#parent_editor_simple #message-box {
+  margin-left: 240px;
+}
+
+#parent_editor_simple #message-box>br {
+  display: none;
+}
+
+#parent_editor_simple #message-box>#textarea_content {
+  width: 100% !important;
+}
+
+.panel.row2.sig {
+  text-align: center;
+  margin-top: 10px;
+}
+
+
+/* PAGES DE RECHERCHES */
+
+.post_search {
+  display: grid;
+  grid-template-columns: 200px auto;
+  border-radius: 5px;
+  margin: 10px 0;
+  background: var(--neutral);
+}
+
+.post_search>div {
+  padding: 10px;
+}
+
+.postsearch_infos {
+  border-right: var(--border);
+  font-size: var(--little-size);
+}
+
+
+/* PAGE DE CONNEXION */
+
+form[name="form_login"], form[name="form_login"]~.panel {
+  text-align: center;
+}
+
+form[name="form_login"] .content {
+  display: grid;
+  justify-content: center;
+  justify-items: center;
+}
+
+/* ELEMENTS FLOTTANTS */
+
+
+#find_username {
+  display: none;
+  position: fixed;
+  left: 50%;
+  width: 450px;
+  margin-left: -225px;
+  top: 50%;
+  margin-top: -125px;
+  background-color: var(--neutral);
+  padding: 10px;
+  border: var(--border);
+  border-radius: 5px;
+}
+
+/* PIED DE PAGE */
+
+.lvb-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 32px 20px;
+  text-align: center;
+  border-top: var(--border);
+}
+
+.lvb-foot-t {
+  font-family: var(--fontTitle);
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: var(--contrast);
+}
+
+.lvb-foot-s {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accentClrDark);
+}
+
+/* PETITES FENÊTRES */
+
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .bh {
+    gap: 6px;
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+}
+
+@media (max-width: 1000px) {
+  .topnav nav {
+    min-width: 0;
+  }
+  .marquee, .lvb-index .marquee {
+    position: static;
+    height: auto;
+    pointer-events: auto;
+  }
+  .band, .band * {
+    animation: none !important;
+  }
+  .band, .lvb-index .band {
+    --blk: auto;
+    height: auto;
+    grid-template-rows: auto;
+    overflow: visible;
+    padding: 14px 0;
+  }
+  .band .stf, .nwsw {
+    grid-template-rows: auto auto;
+  }
+  .stbody, .nws {
+    height: auto;
+    overflow: visible;
+  }
+  .stbtn {
+    height: 30px;
+  }
+  .stcard {
+    width: auto;
+  }
+  .post_stub {
+    top: 16px;
+  }
+  #main-content :is(a, button, input, textarea, [tabindex]), .post_row, .chart a {
+    scroll-margin-top: 16px;
+  }
+
+}
+
+/* ------------------------------------------------------------
+   connexion
+   ------------------------------------------------------------ */
+
+/* Il y a peu de chances que vous deviez toucher cette partie du CSS */
+/* BALISES GENERALES -*/
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 220px auto;
+  grid-gap: 15px;
+}
+
+dd {
+  margin: 0;
+}
+
+dt {
+  margin: 0;
+}
+
+dt label {
+  font-weight: bold;
+}
+
+button,
+input {
+  border: none;
+}
+
+button,
+select,
+input {
+  font-family: var(--font);
+  cursor: pointer;
+}
+
+input:is([type="text"],
+[type="passeword"]) {
+  cursor: text;
+}
+
+/* STRUCTURE DE LA PAGE DE CONNEXION */
+.fld_connexion dl {
+  display: grid;
+  rid-row-gap: 15px;
+  grid-template-columns: 150px auto;
+}
+
+.fld_connexion dl:nth-of-type(2) dd:last-of-type {
+  grid-column: 1 / span 2;
+}
+
+.fld_connexion dl:nth-of-type(3) {
+  margin: 0;
+}
+
+.fld_connexion dl:nth-of-type(n+3) {
+  display: block;
+}
+
+.invisible {
+  display: none;
+  visibility: hidden;
+}
+
+.visible {
+  display: block;
+  visibility: visible;
+}
+
+/* Indicateur complexité du mot de passe */
+#cont_pwd {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin-left: 5px;
+}
+
+.pwd_img {
+  padding: 2px 6px;
+  display: none;
+  border-radius: 3px;
+}
+
+#pwd_good {
+  background-color: #4CAF50;
+  color: #FFF;
+}
+
+#pwd_middle {
+  background-color: #FFCC00;
+  color: #000;
+}
+
+#pwd_bad {
+  background-color: #F04040;
+  color: #FFF;
+}
+
+/* POUBELLE DE FORUMACTIF */
+#p0 {
+  display: none;
+}
+
+#find_username br,
+#users_here br,
+#main-content > p,
+.adminlink br,
+.corners-top,
+.corners-bottom {
+  display: none;
+}
+
+#find_username .panel {
+  border: none;
+  margin: 0;
+}
+
+.adminlink {
+  clear: both;
+}
+
+#cp-main#cp-main#cp-main,
+table,
+.quickreply div#textarea_content {
+  width: 100% !important;
+}
+
+.panel .panel {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+.social_btn {
+  display: none;
+}

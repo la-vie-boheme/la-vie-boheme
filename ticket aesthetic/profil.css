@@ -1,0 +1,744 @@
+/* ============================================================
+   LA VIE BOHÈME · TICKET AESTHETIC · PROFIL
+   Le profil public (seulement sur les profils : classe lvb-pprofil).
+   ============================================================ */
+
+/* ================================================================
+   LA VIE BOHÈME · profil public (template profile_view_body)
+   Structure et classes : celles du Blank Theme de Kim-Bnx
+   (container, page-title, user_profile, profile_avatar, profile_infos,
+   profile_contact, profile_content, profile_field, profile_admin).
+   Un seul ajout dans le code : le bloc des récompenses (Blank ne l'a pas).
+   Le script « profil public : sections et icônes » range les champs
+   en sections et ajoute les icônes et les pointillés.
+   ================================================================ */
+/* Le nom, en grandes lettres en contour comme les titres du forum */
+html.lvb-pprofil #wombat > .page-title {
+  --titleClr: color-mix(in srgb, var(--accentClr) 65%, #000000);
+  margin: 10px 0 24px;
+  padding: 0 0 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--accentClr) 35%, transparent);
+  font-family: var(--fontTitle);
+  font-weight: 400;
+  font-size: clamp(26px, 6vw, 64px);
+  line-height: 1;
+  letter-spacing: clamp(2px, .6vw, 9px);
+  text-align: center;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--titleClr) 60%, transparent);
+}
+
+html.lvb-pprofil #wombat > .page-title,
+html.lvb-pprofil #wombat > .page-title * {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+html.lvb-pprofil:not([data-color-scheme="dark"]) #wombat > .page-title {
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accentClr) 45%, transparent);
+}
+
+/* Le billet : talon à gauche, le reste à droite, le cadre aux coins découpés */
+html.lvb-pprofil #wombat .user_profile {
+  --fc: color-mix(in srgb, var(--accentClr) 60%, transparent);
+  --fc2: color-mix(in srgb, var(--accentClr) 38%, transparent);
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 0 28px;
+  margin: 0 0 20px;
+  padding: 30px 22px 30px 30px;
+  background: radial-gradient(circle at 0 0, #0000 15px, var(--fc) 15px 16.5px, #0000 16.5px) left top/17px 17px no-repeat, radial-gradient(circle at 100% 0, #0000 15px, var(--fc) 15px 16.5px, #0000 16.5px) right top/17px 17px no-repeat, radial-gradient(circle at 0 100%, #0000 15px, var(--fc) 15px 16.5px, #0000 16.5px) left bottom/17px 17px no-repeat, radial-gradient(circle at 100% 100%, #0000 15px, var(--fc) 15px 16.5px, #0000 16.5px) right bottom/17px 17px no-repeat, linear-gradient(var(--fc) 0 0) left 16px top 0/calc(100% - 32px) 1.5px no-repeat, linear-gradient(var(--fc) 0 0) left 16px bottom 0/calc(100% - 32px) 1.5px no-repeat, linear-gradient(var(--fc) 0 0) left 0 top 16px/1.5px calc(100% - 32px) no-repeat, linear-gradient(var(--fc) 0 0) right 0 top 16px/1.5px calc(100% - 32px) no-repeat, radial-gradient(circle at -6px -6px, #0000 21.5px, var(--fc2) 21.5px 22.5px, #0000 22.5px) left 6px top 6px/16px 16px no-repeat, radial-gradient(circle at calc(100% + 6px) -6px, #0000 21.5px, var(--fc2) 21.5px 22.5px, #0000 22.5px) right 6px top 6px/16px 16px no-repeat, radial-gradient(circle at -6px calc(100% + 6px), #0000 21.5px, var(--fc2) 21.5px 22.5px, #0000 22.5px) left 6px bottom 6px/16px 16px no-repeat, radial-gradient(circle at calc(100% + 6px) calc(100% + 6px), #0000 21.5px, var(--fc2) 21.5px 22.5px, #0000 22.5px) right 6px bottom 6px/16px 16px no-repeat, linear-gradient(var(--fc2) 0 0) left 22px top 6px/calc(100% - 44px) 1px no-repeat, linear-gradient(var(--fc2) 0 0) left 22px bottom 6px/calc(100% - 44px) 1px no-repeat, linear-gradient(var(--fc2) 0 0) left 6px top 22px/1px calc(100% - 44px) no-repeat, linear-gradient(var(--fc2) 0 0) right 6px top 22px/1px calc(100% - 44px) no-repeat;
+}
+
+/* L'avatar, seul, avec le rang dessus comme à côté des messages */
+html.lvb-pprofil #wombat .user_profile > .profile_avatar {
+  width: 170px;
+  margin: 0;
+  align-self: start;
+}
+
+html.lvb-pprofil #wombat .lvb-pp-av {
+  position: relative;
+  width: 170px;
+  height: auto;
+  align-self: start;
+  border-radius: 5px;
+  box-shadow: 0 0 0 2px var(--neutral), 0 0 0 3px var(--fc);
+}
+
+html.lvb-pprofil #wombat .lvb-pp-av > img {
+  display: block;
+  width: 170px;
+  height: auto;
+  border-radius: 5px;
+  filter: grayscale(100%);
+  transition: filter .5s;
+}
+
+html.lvb-pprofil #wombat .lvb-pp-av > img:hover {
+  filter: grayscale(0%);
+}
+
+html.lvb-pprofil #wombat .lvb-pp-rang {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 22px 6px 8px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .75));
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+html.lvb-pprofil #wombat .lvb-pp-rang:has(img) {
+  font-size: 0;
+}
+
+html.lvb-pprofil #wombat .lvb-pp-rang img {
+  display: block;
+  max-width: 85%;
+  max-height: 46px;
+  height: auto;
+}
+
+html.lvb-pprofil #wombat .lvb-pp-rang br {
+  display: none;
+}
+
+/* La petite ligne sous le nom : en ligne · dernière visite · inscription · messages · net worth, puis les liens */
+html.lvb-pprofil #wombat .lvb-pp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 0;
+  margin: -12px 0 22px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--textColor) 80%, transparent);
+}
+
+html.lvb-pprofil #wombat .lvb-pp-meta > span + span::before {
+  content: "·" / "";
+  margin: 0 12px;
+  color: var(--accent2);
+}
+
+html.lvb-pprofil #wombat .lvb-pp-meta .lvb-en-ligne {
+  color: var(--accentClrDark);
+}
+
+html.lvb-pprofil #wombat .lvb-pp-meta a {
+  color: var(--accentClrDark);
+}
+
+html.lvb-pprofil #wombat .lvb-pp-corps .profile_contact.lvb-pp-liens {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 12px;
+  width: auto;
+  margin: 4px 0 0 !important;
+  padding: 12px 0 0 !important;
+  border-top: 1px dotted var(--line, currentColor) !important;
+}
+
+html.lvb-pprofil #wombat .lvb-pp-liens .lvb-lien i {
+  font-size: 15px;
+}
+
+html.lvb-pprofil #wombat .lvb-pp-liens .lvb-lien:hover {
+  box-shadow: none;
+}
+
+html.lvb-pprofil #wombat .lvb-pp-liens .lvb-lien:hover i {
+  color: var(--accentClrDark);
+}
+
+/* Les sections, à droite */
+html.lvb-pprofil #wombat .profile_infos.lvb-pp-corps {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+  min-width: 0;
+  max-height: 560px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 12px 0 0;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accentClr) 50%, transparent) transparent;
+}
+
+html.lvb-pprofil #wombat .profile_infos.lvb-pp-corps:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 4px;
+}
+
+html.lvb-pprofil #wombat .profile_infos.lvb-pp-corps > :not(.lvb-pp-section) {
+  display: none;
+}
+
+html.lvb-pprofil .lvb-pp-section {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+html.lvb-pprofil .lvb-pp-titre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font: 400 14px var(--fontTitle);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+html.lvb-pprofil .lvb-pp-titre::before,
+html.lvb-pprofil .lvb-pp-titre::after {
+  content: "★";
+  font-size: 10px;
+  color: var(--accent2);
+}
+
+html.lvb-pprofil .lvb-pp-sous {
+  margin: -8px 0 2px;
+  text-align: center;
+  font: italic 400 12px var(--font);
+  letter-spacing: 1px;
+  color: var(--accentClrDark);
+}
+
+/* Les champs courts : deux colonnes de lignes « icône · libellé ······ réponse » */
+html.lvb-pprofil .lvb-pp-lignes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 30px;
+}
+
+html.lvb-pprofil .lvb-pp-lignes > .lvb-plein,
+html.lvb-pprofil .lvb-pp-lignes > .lvb-avec-desc {
+  grid-column: 1 / -1;
+}
+
+html.lvb-pprofil .lvb-pp-lignes.lvb-une {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html.lvb-pprofil #wombat .lvb-pp-section .profile_field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+html.lvb-pprofil .lvb-pp-ic {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--accentClr);
+}
+
+html.lvb-pprofil #wombat .lvb-pp-section .profile_field > label {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--textColor);
+}
+
+html.lvb-pprofil .lvb-pp-points {
+  flex: 1 1 0%;
+  min-width: 10px;
+  border-bottom: 1px dotted var(--line);
+  transform: translateY(3px);
+}
+
+html.lvb-pprofil #wombat .lvb-pp-section .profile_field > field {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  font-style: italic;
+  color: var(--accentClrDark);
+  white-space: nowrap;
+}
+
+/* La description, sous la ligne (comme dans les fiches) */
+html.lvb-pprofil #wombat .lvb-pp-section .profile_field.lvb-avec-desc {
+  flex-wrap: wrap;
+}
+
+/* Les champs longs : le libellé, puis le texte en dessous */
+html.lvb-pprofil #wombat .lvb-pp-section .profile_field.lvb-long {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 8px;
+  align-items: center;
+}
+
+html.lvb-pprofil #wombat .lvb-pp-section .profile_field.lvb-long .lvb-pp-points {
+  display: none;
+}
+
+html.lvb-pprofil #wombat .lvb-pp-section .profile_field.lvb-long > field {
+  grid-column: 1 / -1;
+  padding: 0 0 0 34px;
+  text-align: left;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--textColor);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html.lvb-pprofil #wombat .lvb-pp-section .profile_field.lvb-long > field img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* Les liens (présentation, fiche de liens…) */
+html.lvb-pprofil #wombat .lvb-pp-section .profile_contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  margin: 0;
+}
+
+/* Les récompenses */
+html.lvb-pprofil #wombat .lvb-pp-section .awards_block {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+html.lvb-pprofil #wombat .lvb-pp-section .awards_block_simple_wrapper > .h3 {
+  display: none;
+}
+
+/* Les boutons suivre / bannir, sous le billet */
+html.lvb-pprofil #wombat .profile_admin {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 20px;
+}
+
+/* La modification rapide (admins) garde ses petites icônes */
+html.lvb-pprofil #wombat .lvb-pp-section .ajax-profil_edit,
+html.lvb-pprofil #wombat .lvb-pp-section .ajax-profil_valid {
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+/* Petits écrans : le talon passe au-dessus */
+@media (max-width: 760px) {
+  html.lvb-pprofil #wombat .user_profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html.lvb-pprofil #wombat .user_profile > .profile_avatar {
+    margin: 24px auto 0;
+  }
+
+  html.lvb-pprofil #wombat .profile_infos.lvb-pp-corps {
+    max-height: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0 18px 26px;
+  }
+
+  html.lvb-pprofil .lvb-pp-lignes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+/* onglets du profil */
+html.lvb-pprofil .lvb-pp-corps > .lvb-pp-onglets {
+  display: flex !important;
+  justify-content: center;
+  gap: 6px 28px;
+  flex-wrap: wrap;
+  margin: 0 0 -6px;
+  padding: 0 0 10px;
+  background: none;
+  border-bottom: 1px dotted color-mix(in srgb, var(--accentClr) 45%, transparent);
+}
+
+html.lvb-pprofil .lvb-pp-onglet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: 400 14px var(--fontTitle);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 45%, transparent);
+  transition: color .2s;
+}
+
+html.lvb-pprofil .lvb-pp-onglet::before,
+html.lvb-pprofil .lvb-pp-onglet::after {
+  content: "★" / "";
+  font-size: 10px;
+  color: var(--accent2);
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+html.lvb-pprofil .lvb-pp-onglet:hover {
+  color: var(--ink);
+}
+
+html.lvb-pprofil .lvb-pp-onglet[aria-selected="true"] {
+  color: var(--ink);
+}
+
+html.lvb-pprofil .lvb-pp-onglet[aria-selected="true"]::before,
+html.lvb-pprofil .lvb-pp-onglet[aria-selected="true"]::after {
+  opacity: 1;
+}
+
+html.lvb-pprofil .lvb-pp-onglet:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+html.lvb-pprofil .lvb-pp-section[hidden] {
+  display: none !important;
+}
+
+html.lvb-pprofil .lvb-pp-titre.lvb-pp-titre-cache {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* sujets créés · sujets · messages */
+html.lvb-pprofil .lvb-pp-recherches {
+  display: grid;
+  gap: 6px;
+  width: 170px;
+  margin: 16px 0 0;
+}
+
+html.lvb-pprofil .lvb-pp-recherches a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--accentClr) 40%, transparent);
+  border-radius: 4px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--textColor);
+  text-decoration: none;
+  transition: border-color .2s, color .2s;
+}
+
+html.lvb-pprofil .lvb-pp-recherches a i {
+  font-size: 13px;
+  color: var(--accent2);
+}
+
+html.lvb-pprofil .lvb-pp-recherches a:hover {
+  border-color: var(--accentClr);
+  color: var(--accentClrDark);
+}
+
+html.lvb-pprofil .lvb-pp-recherches a:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
+
+/* les deux onglets prennent la même place : le cadre ne bouge pas */
+html.lvb-pprofil .lvb-pp-corps > .lvb-pp-panneaux {
+  display: grid !important;
+}
+
+html.lvb-pprofil .lvb-pp-panneaux > .lvb-pp-section {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+html.lvb-pprofil .lvb-pp-panneaux > .lvb-pp-off {
+  visibility: hidden;
+}
+
+html.lvb-pprofil .lvb-pp-corps > .profile_contact.lvb-pp-liens {
+  display: flex !important;
+}
+
+/* la partie de droite ne dépasse pas la colonne de l'avatar : les infos défilent */
+@media (min-width: 761px) {
+  html.lvb-pprofil .user_profile > .profile_infos.lvb-pp-corps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 0;
+    min-height: 100%;
+    max-height: none;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  html.lvb-pprofil .lvb-pp-corps > .lvb-pp-onglets,
+  html.lvb-pprofil .lvb-pp-corps > .profile_contact.lvb-pp-liens {
+    flex: none;
+  }
+
+  html.lvb-pprofil .lvb-pp-corps > .lvb-pp-panneaux {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 12px 0 0;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accentClr) 50%, transparent) transparent;
+  }
+
+  html.lvb-pprofil .lvb-pp-panneaux:focus-visible {
+    outline: 2px solid var(--glow);
+    outline-offset: 4px;
+  }
+
+}
+
+/* TRACKER DES RPS */
+/*****************************************
+   TRACKER AUTOMATIQUE DE RPS
+   BLANK THEME
+ *****************************************/
+html.lvb-pprofil #rp-tracker {
+  /* PERSONNALISATION */
+  --rpt-background: var(--neutral, #eeeeee);
+  --rpt-background-item: var(--neutralDark, #dddddd);
+  --rpt-text: var(--textColor, #444444);
+  --rpt-border: var(--border, #cccccc);
+  --rpt-red: #b66b73;
+  --rpt-green: #779881;
+  --rpt-gray: #999999;
+  --rpt-radius: 5px;
+  --rpt-height: 350px;
+  /* CONTENEUR GENERAL */
+  box-sizing: border-box;
+  width: 100%;
+  margin: 20px 0;
+  padding: 20px;
+  background: var(--rpt-background);
+  color: var(--rpt-text);
+  border-radius: var(--rpt-radius);
+}
+
+/* EN-TETE */
+html.lvb-pprofil #rp-tracker .rpt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rpt-border);
+}
+
+html.lvb-pprofil #rp-tracker .rpt-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* COMPTEUR */
+html.lvb-pprofil #rp-tracker .rpt-counter {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* MESSAGE DE CHARGEMENT */
+html.lvb-pprofil #rp-tracker .rpt-loading {
+  margin: 5px 0 15px;
+  font-size: 11px;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+html.lvb-pprofil #rp-tracker .rpt-loading[hidden] {
+  display: none !important;
+}
+
+/* LISTE DES RPS */
+html.lvb-pprofil #rp-tracker .rpt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: var(--rpt-height);
+  overflow-y: auto;
+  padding-right: 5px;
+  font-size: 11px;
+}
+
+/* CONTENEUR D'UN RP */
+html.lvb-pprofil #rp-tracker .rpt-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--rpt-background-item);
+  border-radius: var(--rpt-radius);
+}
+
+/* INDICATEUR DE STATUT */
+html.lvb-pprofil #rp-tracker .rpt-marker {
+  display: block;
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* RP A REPONDRE */
+html.lvb-pprofil #rp-tracker .rpt-reply {
+  background: var(--rpt-red);
+}
+
+/* RP EN ATTENTE */
+html.lvb-pprofil #rp-tracker .rpt-waiting {
+  background: var(--rpt-green);
+}
+
+/* STATUT INCONNU */
+html.lvb-pprofil #rp-tracker .rpt-unknown {
+  background: var(--rpt-gray);
+}
+
+/* INFORMATIONS DU RP */
+html.lvb-pprofil #rp-tracker .rpt-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* TITRE DU RP */
+html.lvb-pprofil #rp-tracker .rpt-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rpt-text);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+html.lvb-pprofil #rp-tracker .rpt-title:hover {
+  text-decoration: underline;
+}
+
+/* DERNIERE REPONSE */
+html.lvb-pprofil #rp-tracker .rpt-author {
+  margin-top: 4px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+html.lvb-pprofil #rp-tracker .rpt-author-name {
+  font-weight: 600;
+}
+
+html.lvb-pprofil #rp-tracker .rpt-author-reply {
+  color: var(--rpt-red);
+}
+
+html.lvb-pprofil #rp-tracker .rpt-author-waiting {
+  color: var(--rpt-green);
+}
+
+html.lvb-pprofil #rp-tracker .rpt-author-unknown {
+  color: var(--rpt-gray);
+}
+
+/* DATE D'OUVERTURE */
+html.lvb-pprofil #rp-tracker .rpt-opening {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 3px;
+  text-align: right;
+}
+
+html.lvb-pprofil #rp-tracker .rpt-opening-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.7;
+}
+
+html.lvb-pprofil #rp-tracker .rpt-opening small {
+  font-size: 10px;
+}
+
+/* VERSION MOBILE */
+@media screen and (max-width: 600px) {
+  html.lvb-pprofil #rp-tracker {
+    padding: 12px;
+  }
+
+  html.lvb-pprofil #rp-tracker .rpt-item {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  html.lvb-pprofil #rp-tracker .rpt-opening {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    text-align: left;
+    gap: 5px;
+  }
+
+}

@@ -1,0 +1,464 @@
+/* ============================================================
+   LA VIE BOHÈME · TICKET AESTHETIC · EN-TÊTE
+   Liens, boutons et titres de la barre du haut et de la page forum.
+   ============================================================ */
+
+/* ===== LVB-AJOUT-DEBUT · liens, boutons, titres, page forum (ajouté le 25 nov.) ===== */
+.navigation_chain a.nav,
+.links_bar a:not(.buttons),
+.jumpbox label,
+.quickmod label,
+.pagination {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  line-height: 18px;
+}
+
+/* fil d'ariane : bande collante sous la barre du haut (nav.ariane dans overall_header) */
+.ariane {
+  position: sticky;
+  top: 57px;
+  z-index: 6;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: rgba(var(--band), .55);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.ariane:empty {
+  display: none;
+}
+
+.ariane:not(:empty) + .marquee {
+  top: calc(57px + 30px);
+}
+
+.navigation_links:not(:has(*:not(:empty))) {
+  display: none;
+}
+
+.navigation_links {
+  align-items: center;
+  margin: 14px 0;
+}
+
+.navigation_chain {
+  font-size: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 4px;
+}
+
+.navigation_chain a.nav {
+  margin: 0;
+  color: var(--textColor);
+  text-decoration: none;
+}
+
+.navigation_chain a.nav + a.nav::before {
+  content: "✦";
+  font-size: 8px;
+  letter-spacing: 0;
+  margin: 0 12px;
+  color: var(--accentClr);
+  display: inline-block;
+  vertical-align: 1px;
+}
+
+.navigation_chain a.nav:first-of-type::before {
+  content: none;
+}
+
+.navigation_chain a.nav:last-of-type {
+  color: var(--accentClr);
+}
+
+.navigation_chain a.nav:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* barres de boutons : sans cadre (le pied de page garde le sien) */
+.links_bar:not(#bottom) {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 16px 0;
+  box-shadow: none;
+}
+
+.links_bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 8px;
+}
+
+.links_bar > .right,
+.links_bar .right {
+  float: none;
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+
+.links_bar:not(:has(a,
+img,
+input,
+select)) {
+  display: none;
+}
+
+/* gros boutons : icône + texte, un trait dessous, pas de cadre */
+a.buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 14px 0 0;
+  padding: 4px 0 5px;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: none;
+  color: var(--accentClr);
+  opacity: 1;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--accentClr) 55%, transparent);
+  transition: box-shadow .2s, color .2s;
+}
+
+a.buttons:hover {
+  background: none;
+  color: var(--accentClr);
+  opacity: 1;
+  box-shadow: inset 0 -2px 0 var(--accentClr);
+}
+
+a.buttons::before {
+  font-family: bootstrap-icons;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+a.buttons[href*="mode=newtopic"]::before {
+  content: "\f4ca";
+}
+
+a.buttons[href*="mode=reply"]::before {
+  content: "\f520";
+}
+
+.lvb-repondre {
+  display: flex;
+  justify-content: flex-start;
+  margin: -10px 0 24px;
+}
+
+.lvb-repondre a.buttons {
+  margin: 0;
+}
+
+/* petits liens : surveiller, favoris, marquer comme lus */
+.links_bar a:not(.buttons) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: var(--textColor);
+  text-decoration: none;
+}
+
+.links_bar a:not(.buttons):hover {
+  color: var(--accentClr);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.links_bar a:not(.buttons)::before {
+  font-family: bootstrap-icons;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--accentClr);
+}
+
+.links_bar a[href*="watch=topic"]::before,
+.links_bar a[href*="watch=forum"]::before {
+  content: "\f18a";
+}
+
+.links_bar a[href*="watchsearch"]::before {
+  content: "\f341";
+}
+
+.links_bar a[href*="add_favourite"]::before {
+  content: "\f19f";
+}
+
+.links_bar a[href*="mark=topics"]::before {
+  content: "\f26f";
+}
+
+.links_bar strong {
+  font-weight: inherit;
+}
+
+.specials_links {
+  background: none;
+  padding: 0;
+}
+
+/* boutons de formulaire : prévisualisation, envoyer, aller */
+input.button1,
+input.button2 {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 2px;
+  margin: 0 8px;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  background: none;
+  color: var(--textColor);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--accentClr) 55%, transparent);
+  transition: box-shadow .2s, color .2s;
+}
+
+input.button1:hover,
+input.button2:hover {
+  background: none;
+  color: var(--accentClr);
+  box-shadow: inset 0 -2px 0 var(--accentClr);
+}
+
+input[name="post"] {
+  color: var(--accentClr);
+}
+
+/* sauter vers / outils de modération */
+.jumpbox,
+.quickmod {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.jumpbox {
+  margin-right: 16px;
+}
+
+.jumpbox input.button2,
+.quickmod input.button2 {
+  margin: 0 0 0 6px;
+}
+
+.jumpbox label,
+.quickmod label {
+  color: var(--textColor);
+}
+
+.jumpbox select,
+.quickmod select {
+  font-family: var(--font);
+  font-size: 12px;
+  color: var(--textColor);
+  background: var(--neutralDark);
+  border: var(--border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  max-width: 190px;
+}
+
+/* pagination */
+.pagination a,
+.pagination strong {
+  display: inline-block;
+  min-width: 26px;
+  text-align: center;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+
+.pagination strong {
+  background: var(--accentClr);
+  color: var(--neutral);
+}
+
+.pagination a:hover {
+  background: var(--tint);
+  color: var(--ink);
+  font-weight: inherit;
+}
+
+/* focus clavier */
+.navigation_chain a:focus-visible,
+.links_bar a:focus-visible,
+input.button1:focus-visible,
+input.button2:focus-visible,
+.jumpbox select:focus-visible,
+.quickmod select:focus-visible,
+.pagination a:focus-visible {
+  outline: 2px solid var(--contrast);
+  outline-offset: 3px;
+}
+
+/* pas de cadre autour de la liste des sujets ni de la réponse rapide */
+.container.quickreply {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.buttons,
+  input.button1,
+  input.button2 {
+    transition: none;
+  }
+
+}
+
+/* TITRES DE PAGE : catégories, forums et sujets, une seule fois */
+.cate_head,
+.lvb-sujet.container > .lvb-titre,
+.lvb-entete {
+  --titleClr: color-mix(in srgb, var(--accentClr) 65%, #000000);
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 0;
+  overflow: hidden;
+  text-align: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--accentClr) 35%, transparent);
+  container-type: inline-size;
+}
+
+.lvb-sujet.container > .lvb-titre,
+.lvb-entete {
+  margin: 10px 0 24px;
+}
+
+.cate_head > *,
+.lvb-sujet.container > .lvb-titre > *,
+.lvb-entete > * {
+  grid-area: 1 / 1;
+}
+
+.cate_title {
+  min-width: 0;
+}
+
+.cate_title :is(h1,
+h2),
+.cate_title :is(h1,
+h2) a,
+.lvb-sujet.container > .lvb-titre .lvb-fond,
+.lvb-entete .lvb-entete-fond {
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--fontTitle);
+  font-weight: 400;
+  font-size: clamp(16px, calc((100cqi - (var(--nf, 14) * 10px)) / var(--nf, 14) * .78), 80px);
+  letter-spacing: clamp(2px, 0.5cqi, 10px);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--titleClr) 60%, transparent);
+}
+
+.cate_title :is(h1,
+h2) i {
+  display: none;
+}
+
+.cate_title a {
+  font-weight: 400;
+  color: inherit;
+}
+
+.lvb-qeel .cate_title :is(h1,
+h2),
+.lvb-entete .lvb-entete-fond {
+  white-space: normal;
+  text-wrap: balance;
+}
+
+html:not([data-color-scheme="dark"]) :is(.cate_title :is(h1,
+h2),
+.cate_title :is(h1,
+h2) a,
+.lvb-sujet.container > .lvb-titre .lvb-fond,
+.lvb-entete .lvb-entete-fond) {
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accentClr) 25%, transparent);
+}
+
+.cate_sub,
+.lvb-sujet.container > .lvb-titre h1,
+.lvb-entete .lvb-entete-devant {
+  z-index: 1;
+  display: block;
+  max-width: 90%;
+  margin: 0;
+  padding: 0 0 0 .3em;
+  font-family: var(--fontAccent);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  white-space: normal;
+  text-wrap: balance;
+  color: var(--textColor);
+  -webkit-text-stroke: 0;
+}
+
+.cate_sub::before {
+  content: var(--sub, none);
+}
+
+html[data-color-scheme="dark"] :is(.cate_sub,
+.lvb-sujet.container > .lvb-titre h1,
+.lvb-entete .lvb-entete-devant) {
+  color: #ffffff;
+  text-shadow: 0 0 1px #000000, 0 1px 3px #000000, 0 0 10px rgba(0, 0, 0, .95), 0 0 22px rgba(0, 0, 0, .9), 0 0 8px rgba(255, 255, 255, .18);
+}
+
+html:not([data-color-scheme="dark"]) :is(.cate_sub,
+.lvb-sujet.container > .lvb-titre h1,
+.lvb-entete .lvb-entete-devant) {
+  text-shadow: 0 0 2px var(--neutralDark), 0 0 4px var(--neutralDark), 0 0 8px var(--neutralDark), 0 0 14px var(--neutralDark);
+}
+
+/* PAGE D'UN FORUM : ses styles sont maintenant dans le template viewforum_body (structure de Blank) */
+/* ===== LVB-AJOUT-FIN ===== */

@@ -1,0 +1,983 @@
+/* ============================================================
+   LA VIE BOHÈME · TICKET AESTHETIC · SUJETS
+   L'affichage d'un sujet, les sondages, les textes et balises.
+   ============================================================ */
+
+/* AFFICHAGE D’UN SUJET */
+
+
+/* SUJET */
+
+.post_row {
+  min-height: 0;
+  margin-bottom: 18px;
+}
+
+.post_row:last-of-type {
+  margin-bottom: 0;
+}
+
+.post_body {
+  padding: 28px 28px 14px;
+  gap: 14px;
+}
+
+article.post_row:nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+
+article.post_row:nth-of-type(even) .post_body {
+  border: 2px solid var(--b);
+  border-left: none;
+  -webkit-mask: var(--tk-l);
+  mask: var(--tk-l);
+  -webkit-mask-composite: source-in, source-in, source-in, source-in, source-over, source-over, source-over, source-over;
+  mask-composite: intersect, intersect, intersect, intersect, add, add, add, add;
+}
+
+article.post_row:nth-of-type(even) .post_profile {
+  border: 2px solid var(--b);
+  border-right: none;
+  -webkit-mask: var(--tk-r);
+  mask: var(--tk-r);
+  -webkit-mask-composite: source-in, source-in, source-in, source-in, source-over, source-over, source-over, source-over;
+  mask-composite: intersect, intersect, intersect, intersect, add, add, add, add;
+}
+
+.post_details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--f);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accentClrDark);
+}
+
+.post_details a {
+  font-weight: 400;
+  color: inherit;
+}
+
+.post_details time {
+  letter-spacing: 1px;
+  text-transform: none;
+}
+
+.post_tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+  padding-top: 4px;
+  border-top: 1px solid var(--f);
+}
+
+ul.profile-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.profile-icons li:has(a[href=""]) {
+  display: none;
+}
+
+ul.profile-icons a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--textColor);
+}
+
+.rep-button, .rep-button:active, .rep-button:focus {
+  min-height: 44px;
+  padding: 0 10px !important;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--soft);
+  color: var(--textColor);
+  border: none;
+  border-radius: 5px;
+}
+
+button.rep-button .rep-nb {
+  margin-left: 5px;
+  padding: 0 3px;
+  background: var(--neutral);
+  border-radius: 3px;
+}
+
+.post_profile {
+  width: 220px;
+  padding: 28px 22px;
+}
+
+.post_stub {
+  position: sticky;
+  top: 161px;
+  align-self: flex-start;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.post_pseudo {
+  font-family: var(--fontTitle);
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.post_pseudo :is(a, span, strong) {
+  font-weight: 400;
+  color: var(--ink) !important;
+}
+
+.post_rank br {
+  display: none;
+}
+
+.post_rank img {
+  display: block;
+  max-width: 100%;
+  margin: 4px auto 0;
+}
+
+.post_rank {
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--soft);
+  color: var(--accentClrDark);
+}
+
+.post_avatar {
+  width: 170px;
+  height: 240px;
+  margin: 4px 0;
+  border-radius: 5px;
+  box-shadow: 0 0 0 2px var(--neutral), 0 0 0 3px var(--f);
+}
+
+.post_avatar img {
+  display: block;
+  width: 170px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 5px;
+  filter: grayscale(100%);
+  transition: filter .5s ease;
+}
+
+.post_avatar img:hover {
+  filter: grayscale(0%);
+}
+
+a.fa-mention {
+  cursor: pointer;
+}
+
+.presence {
+  display: none;
+}
+
+.presence.online {
+  display: inline-block;
+  background-color: var(--soft);
+  border-radius: 5px;
+  padding: 0 5px;
+  font-size: 11px;
+}
+
+.post_userinfo {
+  width: 100%;
+  display: grid;
+  gap: 3px;
+  padding-top: 10px;
+  border-top: 1px solid var(--f);
+}
+
+.user_field {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 11px;
+  line-height: 17px;
+  text-align: left;
+}
+
+.field_label, .field_label .label {
+  flex: none;
+  font-variant: small-caps;
+  letter-spacing: 1px;
+  color: var(--accent2Dark);
+}
+
+.field_content {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+.field_separator {
+  display: none;
+}
+
+.post_contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+#list_awards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.award {
+  width: 40px;
+  height: 40px;
+  position: relative;
+  background-image: var(--award-image);
+  background-size: cover;
+  background-position: center;
+  border-radius: 100%;
+  cursor: pointer;
+}
+
+.award:hover .award_tooltiptext {
+  display: block;
+}
+
+.award_tooltiptext {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  translate: -50%;
+  z-index: 99;
+  width: max-content;
+  max-width: 220px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: var(--border);
+  background: var(--nav);
+  color: var(--textColor);
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.award_tooltiptext_title {
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.online:empty {
+  display: none;
+}
+
+.post_message {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-size: 13.5px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.post_message strong, .post_message b {
+  font-weight: 500;
+  color: var(--accentClrDark);
+}
+
+.signature_div {
+  margin-top: auto;
+  padding-top: 16px;
+  text-align: center;
+}
+
+.signature_div:empty {
+  display: none;
+}
+
+.signature_div img {
+  max-width: 100%;
+  height: auto;
+}
+
+.quickreply div.h3 {
+  display: none;
+}
+
+.qr-title {
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.qr-sub {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-style: italic;
+  text-align: center;
+  color: var(--accent2Dark);
+}
+
+#quickreply_content:empty {
+  display: none;
+}
+
+
+/* SONDAGE */
+
+.poll {
+  background: var(--neutral);
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.head_poll {
+  padding: 10px;
+  border-bottom: 1px solid var(--neutralDark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.poll_list {
+  display: grid;
+  grid-template-columns: 220px auto;
+}
+
+.poll_option {
+  padding: 10px 20px 0 10px;
+  border-right: 1px solid var(--neutralDark);
+  text-align: right;
+}
+
+.poll_vote {
+  padding: 10px 10px 0 20px;
+  display: flex;
+  align-items: center;
+}
+
+.poll_send {
+  margin-left: 220px;
+  padding: 20px 10px 20px 20px;
+  border-left: 1px solid var(--neutralDark);
+}
+
+.poll_vote:nth-child(2), .poll_option:first-child {
+  padding-top: 20px;
+}
+
+.votes-users-list {
+  justify-content: start;
+  margin: 20px 0 0;
+}
+
+
+/* TEXTES, BALISES, ETC */
+
+.codebox {
+  display: block;
+  width: 90%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.codebox dd {
+  background: var(--neutralDark);
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.codebox dt {
+  font-weight: 700;
+  font-size: var(--little-size);
+}
+
+#codeBox dt {
+  height: 0;
+  font-size: 0;
+}
+
+.copyCode {
+  font-size: 12px;
+  font-weight: normal;
+  position: absolute;
+  top: 5px;
+  right: 13px;
+  font-family: monospace;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+div.cont_code {
+  clear: right;
+}
+
+.spoiler_content {
+  display: none;
+}
+
+.spoiler_content.hidden {
+  display: block;
+}
+
+blockquote {
+  margin: 10px 0;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+blockquote cite {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accentClrDark);
+}
+
+blockquote cite a {
+  text-decoration: none !important;
+}
+
+.codebox.hidecode dd {
+  background: transparent;
+  opacity: 0.8;
+}
+
+/* ------------------------------------------------------------
+   (seulement dans les sujets : classe lvb-psujet)
+   ------------------------------------------------------------ */
+
+/* ============================================================
+   LA VIE BOHÈME : messages dans les sujets
+   (bandeaux, barre de la scène, onglets du profil)
+   Les couleurs viennent de la palette du groupe de l'auteur :
+   --accentClr, --accentClrDark (voir « couleurs des groupes »).
+   ============================================================ */
+/* La couleur du message = la couleur d'accent de la palette de son auteur */
+html.lvb-psujet article.lvb-post {
+  --mc: var(--accentClr);
+}
+
+/* Le cadre du billet (lignes extérieure et intérieure) prend la même couleur */
+html.lvb-psujet article.lvb-post.post_row {
+  --b: color-mix(in srgb, var(--mc) 45%, transparent) !important;
+  --f: color-mix(in srgb, var(--mc) 40%, transparent) !important;
+}
+
+html.lvb-psujet .lvb-post .post_body {
+  position: relative;
+  container-type: inline-size;
+}
+
+/* ---------- Bandeaux du haut et du bas ---------- */
+html.lvb-psujet .lvb-post .lv-haut,
+html.lvb-psujet .lvb-post .lv-bas {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 19px;
+  background: color-mix(in srgb, var(--mc) 14%, var(--neutralDark));
+}
+
+/* coins arrondis découpés comme la ligne intérieure du billet */
+html.lvb-psujet .lvb-post .lv-haut {
+  margin: -21px -19px 14px -21px;
+  border-bottom: 1px solid var(--f);
+  -webkit-mask: radial-gradient(circle 24.5px at -9px -9px, #0000 98%, #000), radial-gradient(circle 24.5px at calc(100% + 9px) -9px, #0000 98%, #000);
+  mask: radial-gradient(circle 24.5px at -9px -9px, #0000 98%, #000), radial-gradient(circle 24.5px at calc(100% + 9px) -9px, #0000 98%, #000);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+html.lvb-psujet .lvb-post .lv-bas {
+  align-items: flex-start;
+  margin: 14px -19px -7px -21px;
+  border-top: 1px solid var(--f);
+  -webkit-mask: radial-gradient(circle 24.5px at -9px calc(100% + 9px), #0000 98%, #000), radial-gradient(circle 24.5px at calc(100% + 9px) calc(100% + 9px), #0000 98%, #000);
+  mask: radial-gradient(circle 24.5px at -9px calc(100% + 9px), #0000 98%, #000), radial-gradient(circle 24.5px at calc(100% + 9px) calc(100% + 9px), #0000 98%, #000);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Messages inversés (avatar à gauche) : la bordure est de l'autre côté */
+html.lvb-psujet article.post_row:nth-of-type(even).lvb-post .lv-haut,
+html.lvb-psujet article.post_row:nth-of-type(even).lvb-post .lv-bas {
+  margin-left: -19px;
+  margin-right: -21px;
+}
+
+/* Le nom du personnage : une ligne, ou prénom / nom sur deux lignes s'il est trop long */
+html.lvb-psujet .lvb-post .lv-nom {
+  flex: none;
+  margin: 0;
+  font-family: var(--fontTitle);
+  font-size: clamp(14px, 3.6cqi, 22px);
+  line-height: 1.05;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--textColor);
+}
+
+html.lvb-psujet .lvb-post .lv-nom a {
+  color: inherit;
+  text-decoration: none;
+}
+
+html.lvb-psujet .lvb-post .lv-nom a:hover {
+  color: var(--mc);
+}
+
+html.lvb-psujet .lvb-post .lv-nom a:focus-visible {
+  outline: 1px dashed var(--mc);
+  outline-offset: 3px;
+}
+
+/* En ligne / hors ligne */
+html.lvb-psujet .lvb-post .lv-wifi {
+  margin-left: 6px;
+  font-size: 14px;
+  vertical-align: middle;
+  color: var(--mc);
+}
+
+/* hors ligne : pas d"icône (les lecteurs d"écran entendent toujours « hors ligne ») */
+html.lvb-psujet .lvb-post .lv-wifi.off {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Âge · statut / quartier · argent */
+html.lvb-psujet .lvb-post .lv-info {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: clamp(1px, .32cqi, 2px);
+  text-align: right;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--textColor) 85%, transparent);
+}
+
+/* Le joueur, ses autres comptes, ses pronoms et son fuseau */
+html.lvb-psujet .lvb-post .lv-moi {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+
+html.lvb-psujet .lvb-post .lv-moi > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 18px;
+}
+
+html.lvb-psujet .lvb-post .lv-moi .pse {
+  height: 16px;
+  margin-bottom: 2px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  /* la couleur de la palette, éclaircie pour rester lisible */
+  color: color-mix(in srgb, var(--mc) 55%, var(--textColor));
+}
+
+html.lvb-psujet .lvb-post .lv-moi .ppro {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: color-mix(in srgb, var(--textColor) 85%, transparent);
+}
+
+html.lvb-psujet .lvb-post .lv-moi .multi {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--textColor);
+}
+
+html.lvb-psujet .lvb-post .lv-moi .multi a {
+  font-weight: 400;
+  color: inherit;
+  text-decoration: none;
+}
+
+html.lvb-psujet .lvb-post .lv-moi .multi a:hover {
+  color: var(--mc);
+}
+
+html.lvb-psujet .lvb-post .lv-moi .tz {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--textColor) 80%, transparent);
+}
+
+/* Le logo Discord : un clic copie le pseudo */
+html.lvb-psujet .lvb-post .lv-dsc {
+  all: unset;
+  flex: none;
+  width: 14px;
+  height: 11px;
+  padding: 0 !important;
+  cursor: pointer;
+  background: currentColor;
+  -webkit-mask: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/discord.svg) center / contain no-repeat;
+  mask: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/discord.svg) center / contain no-repeat;
+}
+
+html.lvb-psujet .lvb-post .lv-dsc:hover {
+  background: var(--textColor);
+}
+
+html.lvb-psujet .lvb-post .lv-dsc:focus-visible {
+  outline: 1px dashed var(--mc);
+  outline-offset: 3px;
+}
+
+html.lvb-psujet .lvb-post .lv-copie {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: none;
+  color: var(--textColor);
+}
+
+/* Les triggers du joueur : deux lignes qui défilent */
+html.lvb-psujet .lvb-post .lv-tw {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+html.lvb-psujet .lvb-post .lv-tw .lbl {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--mc) 55%, var(--textColor));
+}
+
+html.lvb-psujet .lvb-post .lv-tw .defile {
+  max-width: 380px;
+  max-height: 36px;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin-right: -8px;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: right;
+  color: var(--textColor);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--mc) 45%, transparent) transparent;
+}
+
+html.lvb-psujet .lvb-post .lv-tw .defile:focus-visible {
+  outline: 1px dashed var(--mc);
+  outline-offset: 4px;
+}
+
+/* ---------- Barre de la scène : scène + date à gauche, icônes à droite ---------- */
+html.lvb-psujet .lvb-post .post_details {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+  border-bottom: 1px dotted color-mix(in srgb, var(--mc) 40%, transparent);
+}
+
+html.lvb-psujet .lvb-post .lv-outils {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+html.lvb-psujet .lvb-post .lv-outils a,
+html.lvb-psujet .lvb-post .lv-outils button {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 !important;
+  cursor: pointer;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--textColor) 75%, transparent);
+}
+
+html.lvb-psujet .lvb-post .lv-outils :is(a,
+html.lvb-psujet button):hover {
+  color: var(--mc);
+}
+
+html.lvb-psujet .lvb-post .lv-outils :is(a,
+html.lvb-psujet button):focus-visible {
+  outline: 1px dashed var(--mc);
+  outline-offset: 3px;
+}
+
+html.lvb-psujet .lvb-post .lv-outils .lv-like span {
+  font-size: 11px;
+}
+
+html.lvb-psujet .lvb-post .lv-outils .lv-like.on {
+  color: var(--mc);
+}
+
+/* Les anciens boutons et doublons sont remplacés */
+html.lvb-psujet .lvb-post .post_tools,
+html.lvb-psujet .lvb-post .post_stub .post_pseudo,
+html.lvb-psujet .lvb-post .post_stub .presence {
+  display: none !important;
+}
+
+/* ---------- Colonne du profil ---------- */
+html.lvb-psujet .lvb-post .post_stub .adm {
+  justify-self: center;
+  align-self: center;
+  width: max-content;
+  margin-inline: auto;
+  padding-left: 4px;
+  text-align: center;
+}
+
+html.lvb-psujet .lvb-post .post_userinfo > *:not(.lv-tabs) {
+  display: none !important;
+}
+
+html.lvb-psujet .lvb-post .post_userinfo .lv-tabs {
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+}
+
+html.lvb-psujet .lvb-post .lv-tabs [role="tablist"] {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+html.lvb-psujet .lvb-post .lv-tabs [role="tab"] {
+  all: unset;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 24px;
+  padding: 0 !important;
+  box-sizing: border-box;
+  cursor: pointer;
+  font-size: 12px;
+  border: 1px solid color-mix(in srgb, var(--mc) 40%, transparent);
+  border-radius: 4px;
+  color: color-mix(in srgb, var(--textColor) 70%, transparent);
+}
+
+html.lvb-psujet .lvb-post .lv-tabs [role="tab"][aria-selected="true"] {
+  background: color-mix(in srgb, var(--mc) 22%, transparent);
+  color: var(--textColor);
+}
+
+html.lvb-psujet .lvb-post .lv-tabs [role="tab"]:focus-visible {
+  outline: 1px dashed var(--mc);
+  outline-offset: 2px;
+}
+
+/* Chaque onglet défile s"il est long : le message ne s"étire pas */
+html.lvb-psujet .lvb-post .lv-tabs [role="tabpanel"] {
+  /* même hauteur pour tous les profils : ce qui dépasse défile */
+  min-height: 240px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--mc) 45%, transparent) transparent;
+}
+
+html.lvb-psujet .lvb-post .lv-tabs [role="tabpanel"]:focus-visible {
+  outline: 1px dashed var(--mc);
+  outline-offset: 2px;
+}
+
+html.lvb-psujet .lvb-post .lv-tabs .lv-titre {
+  margin: 6px 0 10px;
+  font-family: var(--fontTitle);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--textColor);
+}
+
+html.lvb-psujet .lvb-post .lv-tabs dl {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+html.lvb-psujet .lvb-post .lv-tabs dt,
+html.lvb-psujet .lvb-post .lv-tabs dd {
+  display: block !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  text-align: left !important;
+  float: none !important;
+}
+
+html.lvb-psujet .lvb-post .lv-tabs dt {
+  margin-top: 8px !important;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--mc) 55%, var(--textColor));
+}
+
+html.lvb-psujet .lvb-post .lv-tabs dd {
+  margin-top: 1px !important;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  color: var(--textColor);
+}
+
+html.lvb-psujet .lvb-post .lv-tabs .libre {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html.lvb-psujet .lvb-post .lv-tabs .libre img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Texte lu seulement par les lecteurs d'écran */
+html.lvb-psujet .lvb-post .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* sujet : pas de cadre autour des messages, pas de liste des participants */
+html.lvb-psujet .lvb-sujet.container {
+  background: none;
+  border: 0;
+  padding: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* titre du sujet : voir les styles communs dans overall_header */
+/* le rang (image) posé sur le bas de l'avatar, en couleur */
+html.lvb-psujet .lvb-post .post_avatar {
+  position: relative;
+}
+
+html.lvb-psujet .lvb-post .post_avatar .post_rank {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 22px 6px 8px;
+  font-size: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .75));
+  pointer-events: none;
+}
+
+html.lvb-psujet .lvb-post .post_avatar .post_rank:not(:has(img)) {
+  display: none;
+}
+
+html.lvb-psujet .lvb-post .post_avatar .post_rank img {
+  max-width: 85%;
+  max-height: 46px;
+  height: auto;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+html.lvb-psujet .lvb-post .post_avatar .post_rank br {
+  display: none;
+}
+
+/* participants du sujet */
+html.lvb-psujet .poster-list {
+  display: none;
+}
+
+
+/* ------------------------------------------------------------
+   sujets administratifs : <div class="lvb-admin"></div> enlève la colonne du profil
+   ------------------------------------------------------------ */
+
+/* sujets administratifs : les messages qui contiennent
+   <div class="lvb-admin"></div> (ou un formulaire / générateur)
+   (le div lui-même est vide, il ne fait que marquer le message)
+   s'affichent sans le profil sur le côté, sur toute la largeur */
+html.lvb-psujet .post_row:has(.post_message :is(.lvb-admin,
+html.lvb-psujet .lvb-igg,
+html.lvb-psujet .lvb-igp)) > .post_profile {
+  display: none !important;
+}
+
+html.lvb-psujet .post_row:has(.post_message :is(.lvb-admin,
+html.lvb-psujet .lvb-igg,
+html.lvb-psujet .lvb-igp)) > .post_body {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: none;
+}

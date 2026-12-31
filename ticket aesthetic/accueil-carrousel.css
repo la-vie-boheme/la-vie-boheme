@@ -1,0 +1,54 @@
+/* ============================================================
+   LA VIE BOHÈME · ACCUEIL · CARROUSEL DES SPECTACLES
+   Les flèches du carrousel.
+   ============================================================ */
+
+.shows-nav {
+  display: block;
+}
+
+.shows-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0 !important;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--neutral);
+  color: var(--accentClr);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.shows-btn:hover {
+  background: var(--soft);
+  color: var(--accentClrDark);
+}
+
+.shows-btn:focus-visible {
+  outline: 2px solid var(--accentClr);
+  outline-offset: 2px;
+}
+
+.shows-prev {
+  left: -30px;
+}
+
+.shows-next {
+  right: -30px;
+}
+
+.shows.is-manual .slide,
+.lvb-still .shows.is-manual .slide:first-child {
+  opacity: 0;
+  animation: none;
+}
+
+.shows.is-manual .slide.is-on,
+.lvb-still .shows.is-manual .slide.is-on:first-child {
+  opacity: 1;
+}

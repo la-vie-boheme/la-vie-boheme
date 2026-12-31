@@ -1,0 +1,67 @@
+/* ============================================================
+   LA VIE BOHÈME · TICKET AESTHETIC · MESSAGES PRIVÉS
+   La liste des MP et l'affichage d'un MP.
+   ============================================================ */
+
+/* MESSAGES PRIVES */
+
+
+/* LISTE DES MP */
+
+#privmsgs-menu {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px auto;
+}
+
+#privmsgs-menu li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mp_row {
+  background: var(--neutral);
+  border-radius: 5px;
+  display: grid;
+  grid-template-columns: 55px auto;
+  grid-gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+  padding: 10px;
+}
+
+
+/* AFFICHAGE D’UN MESSAGE PRIVÉ */
+
+.message {
+  background: var(--neutral);
+  border-radius: 5px;
+  display: grid;
+  grid-template-rows: max-content auto;
+  grid-template-columns: 220px auto;
+}
+
+.message_infos {
+  grid-column: 1 / span 2;
+  border-bottom: 1px solid var(--neutralDark);
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.mp-icons {
+  display: flex;
+  float: right;
+}
+
+.message_profil {
+  padding: 10px;
+  border-right: 1px solid var(--neutralDark);
+  text-align: center;
+}
+
+.message_content {
+  padding: 25px;
+}

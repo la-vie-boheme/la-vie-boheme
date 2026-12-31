@@ -1,0 +1,751 @@
+/* ============================================================
+   LA VIE BOHÈME · TICKET AESTHETIC · FORUMS
+   La liste des sujets.
+   ============================================================ */
+
+/* LISTE DES SUJETS */
+
+
+/* ENTETE ET FOOTER DE LA LISTE DES SUJETS */
+
+.navigation_links {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+
+.navigation_chain {
+  font-size: 0;
+}
+
+.navigation_chain a {
+  font-size: initial;
+  margin-right: 8px;
+}
+
+.navigation_chain a:before {
+  content: "›";
+  font-size: var(--normal-size);
+  margin-right: 3px;
+}
+
+
+#moderation_forum_tools, #moderation_forum_tools strong {
+  font-size: 0px;
+}
+
+#moderation_forum_tools a {
+  background: var(--neutralDark);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: var(--normal-size);
+}
+
+
+/* LISTE DES SUJETS */
+
+.forum-page_desc {
+  margin: 0 0 20px;
+  font-style: italic;
+  text-align: center;
+}
+
+.topicslist_row {
+  margin-bottom: 14px;
+}
+
+.topicslist_row:last-child {
+  margin-bottom: 0;
+}
+
+.topicslist_infos {
+  display: grid;
+  gap: 5px;
+}
+
+.topictitle {
+  display: block;
+}
+
+.topic_msgicon {
+  margin-right: 5px;
+}
+
+.topic_msgicon:empty, .topic-type:empty {
+  display: none;
+}
+
+.topicslist-stats {
+  margin-left: auto;
+  letter-spacing: 1px;
+  text-transform: none;
+}
+
+.topicslist-lastpost {
+  align-self: end;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 400;
+}
+
+.topicslist-lastpost img {
+  display: none;
+}
+
+.topic_separator {
+  height: 5px;
+  background: var(--soft);
+  margin-bottom: 14px;
+  border-radius: 5px;
+}
+
+#sort-topics {
+  position: relative;
+  display: inline;
+  background: var(--neutralDark);
+  margin: 10px 0;
+}
+
+.sort-form {
+  width: max-content;
+  background: var(--neutral);
+  border: 1px solid var(--neutralDarker);
+  border-radius: 5px;
+  padding: 10px;
+  position: absolute;
+  top: 110%;
+  right: 0;
+  display: none;
+}
+
+.expanded~.sort-form {
+  display: block;
+}
+
+/* ------------------------------------------------------------
+   (seulement sur les pages de forum : classe lvb-pforum)
+   ------------------------------------------------------------ */
+
+/* ================================================================
+   LA VIE BOHÈME · page d'un forum (template viewforum_body)
+   Structure et classes : celles du Blank Theme de Kim-Bnx
+   (navigation_links, links_bar, container, buttons, sort-topics, vf_jumpbox…).
+   L'ordre est celui de La Vie Bohème :
+   titre, sous-forums, [poster un nouveau sujet | trier], la liste,
+   [marquer comme lus | surveiller], qui est là + pages, sauter vers.
+   Deux petites boîtes ajoutées (Blank n'en a pas) : .vf_sub autour des sous-forums,
+   .topicslist autour de la liste des sujets.
+   ================================================================ */
+/* Fil d"ariane et pages en haut (le fil d"ariane est déplacé dans la bande du haut) */
+html.lvb-pforum .navigation_links:has(> .navigation_chain) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 16px;
+  margin: 0 0 18px;
+}
+
+html.lvb-pforum .navigation_links:has(> .navigation_chain):not(:has(a)) {
+  display: none;
+}
+
+/* Le titre du forum */
+html.lvb-pforum .lvb-entete {
+  width: 100%;
+}
+
+/* La description de Blank : gardée dans le code, cachée (le titre suffit) */
+html.lvb-pforum .forum-page_desc {
+  display: none;
+}
+
+/* Les sous-forums : pas de deuxième titre, pas de barre de liens, le cadre garde sa ligne du haut */
+html.lvb-pforum .vf_sub .cate_head,
+html.lvb-pforum .vf_sub .links_bar {
+  display: none;
+}
+
+html.lvb-pforum .vf_sub .forums {
+  border-top: 1px solid color-mix(in srgb, var(--accentClr) 35%, transparent);
+}
+
+/* Les deux barres de Blank (au-dessus et en dessous de la liste) */
+html.lvb-pforum .container > .links_bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 0 0 14px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+html.lvb-pforum .container > .links_bar .buttons {
+  margin: 0;
+}
+
+html.lvb-pforum .container > .links_bar .right,
+html.lvb-pforum .container > .navigation_links .right {
+  float: none;
+  margin-left: auto;
+}
+
+/* Les liens des barres : petites capitales, icône devant */
+html.lvb-pforum .container > .links_bar a:not(.buttons),
+html.lvb-pforum .sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  line-height: 18px;
+  text-transform: uppercase;
+  color: var(--textColor);
+  text-decoration: none;
+}
+
+html.lvb-pforum .container > .links_bar a:not(.buttons)::before {
+  font-family: bootstrap-icons;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--accentClr);
+}
+
+html.lvb-pforum .container > .links_bar a[href*="mark=topics"]::before {
+  content: "\f26f";
+}
+
+html.lvb-pforum .container > .links_bar a[href*="watch=forum"]::before {
+  content: "\f18a";
+}
+
+/* Au survol : une seule ligne sous l'icône et le texte */
+html.lvb-pforum .container > .links_bar a:not(.buttons):hover,
+html.lvb-pforum .sort-btn:hover,
+html.lvb-pforum .sort-btn[aria-expanded="true"] {
+  color: var(--accentClr);
+  text-decoration: none;
+  box-shadow: inset 0 -1px 0 currentColor;
+}
+
+html.lvb-pforum .container > .links_bar a:focus-visible,
+html.lvb-pforum .sort-btn:focus-visible,
+html.lvb-pforum .vf_jumpbox select:focus-visible {
+  outline: 2px solid var(--contrast);
+  outline-offset: 3px;
+}
+
+/* Trier les sujets (le bouton de Blank, en vrai bouton accessible au clavier) */
+html.lvb-pforum .container > .links_bar #sort-topics {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 0 auto;
+  background: none;
+}
+
+html.lvb-pforum .sort-btn {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+
+html.lvb-pforum .sort-btn svg {
+  color: var(--accentClr);
+}
+
+html.lvb-pforum .sort-btn[aria-expanded="true"] + .sort-form {
+  display: block;
+}
+
+html.lvb-pforum .sort-form {
+  z-index: 10;
+  min-width: 220px;
+  text-align: left;
+}
+
+html.lvb-pforum .sort-form fieldset {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+html.lvb-pforum .sort-form legend {
+  margin-bottom: 6px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent2Dark);
+}
+
+html.lvb-pforum .sort-form label {
+  display: block;
+  margin: 3px 0;
+}
+
+html.lvb-pforum .sort-form input.button2 {
+  margin: 0;
+}
+
+/* La liste des sujets : son cadre */
+html.lvb-pforum .topicslist {
+  margin: 0 0 18px;
+  padding: 6px 22px;
+  border: 1px solid color-mix(in srgb, var(--accentClr) 35%, transparent);
+  border-radius: 8px;
+  background: var(--neutral);
+}
+
+/* Bas de page : qui est là et les pages, puis sauter vers */
+html.lvb-pforum .container > .navigation_links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--accentClr) 35%, transparent);
+  font-size: 12px;
+}
+
+html.lvb-pforum #users_here {
+  font-style: italic;
+}
+
+html.lvb-pforum .container > .right:has(.vf_jumpbox) {
+  float: none;
+  display: flex;
+  justify-content: flex-end;
+  margin: 10px 0 0;
+}
+
+html.lvb-pforum .vf_jumpbox {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+html.lvb-pforum .vf_jumpbox label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--textColor);
+}
+
+html.lvb-pforum .vf_jumpbox select {
+  max-width: 220px;
+  font-family: var(--font);
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--textColor);
+  background: var(--neutralDark);
+  border: var(--border);
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+
+html.lvb-pforum .vf_jumpbox input.button2 {
+  margin: 0;
+}
+
+
+/* ------------------------------------------------------------
+   liste des sujets (seulement sur les pages de forum)
+   ------------------------------------------------------------ */
+
+/* ================================================================
+   LA VIE BOHÈME · liste des sujets (template topics_list_box)
+   Structure et classes : celles du Blank Theme de Kim-Bnx.
+   Le look de La Vie Bohème est fait ici, en CSS, sur ces classes.
+   Changements de structure par rapport à Blank (petits, notés ) :
+   - le texte « réponses » et « vues » est dans des <span> (pour cacher les vues et écrire « 1 réponse ») ;
+   - la date et l"auteur du dernier message sont dans des <span> (pour les mettre dans l"ordre auteur · date) ;
+   - l"image du dossier a un texte alternatif (lu par les lecteurs d"écran) ;
+   - les &nbsp; entre les éléments sont retirés (ils dérangeaient la mise en page).
+   ================================================================ */
+/* Les dessins des icônes */
+html.lvb-pforum .topicslist_row {
+  --ic: var(--ic-sujet);
+  --ic-annonce: url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M4 10v4h3l6 4V6L7 10z"/%3E%3Cpath d="M16.5 9a4 4 0 0 1 0 6"/%3E%3C/svg%3E");
+  --ic-postit: url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M9 4h6l-1 6 3 3H7l3-3z"/%3E%3Cpath d="M12 13v7"/%3E%3C/svg%3E");
+  --ic-sujet: url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/%3E%3Cpath d="M14 7v10" stroke-dasharray="2 2"/%3E%3C/svg%3E");
+  --ic-verrou: url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Crect x="5" y="11" width="14" height="9" rx="2"/%3E%3Cpath d="M8 11V8a4 4 0 0 1 8 0v3"/%3E%3C/svg%3E");
+  --ic-etoile: url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black" stroke="none"%3E%3Cpath d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/%3E%3C/svg%3E");
+  --ic-fleche: url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M5 12h13M13 6l6 6-6 6"/%3E%3C/svg%3E");
+}
+
+/* Un sujet : deux lignes, le néon à gauche
+   ligne 1 : titre ······ réponses · pages
+   ligne 2 : ouvert par …        dernier posteur · date → */
+html.lvb-pforum .topicslist .topicslist_row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, max-content) minmax(20px, 1fr) auto auto;
+  grid-template-areas: "img titre points stats pages" "img auteur auteur dernier dernier";
+  column-gap: 10px;
+  row-gap: 3px;
+  align-items: baseline;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--accentClr) 20%, transparent);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html.lvb-pforum .topicslist .topicslist_row::before,
+html.lvb-pforum .topicslist .topicslist_row::after {
+  content: none;
+}
+
+html.lvb-pforum .topicslist .topicslist_row:not(:has(~ .topicslist_row)) {
+  border-bottom: 0;
+}
+
+/* La ligne entre les annonces / post-it et les autres sujets */
+html.lvb-pforum .topicslist .topic_separator {
+  height: 0;
+  margin: 0;
+  border-radius: 0;
+  background: none;
+  border-top: 1px solid color-mix(in srgb, var(--accentClr) 45%, transparent);
+}
+
+/* Le petit néon : l"image du dossier est cachée à l"œil, le dessin dépend du type de sujet */
+html.lvb-pforum .topicslist .topicslist-img {
+  grid-area: img;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 4px;
+  border: 1px solid color-mix(in srgb, var(--accentClr) 55%, transparent);
+  border-radius: 4px;
+}
+
+html.lvb-pforum .topicslist .topicslist-img::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: color-mix(in srgb, var(--accentClr) 80%, transparent);
+  -webkit-mask: var(--ic) center / contain no-repeat;
+  mask: var(--ic) center / contain no-repeat;
+}
+
+html.lvb-pforum :is(.folder_global,
+html.lvb-pforum .folder_global_new,
+html.lvb-pforum .folder_announce,
+html.lvb-pforum .folder_announce_new).topicslist_row {
+  --ic: var(--ic-annonce);
+}
+
+html.lvb-pforum :is(.folder_sticky,
+html.lvb-pforum .folder_sticky_new).topicslist_row {
+  --ic: var(--ic-postit);
+}
+
+html.lvb-pforum :is(.folder_lock,
+html.lvb-pforum .folder_lock_new).topicslist_row {
+  --ic: var(--ic-verrou);
+}
+
+/* Le néon allumé : il y a du nouveau */
+html.lvb-pforum .topicslist :is(.post_new,
+html.lvb-pforum .folder_new,
+html.lvb-pforum .folder_hot_new,
+html.lvb-pforum .folder_lock_new,
+html.lvb-pforum .folder_sticky_new,
+html.lvb-pforum .folder_announce_new,
+html.lvb-pforum .folder_global_new,
+html.lvb-pforum .topicslist_row:has(.topicslist-img img[src*="new"]),
+html.lvb-pforum .topicslist_row:has(.topicslist-img img[src*="unread"])) .topicslist-img {
+  background: radial-gradient(circle, color-mix(in srgb, var(--accentClr) 28%, transparent), transparent 70%);
+}
+
+html.lvb-pforum .topicslist :is(.post_new,
+html.lvb-pforum .folder_new,
+html.lvb-pforum .folder_hot_new,
+html.lvb-pforum .folder_lock_new,
+html.lvb-pforum .folder_sticky_new,
+html.lvb-pforum .folder_announce_new,
+html.lvb-pforum .folder_global_new,
+html.lvb-pforum .topicslist_row:has(.topicslist-img img[src*="new"]),
+html.lvb-pforum .topicslist_row:has(.topicslist-img img[src*="unread"])) .topicslist-img::before {
+  background: color-mix(in srgb, var(--glow) 55%, #ffffff);
+  filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px var(--glow)) drop-shadow(0 0 9px var(--accentClr));
+  animation: flicker 3s linear infinite;
+}
+
+html.lvb-pforum .lvb-still .topicslist .topicslist-img::before {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.lvb-pforum .topicslist .topicslist-img::before {
+    animation: none;
+  }
+
+}
+
+/* Cachés à l"œil, lus par les lecteurs d"écran : l"image du dossier, le type de sujet, l"image « vous avez posté » */
+html.lvb-pforum .topicslist .topicslist-img img,
+html.lvb-pforum .topicslist .topic-type,
+html.lvb-pforum .topicslist .topicslist_infos > img,
+html.lvb-pforum .topicslist .topicslist-lastpost > span > a > img {
+  position: absolute;
+  display: inline;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Le bloc d"infos de Blank s"efface : ses morceaux se placent directement dans les deux lignes */
+html.lvb-pforum .topicslist .topicslist_infos {
+  display: contents;
+}
+
+html.lvb-pforum .topicslist .topicslist_infos > br,
+html.lvb-pforum .topicslist .topicslist-stats > br,
+html.lvb-pforum .topicslist .topicslist-lastpost br,
+html.lvb-pforum .topicslist .topic_msgicon,
+html.lvb-pforum .topicslist .topicslist-avatar-lastpost,
+html.lvb-pforum .topicslist .topicslist-description,
+html.lvb-pforum .topicslist .topicslist-views {
+  display: none;
+}
+
+/* La case de sélection (seulement pendant la modération) */
+html.lvb-pforum .topicslist .topicslist_infos > input {
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  translate: 0 -50%;
+  margin: 0;
+}
+
+/* Le titre */
+html.lvb-pforum .topicslist .topictitle {
+  grid-area: titre;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: inherit;
+  letter-spacing: .3px;
+  text-transform: lowercase;
+  color: var(--textColor);
+}
+
+/* L'étoile devant le titre : vous avez posté dans ce sujet */
+html.lvb-pforum .topicslist .topicslist_row:has(.topicslist_infos > img) .topictitle::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 8px;
+  vertical-align: 0;
+  background: var(--accentClrDark);
+  -webkit-mask: var(--ic-etoile) center / contain no-repeat;
+  mask: var(--ic-etoile) center / contain no-repeat;
+}
+
+/* Les points entre le titre et les réponses */
+html.lvb-pforum .topicslist .topicslist_infos::after {
+  content: "";
+  grid-area: points;
+  align-self: end;
+  margin-bottom: 5px;
+  border-bottom: 1px dotted color-mix(in srgb, var(--accentClr) 45%, transparent);
+}
+
+/* Réponses et pages, en haut à droite ; ouvert par, en bas à gauche */
+html.lvb-pforum .topicslist .topicslist-stats,
+html.lvb-pforum .topicslist .topic-author {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--textColor) 78%, transparent);
+}
+
+html.lvb-pforum .topicslist .topicslist-stats {
+  grid-area: stats;
+}
+
+html.lvb-pforum .topicslist .topicslist-replies b {
+  font-weight: inherit;
+}
+
+html.lvb-pforum .topicslist .topic-author {
+  grid-area: auteur;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.lvb-pforum .topicslist .topic-author::before {
+  content: "ouvert ";
+}
+
+html.lvb-pforum .topicslist .topic-author a,
+html.lvb-pforum .topicslist .lastpost-author a {
+  font-weight: 500;
+}
+
+/* Les pages du sujet : on ne garde que les numéros */
+html.lvb-pforum .topicslist .topicslist-pagination {
+  grid-area: pages;
+  white-space: nowrap;
+  font-size: 0;
+  margin-left: -6px;
+}
+
+html.lvb-pforum .topicslist .topicslist-pagination:has(a)::before {
+  content: "· pages";
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--textColor) 78%, transparent);
+}
+
+html.lvb-pforum .topicslist .topicslist-pagination a {
+  position: relative;
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accentClrDark);
+}
+
+html.lvb-pforum .topicslist .topicslist-pagination a::after {
+  content: "";
+  position: absolute;
+  inset: -8px -6px;
+}
+
+html.lvb-pforum .topicslist .topicslist-pagination img {
+  display: none;
+}
+
+/* Le dernier message : auteur · date →, en bas à droite */
+html.lvb-pforum .topicslist .topicslist-lastpost {
+  grid-area: dernier;
+  justify-self: end;
+  align-self: baseline;
+  margin: 0;
+  white-space: nowrap;
+  font-size: 11.5px;
+  line-height: inherit;
+  color: color-mix(in srgb, var(--textColor) 80%, transparent);
+}
+
+html.lvb-pforum .topicslist .topicslist-lastpost > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+html.lvb-pforum .topicslist .lastpost-author {
+  order: 1;
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+html.lvb-pforum .topicslist .lastpost-time {
+  order: 2;
+  text-transform: lowercase;
+}
+
+html.lvb-pforum .topicslist .lastpost-time::before {
+  content: "·" / "";
+  margin-right: 5px;
+}
+
+/* La flèche vers le dernier message (l"image garde son texte pour les lecteurs d"écran) */
+html.lvb-pforum .topicslist .topicslist-lastpost > span > a {
+  order: 3;
+  position: relative;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  vertical-align: -1px;
+  background: var(--accentClrDark);
+  -webkit-mask: var(--ic-fleche) center / contain no-repeat;
+  mask: var(--ic-fleche) center / contain no-repeat;
+}
+
+html.lvb-pforum .topicslist .topicslist-lastpost > span > a::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+html.lvb-pforum .topicslist .topicslist-lastpost > span > a:hover {
+  background: var(--glow);
+  text-decoration: none;
+}
+
+/* Les liens : soulignés au survol, contour bien visible au clavier */
+html.lvb-pforum .topicslist .topicslist_row a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.lvb-pforum .topicslist .topicslist_row a:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Aucun sujet */
+html.lvb-pforum .topicslist > center {
+  margin: 14px 0;
+}
+
+/* Petits écrans : réponses sous le titre, puis ouvert par, puis le dernier message */
+@media (max-width: 640px) {
+  html.lvb-pforum .topicslist .topicslist_row {
+    grid-template-columns: 34px auto 1fr;
+    grid-template-areas: "img titre titre" "img stats pages" "img auteur auteur" "img dernier dernier";
+  }
+
+  html.lvb-pforum .topicslist .topicslist_infos::after {
+    display: none;
+  }
+
+  html.lvb-pforum .topicslist .topicslist-lastpost {
+    justify-self: start;
+  }
+
+  html.lvb-pforum .topicslist .topicslist-pagination {
+    justify-self: start;
+  }
+
+}

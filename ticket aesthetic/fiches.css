@@ -1,0 +1,494 @@
+/* ============================================================
+   LA VIE BOHÈME · TICKET AESTHETIC · FICHES
+   Les fiches (styles communs).
+   ============================================================ */
+
+/* ================================================================
+   LA VIE BOHEME : fiches du staff (reglement, contexte, annexes...)
+   Couleurs : celles du groupe de l'auteur du message (palette g-*).
+   ================================================================ */
+/* le forum ajoute un <br> a chaque retour de ligne : on les ignore entre les blocs */
+.lvb-fiche-tete > br,
+.lvb-fiche-intro > br,
+.lvb-sec > br {
+  display: none;
+}
+
+/* le cadre : un filet, puis un second filet plus pale a l'interieur */
+/* la grande icone qui depasse a gauche, derriere le cadre */
+.lvb-fiche-icone {
+  position: absolute;
+  z-index: -2;
+  left: -70px;
+  top: 40px;
+  font-size: 124px;
+  line-height: 1;
+  color: color-mix(in srgb, var(--fc) 55%, transparent);
+  transform: rotate(-10deg);
+}
+
+.lvb-fiche-icone::before {
+  display: block;
+}
+
+/* en-tete : grand titre en contour, puis la phrase en petites capitales */
+.lvb-fiche-tete {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 34px 24px 24px;
+  container-type: inline-size;
+}
+
+.lvb-fiche-tete > * {
+  margin: 0;
+}
+
+.lvb-fiche-tete h2 {
+  max-width: 100%;
+  font-family: var(--fontTitle);
+  font-weight: 400;
+  line-height: 1;
+  font-size: min(64px, calc(100cqi / var(--nt, 10) / 1.05 * .85));
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--fc) 60%, var(--textColorAccent));
+}
+
+.lvb-fiche-tete p {
+  max-width: 92%;
+  padding-left: .25em;
+  font-family: var(--fontAccent);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--textColor);
+}
+
+/* introduction */
+.lvb-fiche-intro {
+  padding: 0 34px 18px;
+}
+
+/* les parties */
+.lvb-sec {
+  padding: 6px 34px 14px;
+}
+
+.lvb-sec h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 14px;
+  font-family: var(--fontTitle);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--textColorAccent);
+}
+
+.lvb-sec h3::before,
+.lvb-sec h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--fc) 40%, transparent);
+}
+
+.lvb-label {
+  display: block;
+  margin-bottom: 1px;
+  font: 600 11px/1.5 var(--font);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--fc) 55%, var(--textColor));
+}
+
+/* petits ecrans : l'icone passe en haut a droite, dans le cadre */
+@media (max-width: 700px) {
+  .lvb-fiche-icone {
+    left: auto;
+    right: 14px;
+    top: 12px;
+    font-size: 54px;
+    transform: none;
+    z-index: 0;
+    opacity: .5;
+  }
+
+  .lvb-fiche-intro,
+  .lvb-sec {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+}
+
+/* ================================================================
+   LA VIE BOHEME : sujet en page a onglets (annexes, bottins...)
+   ================================================================ */
+.lvb-en-pages > .post_row,
+.lvb-sujet > .post_row[hidden] {
+  display: none;
+}
+
+.lvb-pages {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 66px;
+  align-items: start;
+  margin: 6px 0 34px;
+}
+
+/* le sommaire, a gauche : comme un programme de theatre */
+.lvb-pages-nav {
+  --fc: var(--accentClr);
+  position: sticky;
+  top: 150px;
+  isolation: isolate;
+  padding: 24px 20px 18px;
+  font-family: var(--font);
+  color: var(--textColor);
+  text-align: left;
+}
+
+.lvb-pages-nav::before,
+.lvb-pages-nav::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.lvb-pages-nav::before {
+  inset: 0;
+  background: var(--neutral);
+  border: 1px solid color-mix(in srgb, var(--fc) 50%, transparent);
+}
+
+.lvb-pages-nav::after {
+  inset: 6px;
+  border: 1px solid color-mix(in srgb, var(--fc) 25%, transparent);
+}
+
+.lvb-pages-nav br {
+  display: none;
+}
+
+/* tous les retours de ligne du message-menu */
+.lvb-pages-nav :is(h2,
+h3,
+h4,
+strong) {
+  display: block;
+  margin: 0 0 8px;
+  text-align: center;
+  font-family: var(--fontTitle);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--textColorAccent);
+}
+
+.lvb-pages-nav :is(h2,
+h3,
+h4,
+strong)::before {
+  content: "★ ";
+  color: color-mix(in srgb, var(--fc) 70%, var(--textColor));
+  font-size: .7em;
+  vertical-align: .15em;
+}
+
+.lvb-pages-nav :is(h2,
+h3,
+h4,
+strong)::after {
+  content: " ★";
+  color: color-mix(in srgb, var(--fc) 70%, var(--textColor));
+  font-size: .7em;
+  vertical-align: .15em;
+}
+
+.lvb-pages-nav hr {
+  margin: 14px 10px;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--fc) 35%, transparent);
+}
+
+.lvb-pages-nav button[onglet] {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 !important;
+  padding: 6px 0 6px 18px !important;
+  border: 0 !important;
+  background: none !important;
+  cursor: pointer;
+  font: 500 11px/1.4 var(--font);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--textColor);
+}
+
+.lvb-pages-nav button[onglet]::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border: 1px solid color-mix(in srgb, var(--fc) 60%, transparent);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.lvb-pages-nav button[onglet]:hover {
+  color: var(--textColorAccent);
+}
+
+.lvb-pages-nav button[onglet].active {
+  color: color-mix(in srgb, var(--fc) 55%, var(--textColorAccent));
+  font-weight: 600;
+}
+
+.lvb-pages-nav button[onglet].active::before {
+  background: color-mix(in srgb, var(--fc) 70%, var(--textColorAccent));
+  border-color: transparent;
+}
+
+/* choix d'affichage : sur la ligne de "repondre au sujet", meme style ; trait sous l'actif */
+.lvb-pages-choix {
+  display: flex;
+  gap: 22px;
+  margin-left: auto;
+}
+
+.lvb-repondre {
+  align-items: center;
+}
+
+.lvb-pages-choix button {
+  margin: 0 !important;
+  padding: 4px 0 5px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  cursor: pointer;
+  box-shadow: none;
+  font: 600 12px/1.4 var(--font);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--textColor);
+}
+
+.lvb-pages-choix button:hover {
+  color: var(--accentClr);
+}
+
+.lvb-pages-choix button[aria-pressed="true"] {
+  color: var(--accentClr);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--accentClr) 55%, transparent);
+}
+
+.lvb-pages[hidden] {
+  display: none;
+}
+
+/* en mode messages, les boutons du 1er message menent au bon message */
+.lvb-sujet .post_message button[onglet] + br {
+  display: none;
+}
+
+.lvb-sujet .post_message button[onglet] {
+  /* liste a gauche, comme le sommaire */
+  display: block !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  text-align: left !important;
+  margin: 0 !important;
+  padding: 4px 0 4px 16px !important;
+  position: relative;
+  border: 0 !important;
+  background: none !important;
+  cursor: pointer;
+  font: 500 11px/1.4 var(--font);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--textColor);
+}
+
+.lvb-sujet .post_message button[onglet]::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border: 1px solid color-mix(in srgb, var(--accentClr) 60%, transparent);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* les onglets, a droite : meme cadre que les fiches */
+.lvb-page {
+  --fc: var(--accentClr);
+  position: relative;
+  isolation: isolate;
+  padding: 30px 34px 22px;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--textColor);
+  scroll-margin-top: 160px;
+}
+
+.lvb-page::before,
+.lvb-page::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.lvb-page::before {
+  inset: 0;
+  z-index: -1;
+  background: var(--neutral);
+  border: 1px solid color-mix(in srgb, var(--fc) 50%, transparent);
+}
+
+.lvb-page::after {
+  inset: 6px;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--fc) 25%, transparent);
+}
+
+.lvb-page[hidden] {
+  display: none;
+}
+
+.lvb-page > [onglet] > br,
+.lvb-page .lvb-fiche-tete > br,
+.lvb-page .lvb-sec > br,
+.lvb-page .lvb-fiche-intro > br {
+  display: none;
+}
+
+.lvb-page p {
+  margin: 0 0 12px;
+}
+
+.lvb-page .lvb-fiche-tete {
+  padding: 4px 0 20px;
+}
+
+.lvb-page .lvb-fiche-intro,
+.lvb-page .lvb-sec {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.lvb-page .lvb-fiche-icone {
+  left: -64px;
+  top: 34px;
+  font-size: 112px;
+}
+
+.lvb-page-modifier {
+  display: block;
+  margin-top: 10px;
+  text-align: right;
+  font: italic 500 11px/1.6 var(--font);
+  letter-spacing: .05em;
+  color: var(--textColor);
+  opacity: .8;
+}
+
+/* petits ecrans : le sommaire passe au-dessus */
+@media (max-width: 860px) {
+  .lvb-pages {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .lvb-pages-nav {
+    position: relative;
+    top: auto;
+    text-align: center;
+  }
+
+  /* relative (pas static) : sinon son fond recouvre toute la page */
+  .lvb-pages-nav button[onglet] {
+    display: inline-block;
+    width: auto;
+    margin-right: 14px !important;
+  }
+
+  .lvb-page {
+    padding: 24px 20px 18px;
+  }
+
+  .lvb-page .lvb-fiche-icone {
+    left: auto;
+    right: 12px;
+    top: 10px;
+    font-size: 48px;
+    transform: none;
+    z-index: 0;
+    opacity: .5;
+  }
+
+}
+
+/* en mode messages : chaque onglet reste un message normal, mis en page proprement */
+[onglet] {
+  --fc: var(--accentClr);
+}
+
+[onglet] > br {
+  display: none;
+}
+
+.post_message > [onglet] {
+  position: relative;
+  isolation: isolate;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--textColor);
+}
+
+.post_message > [onglet] p {
+  margin: 0 0 12px;
+}
+
+.post_message > [onglet] .lvb-fiche-tete {
+  padding: 6px 70px 20px;
+}
+
+.post_message > [onglet] .lvb-fiche-intro,
+.post_message > [onglet] .lvb-sec {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.post_message > [onglet] .lvb-fiche-icone {
+  left: auto;
+  right: 0;
+  top: 0;
+  z-index: 0;
+  transform: none;
+  font-size: 56px;
+  opacity: .45;
+}

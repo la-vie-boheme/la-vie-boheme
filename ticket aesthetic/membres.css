@@ -1,0 +1,877 @@
+/* ============================================================
+   LA VIE BOHÈME · TICKET AESTHETIC · MEMBRES
+   Page de profil, profils en pop-up, liste des membres.
+   ============================================================ */
+
+/* MEMBRES */
+
+
+/* PAGE DE PROFIL */
+
+.user_profile {
+  background: var(--neutral);
+  border-radius: 5px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  padding: 10px;
+  grid-gap: 20px;
+}
+
+.profile_contact {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  float: right;
+  min-width: 0;
+}
+
+.profile_avatar {
+  width: 200px;
+}
+
+
+.profile_content {
+  height: 265px;
+  overflow: auto;
+}
+
+.profile_field {
+  margin: 10px 0;
+  display: grid;
+  grid-template-columns: 135px auto;
+  grid-gap: 10px;
+}
+
+.profile_field label, .profile_field label>span {
+  font-weight: 600;
+  color: var(--link);
+}
+
+.profile_field field {
+  position: relative;
+}
+
+.profile_admin {
+  text-align: center;
+  margin: 10px 0 0;
+}
+
+
+.ajax-profil_edit {
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  left: -15px;
+}
+
+.ajax-profil_valid {
+  cursor: pointer;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+
+/* WOMBAT PROFILS EN POP UP */
+
+.wombat-overlay {
+  position: fixed;
+  z-index: 990;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  width: 100%;
+  height: 100%;
+  transition: 0.2s opacity ease;
+  background: var(--neutral);
+}
+
+.wombat-overlay.open {
+  opacity: 0.5;
+  visibility: visible;
+}
+
+.wombat-aside {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  z-index: 999;
+  transition: 0.2s all ease;
+  visibility: hidden;
+  opacity: 0;
+  width: 90%;
+  max-width: 800px;
+  box-shadow: var(--shadowBox);
+  border-radius: 10px;
+  height: max-content;
+  transform: translateX(-20%);
+}
+
+.wombat-aside.open {
+  opacity: 1;
+  transform: translateX(0);
+  visibility: visible;
+}
+
+
+/* LISTE DES MEMBRES */
+
+.userlist {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-gap: 10px;
+}
+
+.userlist_profil {
+  display: grid;
+  grid-template-columns: 95px auto;
+  grid-gap: 10px;
+  padding: 10px;
+  background: var(--neutral);
+  border-radius: 5px;
+}
+
+.userlist_avatar img {
+  width: 75px;
+  height: 120px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.userlist_pseudo {
+  font-size: var(--medium-size);
+}
+
+/* ------------------------------------------------------------
+   liste des membres (seulement sur la liste : classe lvb-pmembres)
+   ------------------------------------------------------------ */
+
+/* ===== LISTE DES MEMBRES : cartes facon « in this theatre » ===== */
+/* reglages faciles */
+html.lvb-pmembres .userlist {
+  --carteAvatar: 96px;
+  /* largeur de l'avatar */
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)) !important;
+  gap: 18px !important;
+}
+
+html.lvb-pmembres .userlist .userlist_profil.lvb-carte {
+  --fc: color-mix(in srgb, var(--accentClr) 60%, transparent);
+  --fc2: color-mix(in srgb, var(--accentClr) 38%, transparent);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--carteAvatar) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas: "nom nom" "av infos" "liens liens";
+  gap: 12px 16px;
+  padding: 22px 24px 18px;
+  border-radius: 0;
+  color: var(--textColor);
+}
+
+/* le cadre double (comme « in this theatre »), pour les cartes ET le panneau des filtres */
+html.lvb-pmembres .userlist .userlist_profil.lvb-carte,
+html.lvb-pmembres .lvb-filtres {
+  --fc: color-mix(in srgb, var(--accentClr) 60%, transparent);
+  --fc2: color-mix(in srgb, var(--accentClr) 38%, transparent);
+  background: radial-gradient(circle at 0 0, #0000 15px, var(--fc) 15px 16.5px, #0000 16.5px) left top/17px 17px no-repeat, radial-gradient(circle at 100% 0, #0000 15px, var(--fc) 15px 16.5px, #0000 16.5px) right top/17px 17px no-repeat, radial-gradient(circle at 0 100%, #0000 15px, var(--fc) 15px 16.5px, #0000 16.5px) left bottom/17px 17px no-repeat, radial-gradient(circle at 100% 100%, #0000 15px, var(--fc) 15px 16.5px, #0000 16.5px) right bottom/17px 17px no-repeat, linear-gradient(var(--fc) 0 0) left 16px top 0/calc(100% - 32px) 1.5px no-repeat, linear-gradient(var(--fc) 0 0) left 16px bottom 0/calc(100% - 32px) 1.5px no-repeat, linear-gradient(var(--fc) 0 0) left 0 top 16px/1.5px calc(100% - 32px) no-repeat, linear-gradient(var(--fc) 0 0) right 0 top 16px/1.5px calc(100% - 32px) no-repeat, radial-gradient(circle at -6px -6px, #0000 21.5px, var(--fc2) 21.5px 22.5px, #0000 22.5px) left 6px top 6px/16px 16px no-repeat, radial-gradient(circle at calc(100% + 6px) -6px, #0000 21.5px, var(--fc2) 21.5px 22.5px, #0000 22.5px) right 6px top 6px/16px 16px no-repeat, radial-gradient(circle at -6px calc(100% + 6px), #0000 21.5px, var(--fc2) 21.5px 22.5px, #0000 22.5px) left 6px bottom 6px/16px 16px no-repeat, radial-gradient(circle at calc(100% + 6px) calc(100% + 6px), #0000 21.5px, var(--fc2) 21.5px 22.5px, #0000 22.5px) right 6px bottom 6px/16px 16px no-repeat, linear-gradient(var(--fc2) 0 0) left 22px top 6px/calc(100% - 44px) 1px no-repeat, linear-gradient(var(--fc2) 0 0) left 22px bottom 6px/calc(100% - 44px) 1px no-repeat, linear-gradient(var(--fc2) 0 0) left 6px top 22px/1px calc(100% - 44px) no-repeat, linear-gradient(var(--fc2) 0 0) right 6px top 22px/1px calc(100% - 44px) no-repeat;
+}
+
+html.lvb-pmembres .lvb-carte .userlist_details {
+  display: contents;
+}
+
+/* le nom : comme « ★ in this theatre ★ » */
+/* le haut : le nom (grand, couleur du groupe) a gauche, la derniere visite a droite sur deux lignes */
+html.lvb-pmembres .lvb-carte-tete {
+  grid-area: nom;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+html.lvb-pmembres .lvb-carte-nom {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font: 400 17px/1.15 var(--fontTitle);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+html.lvb-pmembres .lvb-carte-nom :is(.lvb-nom,
+html.lvb-pmembres strong) {
+  color: var(--accentClrDark) !important;
+  font-weight: 400;
+}
+
+html.lvb-pmembres .lvb-carte-nom a:hover :is(.lvb-nom,
+html.lvb-pmembres strong) {
+  color: var(--ink) !important;
+}
+
+html.lvb-pmembres .lvb-carte-vu {
+  flex: 0 0 auto;
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+  font: 400 11px/1.35 var(--font);
+  letter-spacing: 1px;
+  color: var(--textColor);
+  opacity: .7;
+}
+
+html.lvb-pmembres .lvb-carte-vu span {
+  display: block;
+}
+
+/* l'avatar, dans un petit cadre */
+html.lvb-pmembres .lvb-carte .userlist_avatar {
+  grid-area: av;
+  align-self: start;
+  padding: 4px;
+  border: 1px solid var(--line);
+}
+
+html.lvb-pmembres .lvb-carte .userlist_avatar img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+/* les lignes a pointilles (defilent si trop longues) */
+html.lvb-pmembres .lvb-rangs {
+  grid-area: infos;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  align-content: start;
+  /* toujours a partir du haut */
+  /* 5px en haut : une liste complete (6 lignes) a le meme espace en haut et en bas du cadre de l'avatar */
+  margin: 0;
+  padding: 5px 10px 0 0;
+  min-height: 0;
+  contain: size;
+  /* la zone s"arrete au bas du cadre de l"avatar */
+  overflow-y: auto;
+}
+
+/* barre de defilement toujours visible : un fil, et la partie qui bouge dans la couleur du groupe */
+html.lvb-pmembres .lvb-rangs::-webkit-scrollbar {
+  width: 3px;
+}
+
+html.lvb-pmembres .lvb-rangs::-webkit-scrollbar-track {
+  background: var(--line);
+  border-radius: 3px;
+}
+
+html.lvb-pmembres .lvb-rangs::-webkit-scrollbar-thumb {
+  background: var(--accentClr);
+  border-radius: 3px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html.lvb-pmembres .lvb-rangs {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accentClr) var(--line);
+  }
+
+}
+
+/* petite fleche en bas quand il reste des lignes a voir (disparait arrive au bout) */
+html.lvb-pmembres .lvb-carte::after {
+  content: "";
+  grid-area: infos;
+  align-self: end;
+  justify-self: center;
+  width: 22px;
+  height: 22px;
+  margin-bottom: -11px;
+  border: 1px solid var(--fc);
+  border-radius: 50%;
+  background: var(--neutral) url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"%3E%3Cpath d="M4 6l4 4 4-4" fill="none" stroke="%23999" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E") center / 12px no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+
+html.lvb-pmembres .lvb-carte:has(.lvb-rangs.lvb-deborde:not(.lvb-fin))::after {
+  opacity: 1;
+}
+
+html.lvb-pmembres .lvb-rangs:focus-visible {
+  outline: 1px solid var(--accentClr);
+  outline-offset: 4px;
+}
+
+/* la 1re ligne de la reponse est au niveau des pointilles, la suite passe dessous */
+html.lvb-pmembres .lvb-rang {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+html.lvb-pmembres .lvb-rang dt {
+  flex: 0 0 auto;
+  position: relative;
+  padding-left: 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--textColor);
+}
+
+html.lvb-pmembres .lvb-rang .ldots {
+  flex: 1 1 0;
+  min-width: 10px;
+  height: 0;
+  border-bottom: 1px dotted var(--line);
+}
+
+html.lvb-pmembres .lvb-rang dd {
+  flex: 0 1 auto;
+  margin: 0;
+  max-width: 62%;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.35;
+  text-align: right;
+  color: var(--accentClrDark);
+}
+
+/* l"icone est centree sur le texte du libelle (elle n"agrandit pas la ligne) */
+html.lvb-pmembres .lvb-rang .lic {
+  position: absolute;
+  left: 0;
+  top: calc(50% + 3px);
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+}
+
+html.lvb-pmembres .lvb-rang .lic i {
+  display: block;
+  font-size: 11px;
+  line-height: 1;
+}
+
+html.lvb-pmembres .lvb-rang .lic i::before {
+  display: block;
+  vertical-align: 0;
+}
+
+html.lvb-pmembres .lvb-rangs .lsep {
+  margin: 4px 12%;
+}
+
+/* SANS ICONES dans les lignes (effacer ce bloc pour les remettre) */
+html.lvb-pmembres .lvb-rang .lic {
+  display: none;
+}
+
+html.lvb-pmembres .lvb-rang dt {
+  padding-left: 0 !important;
+}
+
+/* texte pour lecteurs d'ecran seulement */
+html.lvb-pmembres :is(.lvb-carte,
+html.lvb-pmembres .lvb-filtres) .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* bas de carte : liens */
+html.lvb-pmembres .lvb-carte .userlist_contact {
+  display: none;
+}
+
+html.lvb-pmembres .lvb-carte-liens {
+  grid-area: liens;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+html.lvb-pmembres .lvb-carte-liens a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--textColor);
+}
+
+html.lvb-pmembres .lvb-carte-liens a i {
+  color: var(--accentClr);
+}
+
+html.lvb-pmembres .lvb-carte-liens a:is(:hover,
+html.lvb-pmembres :focus-visible) {
+  color: var(--accentClrDark);
+  box-shadow: inset 0 -1px 0 currentColor;
+}
+
+/* petits ecrans : avatar au-dessus */
+@media (max-width: 480px) {
+  html.lvb-pmembres .userlist .userlist_profil.lvb-carte {
+    grid-template-columns: 1fr;
+    grid-template-areas: "nom" "av" "infos" "liens";
+  }
+
+  html.lvb-pmembres .lvb-carte .userlist_avatar {
+    justify-self: center;
+    width: var(--carteAvatar);
+  }
+
+  html.lvb-pmembres .lvb-rangs {
+    contain: none;
+    max-height: 220px;
+  }
+
+}
+
+/* ===== FILTRES (habitation, domaine, age) au-dessus des cartes ===== */
+html.lvb-pmembres .lvb-filtres {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  margin: 0 0 26px;
+  padding: 24px 30px 26px;
+}
+
+/* le titre du panneau : « ★ cast list ★ » comme sur l'accueil */
+html.lvb-pmembres .lvb-filtres-titre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  font: 400 13px var(--fontTitle);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+html.lvb-pmembres .lvb-filtres-titre svg {
+  color: var(--accent2);
+  flex: 0 0 auto;
+}
+
+/* chaque section, l"une sous l"autre : le titre entre deux lignes pointillees, les choix centres dessous */
+html.lvb-pmembres .lvb-filtre {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+html.lvb-pmembres .lvb-filtre-nom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--textColor);
+}
+
+html.lvb-pmembres .lvb-filtre-nom::before,
+html.lvb-pmembres .lvb-filtre-nom::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px dotted var(--line);
+}
+
+html.lvb-pmembres .lvb-filtre-choix {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 18px;
+  padding: 0 14px;
+}
+
+html.lvb-pmembres .lvb-filtre-choix button {
+  padding: 1px 0 !important;
+  margin: 0;
+  min-height: 0;
+  line-height: 1.5;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+  font: italic 400 12px var(--font);
+  color: var(--textColor);
+  opacity: .75;
+}
+
+/* survol : couleur ; clavier : seulement un contour (un choix deja clique ne reste pas colore) */
+html.lvb-pmembres .lvb-filtre-choix button:hover {
+  opacity: 1;
+  color: var(--accentClrDark);
+}
+
+html.lvb-pmembres .lvb-filtre-choix button:focus-visible {
+  outline: 1px solid var(--accentClr);
+  outline-offset: 3px;
+}
+
+/* le choix actif : droit, en gras, souligne dans la couleur du groupe */
+html.lvb-pmembres .lvb-filtre-choix button[aria-pressed="true"] {
+  opacity: 1;
+  color: var(--accentClrDark);
+  font-style: normal;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accentClr);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* un choix que personne n'a : grise */
+html.lvb-pmembres .lvb-filtre-choix button[aria-disabled="true"] {
+  opacity: .3;
+  cursor: default;
+}
+
+html.lvb-pmembres .lvb-filtre-choix button[aria-disabled="true"]:hover {
+  color: var(--textColor);
+}
+
+html.lvb-pmembres .lvb-filtres-vide {
+  margin: 6px 0 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--textColor);
+  opacity: .7;
+}
+
+html.lvb-pmembres .userlist .lvb-carte[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  html.lvb-pmembres .lvb-filtres {
+    padding: 22px 18px;
+  }
+
+}
+
+/* ===== GRAND ECRAN : la liste reste CENTREE dans la page, le panneau « cast list » se place dans la marge de gauche ===== */
+html.lvb-pmembres .lvb-membres-rang > .lvb-filtres {
+  margin: 0 0 22px;
+}
+
+@media (min-width: 1440px) {
+  /* la zone prend toute la largeur pour que la marge de gauche soit disponible... */
+  html.lvb-pmembres:not(.lvb-index) #main-content:has(.lvb-filtres) {
+    width: calc(100% - 40px);
+  }
+
+  /* ...mais tout le reste (tri, liste) garde la largeur normale, au centre */
+  html.lvb-pmembres #main-content:has(.lvb-filtres) > :not(.lvb-membres-rang) {
+    max-width: 880px;
+    margin-inline: auto;
+  }
+
+  html.lvb-pmembres .lvb-membres-rang {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 880px) 1fr;
+    align-items: start;
+  }
+
+  html.lvb-pmembres .lvb-membres-rang > .container {
+    grid-column: 2;
+  }
+
+  html.lvb-pmembres .lvb-membres-rang > .lvb-filtres {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    width: 240px;
+    margin: 0 20px 0 0;
+    padding: 22px 16px 24px;
+    /* aligne avec le haut du cadre « Membres » */
+  }
+
+  /* dans le panneau : un choix par ligne (deux colonnes nettes quand les choix sont courts, ex. habitation) */
+  html.lvb-pmembres .lvb-membres-rang .lvb-filtre-choix {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 1px 12px;
+    padding: 0 2px 0 14px;
+  }
+
+  html.lvb-pmembres .lvb-membres-rang .lvb-filtre-choix.lvb-deux {
+    grid-template-columns: repeat(2, max-content);
+    column-gap: 12px;
+  }
+
+  html.lvb-pmembres .lvb-membres-rang .lvb-filtre-choix button {
+    text-align: left;
+    white-space: nowrap;
+  }
+
+}
+
+/* ===== RECHERCHE ET TRI au-dessus de la liste (comme la recherche rapide du menu) ===== */
+html.lvb-pmembres .links_bar.lvb-tri-barre {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 22px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+html.lvb-pmembres .lvb-tri {
+  display: block;
+  width: 100%;
+}
+
+html.lvb-pmembres .lvb-tri-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px 28px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+html.lvb-pmembres .lvb-tri-champ {
+  position: relative;
+  display: grid;
+  gap: 4px;
+}
+
+html.lvb-pmembres .lvb-tri-champ label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accentClrDark);
+}
+
+html.lvb-pmembres .lvb-tri .lvb-tri-champ :is(input[type="text"],
+html.lvb-pmembres select) {
+  min-width: 150px;
+  height: 30px;
+  padding: 2px 24px 2px 4px;
+  margin: 0;
+  border: 0 !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--accentClr) 55%, transparent) !important;
+  border-radius: 0;
+  background: transparent;
+  color: var(--textColor) !important;
+  font: italic 400 13px var(--font);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+html.lvb-pmembres .lvb-tri .lvb-tri-recherche input[type="text"] {
+  min-width: 200px;
+}
+
+html.lvb-pmembres .lvb-tri select[hidden] {
+  display: none !important;
+}
+
+/* le bouton du menu : meme allure que le champ de recherche */
+html.lvb-pmembres .lvb-tri .lvb-menu-bouton {
+  min-width: 170px;
+  height: 30px;
+  padding: 2px 24px 2px 4px !important;
+  margin: 0;
+  text-align: left;
+  cursor: pointer;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--accentClr) 55%, transparent);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--textColor);
+  font: italic 400 13px var(--font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html.lvb-pmembres .lvb-tri .lvb-menu-bouton[aria-expanded="true"] {
+  border-bottom-color: var(--accentClr);
+}
+
+html.lvb-pmembres .lvb-tri .lvb-menu-bouton:focus-visible {
+  outline: 1px solid var(--accentClr);
+  outline-offset: 3px;
+}
+
+/* la liste qui s'ouvre, juste sous le champ */
+html.lvb-pmembres .lvb-menu-liste {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--neutralDark);
+  border: 1px solid color-mix(in srgb, var(--accentClr) 45%, transparent);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+html.lvb-pmembres .lvb-menu-liste:focus {
+  outline: none;
+}
+
+html.lvb-pmembres .lvb-menu-liste li {
+  position: relative;
+  padding: 5px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  font: italic 400 13px var(--font);
+  color: var(--textColor);
+}
+
+html.lvb-pmembres .lvb-menu-liste li.lvb-actif {
+  color: var(--accentClrDark);
+  background: color-mix(in srgb, var(--accentClr) 14%, transparent);
+}
+
+/* le choix en cours : droit, en gras, souligne dans la couleur du groupe */
+html.lvb-pmembres .lvb-menu-liste li[aria-selected="true"] {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accentClrDark);
+  text-decoration: underline;
+  text-decoration-color: var(--accentClr);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+html.lvb-pmembres .lvb-tri .lvb-tri-champ :is(input[type="text"],
+html.lvb-pmembres select):focus {
+  outline: none;
+  border-bottom-color: var(--accentClr) !important;
+}
+
+html.lvb-pmembres .lvb-tri .lvb-tri-champ :is(input[type="text"],
+html.lvb-pmembres select):focus-visible {
+  outline: 1px solid var(--accentClr);
+  outline-offset: 3px;
+}
+
+/* les petites icones (loupe, fleche des menus), dans la couleur du groupe */
+html.lvb-pmembres .lvb-tri-champ::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 9px;
+  width: 12px;
+  height: 12px;
+  background: var(--accentClr);
+  pointer-events: none;
+  -webkit-mask: var(--lvbIcone) center / contain no-repeat;
+  mask: var(--lvbIcone) center / contain no-repeat;
+}
+
+html.lvb-pmembres .lvb-tri-champ:has(select) {
+  --lvbIcone: url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"%3E%3Cpath d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="%23000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E");
+}
+
+html.lvb-pmembres .lvb-tri-recherche {
+  --lvbIcone: url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"%3E%3Ccircle cx="7" cy="7" r="4.5" fill="none" stroke="%23000" stroke-width="1.6"/%3E%3Cpath d="M10.5 10.5L14 14" stroke="%23000" stroke-width="1.6" stroke-linecap="round"/%3E%3C/svg%3E");
+}
+
+/* le bouton : comme « repondre au sujet », dans la couleur du groupe */
+html.lvb-pmembres .lvb-tri-ok {
+  height: 30px;
+  padding: 0 2px !important;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+  font: 600 12px var(--font);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accentClrDark);
+}
+
+html.lvb-pmembres .lvb-tri-ok:is(:hover,
+html.lvb-pmembres :focus-visible) {
+  color: var(--ink);
+  box-shadow: inset 0 -1px 0 var(--accentClr);
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  html.lvb-pmembres .lvb-tri-ligne {
+    justify-content: stretch;
+  }
+
+  html.lvb-pmembres .lvb-tri-champ {
+    flex: 1 1 100%;
+  }
+
+  html.lvb-pmembres .lvb-tri .lvb-tri-champ :is(input[type="text"],
+  html.lvb-pmembres select,
+  html.lvb-pmembres .lvb-menu-bouton) {
+    width: 100%;
+  }
+
+}
+
+/* ===== TITRE de la page (meme style que les categories et les sujets) ===== */
+html.lvb-pmembres .lvb-entete-membres {
+  margin: 10px 0 18px;
+}
+
+html.lvb-pmembres .lvb-entete-membres + .links_bar.lvb-tri-barre {
+  margin-top: 0;
+}
+
+/* ===== l'interieur de la carte aussi dans la couleur du membre ===== */
+html.lvb-pmembres .lvb-carte {
+  --lvbTrait: color-mix(in srgb, var(--accentClr) 45%, transparent);
+}
+
+html.lvb-pmembres .lvb-carte .lvb-rang .ldots {
+  border-bottom-color: var(--lvbTrait);
+}
+
+html.lvb-pmembres .lvb-carte .userlist_avatar {
+  border-color: var(--lvbTrait);
+}
+
+html.lvb-pmembres .lvb-carte .lvb-carte-liens {
+  border-top-color: var(--lvbTrait);
+}
+
+html.lvb-pmembres .lvb-carte .lvb-rang dt {
+  color: color-mix(in srgb, var(--accentClrDark) 55%, var(--textColor));
+}
+
+html.lvb-pmembres .lvb-carte .lvb-carte-vu {
+  color: var(--accentClrDark);
+}
