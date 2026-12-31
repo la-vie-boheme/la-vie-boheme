@@ -982,5 +982,20 @@ html.lvb-psujet .lvb-igp)) > .post_body {
   max-width: none;
 }
 
-/* ===== réseaux sociaux (instagram, twitter, tinder…) : un fond sombre derrière chaque message ===== */
-body.rs-libre article.post_row { background: rgb(42, 42, 42) !important; border-radius: 10px !important; padding: 14px 16px !important; margin-bottom: 16px !important; }
+/* ===== réseaux sociaux (instagram, twitter, tinder…) : un cadre ticket (fond sombre, bordure, coins découpés) autour de chaque message ===== */
+body.rs-libre article.post_row {
+  --r: 16.5px;
+  border: 2px solid var(--b, #555) !important;
+  border-radius: 0 !important;
+  padding: 14px 16px !important;
+  margin-bottom: 16px !important;
+  background:
+    radial-gradient(circle at 0 0, transparent var(--r), var(--b, #555) var(--r), var(--b, #555) calc(var(--r) + 2px), transparent calc(var(--r) + 2px)) top left / 20px 20px no-repeat,
+    radial-gradient(circle at 100% 0, transparent var(--r), var(--b, #555) var(--r), var(--b, #555) calc(var(--r) + 2px), transparent calc(var(--r) + 2px)) top right / 20px 20px no-repeat,
+    radial-gradient(circle at 0 100%, transparent var(--r), var(--b, #555) var(--r), var(--b, #555) calc(var(--r) + 2px), transparent calc(var(--r) + 2px)) bottom left / 20px 20px no-repeat,
+    radial-gradient(circle at 100% 100%, transparent var(--r), var(--b, #555) var(--r), var(--b, #555) calc(var(--r) + 2px), transparent calc(var(--r) + 2px)) bottom right / 20px 20px no-repeat,
+    rgb(42, 42, 42) !important;
+  background-origin: border-box !important;
+  -webkit-mask: radial-gradient(circle var(--r) at 0 0, transparent 97%, #000) top left / 51% 51% no-repeat, radial-gradient(circle var(--r) at 100% 0, transparent 97%, #000) top right / 51% 51% no-repeat, radial-gradient(circle var(--r) at 0 100%, transparent 97%, #000) bottom left / 51% 51% no-repeat, radial-gradient(circle var(--r) at 100% 100%, transparent 97%, #000) bottom right / 51% 51% no-repeat;
+  mask: radial-gradient(circle var(--r) at 0 0, transparent 97%, #000) top left / 51% 51% no-repeat, radial-gradient(circle var(--r) at 100% 0, transparent 97%, #000) top right / 51% 51% no-repeat, radial-gradient(circle var(--r) at 0 100%, transparent 97%, #000) bottom left / 51% 51% no-repeat, radial-gradient(circle var(--r) at 100% 100%, transparent 97%, #000) bottom right / 51% 51% no-repeat;
+}
