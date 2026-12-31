@@ -981,3 +981,6 @@ html.lvb-psujet .lvb-igp)) > .post_body {
   width: 100%;
   max-width: none;
 }
+
+/* ===== réseaux sociaux (instagram, twitter, tinder…) : un fond sombre derrière chaque message ===== */
+body.rs-libre article.post_row { background: rgb(42, 42, 42) !important; border-radius: 10px !important; padding: 14px 16px !important; margin-bottom: 16px !important; }
