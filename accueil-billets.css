@@ -1,0 +1,141 @@
+/* ============================================================
+   LA VIE BOHÈME · ACCUEIL · BILLETS DES FORUMS
+   Le sous-titre et la description des billets.
+   ============================================================ */
+
+/* Tous les billets ont la même hauteur */
+.forum.row {
+  height: 183px;
+}
+
+.forum.row .forum_main {
+  min-height: 0;
+}
+/* Ordinateur : plus de place pour le texte du milieu */
+@media (min-width: 641px) {
+  .forum.row .forum_main {
+    padding: 10px 30px 14px 134px !important;
+  }
+}
+/* Sujets et messages : plus petits, passent à la ligne au lieu de déborder */
+.forum.row .forum_stats {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  line-height: 13px;
+  letter-spacing: .5px;
+}
+/* Sous-titre, sur sa propre ligne */
+.forum.row .indic {
+  display: block;
+  margin: 0 0 2px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accentClr, #b29fab);
+}
+/* Description : prend tout l'espace libre et défile si elle est plus longue */
+.forum.row .forum_content {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.forum.row .forum_desc {
+  flex: 1 1 0;
+  min-height: 0;
+  display: block;
+  overflow-y: auto;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accentClrDark, #957b8b) transparent;
+}
+
+.forum.row .forum_desc::-webkit-scrollbar {
+  width: 4px;
+}
+
+.forum.row .forum_desc::-webkit-scrollbar-thumb {
+  background: var(--accentClrDark, #957b8b);
+  border-radius: 4px;
+}
+
+.forum.row .forum_desc br:last-child {
+  display: none;
+}
+
+.forum.row .forum_desc:focus-visible {
+  outline: 1px solid var(--accentClr, #b29fab);
+  outline-offset: 2px;
+}
+/* Liens cachés (ils restent dans la description du panneau) */
+.forum.row .lesptitsliens {
+  display: none !important;
+}
+/* Dernier message toujours au bas du billet.
+   La description va jusqu'à la ligne : en défilant,
+   le texte semble passer derrière elle.
+   Le texte est centré entre la ligne et le cadre. */
+
+.forum.row .forum_main > .forum_details {
+  flex: none;
+  margin-top: -5px;
+  padding-top: 7px;
+}
+/* Trigger warnings (div .np dans la description) : sous la ligne, au-dessus du dernier message */
+.forum.row .forum_details > .np {
+  flex-basis: 100%;
+  display: block;
+  margin: 0 0 4px !important;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--textColor) 80%, transparent);
+}
+
+.forum.row .forum_details > .np .alaffiche {
+  display: inline !important;
+  margin-right: 8px;
+  font-style: normal;
+}
+/* Même allure partout : l'étiquette est ajoutée si elle manque */
+.forum.row .forum_details > .np:not(:has(.alaffiche))::before {
+  content: "trigger warnings";
+  margin-right: 8px;
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accentClr);
+}
+/* Billets sans rangée (« lobby · door 1 ») : le numéro remonte sur la ligne du titre */
+@media (min-width: 641px) {
+  .forum.row.lvb-sans-rang .forum_main {
+    padding-top: 20px !important;
+    padding-bottom: 8px !important;
+  }
+  .forum.row.lvb-sans-rang .ticket_serial {
+    position: absolute;
+    top: 22px;
+    right: 30px;
+  }
+  .forum.row.lvb-sans-rang .forumtitle {
+    padding-right: 70px;
+  }
+}
+/* Petit écran : description complète */
+@media (max-width: 640px) {
+  .forum.row {
+    height: auto;
+  }
+  .forum.row .forum_desc {
+    flex: none;
+    overflow: visible;
+  }
+}

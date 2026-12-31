@@ -1,0 +1,78 @@
+/* ============================================================
+   LA VIE BOHÈME · PROFIL · LIENS DE CONTACT
+   Les liens de contact en icônes.
+   ============================================================ */
+
+.lvb-liens {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.lvb-liens dl,
+.lvb-liens dd,
+.lvb-liens > div {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+}
+
+.lvb-liens .lvb-lien-vide {
+  display: none !important;
+}
+
+.lvb-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 11px/18px var(--font);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--textColor);
+}
+
+.lvb-lien i {
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--accentClr);
+}
+
+.lvb-lien:hover {
+  color: var(--accentClr);
+  box-shadow: inset 0 -1px 0 currentColor;
+}
+
+.lvb-lien:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+}
+
+.post_contact.lvb-liens-post {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 8px;
+  font-size: 0;
+}
+
+.post_contact .lvb-lien i {
+  font-size: 14px;
+}
+
+.post_contact .lvb-lien:hover i {
+  color: var(--accentClrDark);
+}
+
+.post_contact .lvb-lien:hover {
+  box-shadow: none;
+}
+
+.lvb-lien-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

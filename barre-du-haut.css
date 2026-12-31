@@ -1,0 +1,350 @@
+/* ============================================================
+   LA VIE BOHÈME · BARRE DU HAUT
+   Icônes, menu des actes, notifications et le flou derrière le menu.
+   ============================================================ */
+
+.topnav {
+  padding-right: 20px;
+}
+
+.lvb-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.lvb-tool,
+#notiffi_button.lvb-tool {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--textColor);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.lvb-tool:hover,
+.lvb-tool[aria-expanded="true"] {
+  color: var(--accentClrDark);
+  background: var(--soft);
+}
+
+.lvb-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+#notiffi_button .unread_count {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  width: 16px;
+  font-size: 11px;
+  background: var(--accentClr);
+  color: var(--nav);
+}
+
+.lvb-ico {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+}
+
+.lvb-ico svg {
+  grid-area: 1 / 1;
+  transition: opacity .25s, transform .3s;
+}
+
+.lvb-ico .lvb-x {
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+
+[aria-expanded="true"] .lvb-ico .lvb-x {
+  opacity: 1;
+  transform: none;
+}
+
+[aria-expanded="true"] .lvb-ico .lvb-o {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+.lvb-menu,
+#notiffi_panel {
+  position: fixed;
+  top: 57px;
+  right: 0;
+  z-index: 30;
+  width: clamp(260px, 22vw, 325px);
+  height: calc(100vh - 57px);
+  overflow-y: auto;
+  padding: 20px 14px 28px;
+  background: color-mix(in srgb, var(--nav) 72%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-left: 1px solid color-mix(in srgb, var(--textColor) 25%, transparent);
+  opacity: 0;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform .5s ease-in-out, opacity .5s ease-in-out, visibility 0s linear .5s;
+}
+
+.lvb-menu.is-open,
+#notiffi_panel.open {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: transform .5s ease-in-out, opacity .5s ease-in-out;
+}
+
+#notiffi_panel {
+  display: block;
+  --menuSize: auto;
+}
+
+.lvb-act {
+  display: grid;
+  gap: 10px;
+}
+
+.lvb-act + .lvb-act::before {
+  content: "";
+  display: block;
+  width: 70%;
+  height: 1px;
+  margin: 4px 15% 6px;
+  background: color-mix(in srgb, var(--textColor) 35%, transparent);
+  opacity: .35;
+}
+
+.lvb-act h2 {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 0;
+  font-family: var(--fontTitle);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-align: center;
+}
+
+.lvb-act h2 span {
+  font-family: var(--font);
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--textColor);
+}
+
+.lvb-act ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lvb-act a,
+.lvb-menu-theatre {
+  display: inline-block;
+  padding: 4px 7px !important;
+  border: 1px solid color-mix(in srgb, var(--textColor) 35%, transparent);
+  border-radius: 5px;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--textColor);
+  cursor: pointer;
+  transition: color .5s, border-color .5s;
+}
+
+.lvb-act a:hover,
+.lvb-menu-theatre:hover {
+  color: var(--accentClrDark);
+  border-color: var(--accentClr);
+}
+
+.lvb-menu-end {
+  display: grid;
+  justify-items: center;
+  padding-top: 20px;
+}
+
+.lvb-menu-theatre[hidden] {
+  display: none;
+}
+
+#notiffi_panel .all_notifications {
+  max-height: none;
+  padding: 0;
+  background: transparent;
+}
+
+#notiffi_panel .notification {
+  position: relative;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+}
+
+#notiffi_panel .notification:hover {
+  background: var(--soft);
+}
+
+#notiffi_panel .notification:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 15%;
+  width: 70%;
+  height: 1px;
+  background: color-mix(in srgb, var(--textColor) 35%, transparent);
+  opacity: .25;
+}
+
+#notiffi_panel .notif_avatar {
+  height: 45px;
+  flex: none;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+#notiffi_panel .notif_content {
+  font-size: 12px;
+  line-height: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#notiffi_panel .notif_content a,
+#notiffi_panel .notif_content strong {
+  color: var(--accentClrDark);
+}
+
+#notiffi_panel .notif_time {
+  font-size: 11px;
+}
+
+#notiffi_panel .notification.unread .notif_icon {
+  background: var(--accentClr);
+}
+
+#notiffi_panel .notif_close {
+  opacity: 0;
+}
+
+#notiffi_panel .notification:hover .notif_close,
+#notiffi_panel .notif_close:focus-visible {
+  opacity: 1;
+}
+
+#notiffi_panel .notiffi_manage {
+  margin-bottom: 14px;
+  font-size: 11px;
+}
+
+.lvb-collapsed .theatre {
+  display: none;
+}
+
+.lvb-collapsed .marquee {
+  height: 88px;
+}
+
+.lvb-collapsed .band,
+.lvb-collapsed .band :is(.bh, .stimg, .stbtn svg) {
+  animation: none;
+}
+
+.lvb-collapsed .band {
+  --blk: 56px;
+  height: 88px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: rgba(var(--band), .85);
+}
+
+.lvb-collapsed .band .bh {
+  font-size: 12px;
+}
+
+.lvb-collapsed .band .stimg {
+  width: 34px;
+  height: 34px;
+}
+
+.lvb-collapsed .band .stbtn svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lvb-menu,
+  .lvb-menu.is-open,
+  #notiffi_panel,
+  #notiffi_panel.open,
+  .lvb-ico svg {
+    transition: none;
+  }
+}
+
+/* ---------- flou derrière le menu et les notifications ---------- */
+
+#lvb-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  background: color-mix(in srgb, var(--neutralDark, #000) 35%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s, visibility .25s;
+}
+
+body.lvb-voile-on #lvb-voile {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #lvb-voile {
+    transition: none;
+  }
+
+}
+
+.lvb-arrows {
+  right: auto !important;
+  left: 16px !important;
+}

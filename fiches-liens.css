@@ -1,0 +1,350 @@
+/* ============================================================
+   LA VIE BOHÈME · FICHES DE LIENS
+   Le cadre des fiches de liens et les couleurs des tags.
+   ============================================================ */
+
+/* le cadre */
+.fl {
+  --fl-vert: #3e4c39;
+  --fl-trait: color-mix(in srgb, var(--fl-vert) 45%, transparent);
+  max-width: 480px;
+  margin: 0 auto;
+  font-family: var(--font, Poppins, sans-serif);
+  text-align: left;
+}
+
+html[data-color-scheme="dark"] .fl {
+  --fl-vert: #8fa189;
+}
+/* titre de section : famille ...... blood is thicker */
+.fl-titre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 26px 0 12px;
+}
+
+.fl > .fl-titre:first-child {
+  margin-top: 0;
+}
+
+.fl-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--fl-trait);
+  border-radius: 8px;
+  color: var(--fl-vert);
+  font-size: 16px;
+}
+
+.fl-nom {
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--textColor);
+  white-space: nowrap;
+}
+
+.fl-points {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 1px dotted color-mix(in srgb, var(--textColor) 40%, transparent);
+  transform: translateY(2px);
+}
+
+.fl-sous {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--fl-vert);
+  text-align: right;
+}
+/* un lien : avatar, nom, phrase */
+.fl-lien {
+  margin: 0 0 12px;
+}
+
+.fl-lien,
+.fl-lien > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+details.fl-lien {
+  display: block;
+}
+
+.fl-lien > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.fl-lien > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fl-lien > summary:focus-visible {
+  outline: 1px solid var(--fl-vert);
+  outline-offset: 3px;
+}
+
+.fl-av {
+  flex: none;
+  position: relative;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border: 1px solid var(--fl-c, var(--fl-trait));
+  border-radius: 50%;
+}
+
+.fl-av img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fl-av img[src=""],
+.fl-av img:not([src]) {
+  display: none;
+}
+
+.fl-av::before {
+  content: "\F4E1";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  font-family: bootstrap-icons;
+  font-size: 15px;
+  color: var(--fl-vert);
+}
+
+.fl-av {
+  isolation: isolate;
+}
+
+.fl-tx {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--textColor);
+}
+
+.fl-tx > b {
+  display: block;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--fl-c, var(--textColor));
+}
+
+.fl-tx > b a,
+.fl-tx > b a.mentiontag {
+  color: inherit !important;
+  background: none !important;
+  padding: 0 !important;
+  text-decoration: none;
+}
+
+.fl-tx > i {
+  font-style: italic;
+}
+/* le + qui devient x, et le texte long */
+.fl-x {
+  flex: none;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--fl-vert);
+  transition: transform .2s;
+}
+
+.fl-x::before {
+  content: "+";
+}
+
+details[open] > summary .fl-x {
+  transform: rotate(45deg);
+}
+
+.fl-plus {
+  margin: 8px 0 4px 46px;
+  padding: 0 0 0 10px;
+  border-left: 1px solid var(--fl-trait);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--textColor);
+}
+/* lieux fréquentés */
+.fl-lieu {
+  margin: 0 0 6px;
+  font-size: 11px;
+  color: var(--textColor);
+}
+
+.fl-lieu > b {
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--fl-vert);
+}
+
+.fl-lieu > i {
+  font-style: italic;
+}
+/* résumé du personnage (premier message) */
+.fl-pb,
+.fl-hs {
+  margin: 0 0 6px;
+}
+
+.fl-pb {
+  text-align: center;
+}
+
+.fl-band {
+  margin: 0 0 14px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--fl-trait);
+  font-family: var(--fontTitle, Rye, serif);
+  font-size: 13px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--textColor);
+}
+
+.fl .fl-nomp {
+  margin: 0;
+  font-family: var(--fontTitle, Rye, serif);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--textColor);
+}
+
+.fl-star {
+  margin: 6px 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.fl-star > b {
+  font-weight: 400;
+  color: var(--fl-vert);
+}
+
+.fl-gifs {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.fl-gifs img {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  aspect-ratio: 268 / 150;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.fl-gifs img[src=""] {
+  display: none;
+}
+
+.fl-q {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.fl-hs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fl-photo {
+  flex: none;
+  width: 96px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.fl-photo[src=""] {
+  display: none;
+}
+
+.fl-hs .fl-nomp {
+  font-size: 22px;
+}
+
+.fl-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 8px;
+}
+
+.fl-h::before,
+.fl-h::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--fl-trait);
+}
+
+.fl-h::before {
+  flex: 0 0 22px;
+}
+
+.fl-h > b {
+  font-family: var(--fontTitle, Rye, serif);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--textColor);
+}
+
+.fl-r {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 7px 0;
+  border-bottom: 1px dotted color-mix(in srgb, var(--textColor) 30%, transparent);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--textColor);
+}
+
+.fl-r > i {
+  font-size: 12px;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: right;
+  color: var(--fl-vert);
+}
+
+.fl-r + .fl-titre {
+  margin-top: 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-x {
+    transition: none;
+  }
+}
