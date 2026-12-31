@@ -230,7 +230,9 @@ img[src*="jdecked/twemoji"] {
 /* la boîte des couleurs : sans la palette de carrés, avec un champ pour le code hexa */
 .sceditor-color-picker .sceditor-color-grid { display: none !important; }
 .lvb-hexa { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px; background: var(--neutralDark); }
-.lvb-hexa label { font: 400 10px/1 var(--font); letter-spacing: 2px; text-transform: uppercase; color: var(--textColor); white-space: nowrap; }
+/* l'étiquette reste lue par les lecteurs d'écran, mais cachée à l'écran */
+.lvb-hexa label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lvb-hexa { box-sizing: border-box; width: 100%; }
 .lvb-hexa input { flex: 1; min-width: 0; padding: 4px 6px !important; background: transparent !important; color: var(--textColorAccent) !important; border: var(--border) !important; border-radius: 3px; font: 400 12px var(--font); }
 .lvb-hexa input[aria-invalid="true"] { border-color: #c0504d !important; }
 .lvb-hexa button { padding: 4px 8px !important; background: none !important; border: var(--border) !important; border-radius: 3px; color: var(--textColorAccent); font: 400 10px var(--font); letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
