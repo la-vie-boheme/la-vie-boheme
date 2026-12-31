@@ -999,3 +999,5 @@ body.rs-libre article.post_row {
   -webkit-mask: radial-gradient(circle var(--r) at 0 0, transparent 97%, #000) top left / 51% 51% no-repeat, radial-gradient(circle var(--r) at 100% 0, transparent 97%, #000) top right / 51% 51% no-repeat, radial-gradient(circle var(--r) at 0 100%, transparent 97%, #000) bottom left / 51% 51% no-repeat, radial-gradient(circle var(--r) at 100% 100%, transparent 97%, #000) bottom right / 51% 51% no-repeat;
   mask: radial-gradient(circle var(--r) at 0 0, transparent 97%, #000) top left / 51% 51% no-repeat, radial-gradient(circle var(--r) at 100% 0, transparent 97%, #000) top right / 51% 51% no-repeat, radial-gradient(circle var(--r) at 0 100%, transparent 97%, #000) bottom left / 51% 51% no-repeat, radial-gradient(circle var(--r) at 100% 100%, transparent 97%, #000) bottom right / 51% 51% no-repeat;
 }
+/* la petite ligne grise entre les messages n'est plus utile avec le cadre */
+body.rs-libre article.post_row::before { display: none !important; }
