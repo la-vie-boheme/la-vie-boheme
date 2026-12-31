@@ -1,0 +1,537 @@
+/* ============================================================
+   LA VIE BOHÈME · CALENDRIERS
+   Calendrier du forum, de Feinstein's, de Joe's Pub et du staff.
+   ============================================================ */
+
+.lvbcal {
+  --cal-ink: var(--g-ink,var(--ink,#2e2229));
+  --cal-txt: var(--txt,#313131);
+  --cal-a: var(--acc-d,var(--acc,#523b4a));
+  --cal-b: var(--acc2-d,var(--acc2,#4b4268));
+  --cal-line: color-mix(in srgb,var(--cal-a) 35%,transparent);
+  --cal-soft: color-mix(in srgb,var(--cal-a) 12%,transparent);
+  --cal-day: color-mix(in srgb,currentColor 8%,transparent);
+  --cal-today: var(--acc,#7a5a6e);
+  --cal-cand: #3f8a8a;
+  --cal-vote: #bf6547;
+  --cal-rappel: #9673a0;
+  --cal-activite: #5f87b3;
+  --cal-tony: #a8842a;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  container-type: inline-size;
+  font-family: Poppins,sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--cal-txt);
+}
+
+.lvbcal * {
+  box-sizing: border-box;
+}
+
+.lvbcal-top {
+  display: grid;
+  grid-template-columns: 44px minmax(0,1fr) 44px;
+  align-items: center;
+}
+
+.lvbcal-title {
+  margin: 0;
+  font-family: Rye,serif;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 3px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--cal-ink);
+}
+
+.lvbcal-nav {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 18px;
+  color: var(--cal-a);
+  cursor: pointer;
+}
+
+.lvbcal-nav:hover {
+  background: var(--cal-soft);
+}
+
+.lvbcal-nav:focus-visible,
+.lvbcal-today:focus-visible {
+  outline: 2px solid var(--cal-a);
+  outline-offset: 1px;
+}
+
+.lvbcal-status {
+  margin: 6px 0 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--cal-soft);
+  text-align: center;
+  color: var(--cal-ink);
+}
+
+.lvbcal-status b {
+  font-weight: 600;
+}
+
+.lvbcal-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.lvbcal-grid th {
+  padding: 0 0 6px;
+  font-weight: 400;
+  font-variant: small-caps;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-align: center;
+  color: var(--cal-b);
+}
+
+.lvbcal-grid td {
+  height: 48px;
+  padding: 5px 2px 3px;
+  border: 1px solid var(--cal-line);
+  vertical-align: top;
+  text-align: center;
+}
+
+.lvbcal-grid td.has-ev {
+  background: var(--cal-day);
+}
+
+.lvbcal-grid td.is-today {
+  outline: 2px solid var(--cal-today);
+  outline-offset: -2px;
+}
+
+.lvbcal-grid td.is-today .lvbcal-n {
+  font-weight: 600;
+  color: var(--cal-ink);
+}
+
+.lvbcal-n {
+  display: block;
+  line-height: 16px;
+}
+
+.lvbcal-ms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 3px;
+}
+
+.lvbcal-m {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+}
+
+.lvbcal-m.cand {
+  border-radius: 50%;
+  background: var(--cal-cand);
+}
+
+.lvbcal-m.vote {
+  background: var(--cal-vote);
+  transform: rotate(45deg) scale(.85);
+}
+
+.lvbcal-m.rappel {
+  border-radius: 50%;
+  border: 2px solid var(--cal-rappel);
+}
+
+.lvbcal-m.activite {
+  width: 11px;
+  height: 11px;
+  background: var(--cal-activite);
+  clip-path: polygon(50% 0,63% 35%,100% 38%,71% 60%,82% 96%,50% 76%,18% 96%,29% 60%,0 38%,37% 35%);
+}
+
+.lvbcal-m.tony {
+  width: 14px;
+  height: 14px;
+  color: var(--cal-tony);
+}
+
+.lvbcal-m.tony svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lvbcal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 10px 0 14px;
+  font-size: 11px;
+}
+
+.lvbcal-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lvbcal-h {
+  margin: 0 0 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cal-line);
+  font-family: Rye,serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--cal-ink);
+}
+
+.lvbcal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lvbcal-list li {
+  display: grid;
+  grid-template-columns: 48px 14px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--cal-soft);
+}
+
+.lvbcal-list li.is-past {
+  opacity: .6;
+}
+
+.lvbcal-d {
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--cal-a);
+}
+
+.lvbcal-t {
+  min-width: 0;
+}
+
+.lvbcal-t a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.lvbcal-time {
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  color: color-mix(in srgb,var(--c,var(--cal-b)) 72%,currentColor);
+}
+
+.lvbcal-none {
+  margin: 8px 0;
+  text-align: center;
+  font-style: italic;
+}
+
+.lvbcal-today {
+  display: block;
+  margin: 10px auto 0;
+  min-height: 36px;
+  padding: 0 12px;
+  background: none;
+  border: 1px solid var(--cal-line);
+  border-radius: 5px;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cal-txt);
+  cursor: pointer;
+}
+
+.lvbcal-today[hidden] {
+  display: none;
+}
+
+.lvbcal-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lvbcal-evs {
+  display: none;
+}
+
+.lvbcal-ev {
+  display: block;
+  text-align: left;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.lvbcal-evt {
+  font-weight: 700;
+  white-space: nowrap;
+  color: color-mix(in srgb,var(--c,var(--cal-b)) 72%,currentColor);
+}
+
+.lvbcal .c-cand {
+  --c: var(--cal-cand);
+}
+
+.lvbcal .c-vote {
+  --c: var(--cal-vote);
+}
+
+.lvbcal .c-rappel {
+  --c: var(--cal-rappel);
+}
+
+.lvbcal .c-activite {
+  --c: var(--cal-activite);
+}
+
+.lvbcal .c-tony {
+  --c: var(--cal-tony);
+}
+
+.lvbcal-ev .lvbcal-m {
+  display: none;
+}
+
+.lvbcal-ev .lvbcal-m.tony {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+
+.lvbcal.is-inside {
+  max-width: 860px;
+}
+
+.is-inside .lvbcal-grid td {
+  height: 92px;
+  padding: 5px 3px 6px;
+}
+
+.is-inside .lvbcal-n {
+  text-align: left;
+  margin-bottom: 4px;
+}
+
+.is-inside .lvbcal-ms,
+.is-inside .lvbcal-legend,
+.is-inside .lvbcal-list .lvbcal-m {
+  display: none;
+}
+
+.is-inside .lvbcal-h {
+  margin-top: 14px;
+}
+
+.is-inside .lvbcal-list li {
+  grid-template-columns: 48px minmax(0,1fr) auto;
+}
+
+.is-inside .lvbcal-evs {
+  display: grid;
+  gap: 5px;
+}
+
+@container (max-width:600px) {
+  .is-inside .lvbcal-grid td {
+    height: 48px;
+    padding: 5px 2px 3px;
+  }
+
+  .is-inside .lvbcal-n {
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  .is-inside .lvbcal-evs {
+    display: none;
+  }
+
+  .is-inside .lvbcal-ms,
+  .is-inside .lvbcal-legend {
+    display: flex;
+  }
+
+  .is-inside .lvbcal-h {
+    margin-top: 0;
+  }
+
+  .is-inside .lvbcal-list .lvbcal-m {
+    display: inline-block;
+  }
+
+  .is-inside .lvbcal-list li {
+    grid-template-columns: 48px 14px minmax(0,1fr) auto;
+  }
+
+}
+
+.lvbcal {
+  --cal-spectacle: #c27a85;
+}
+
+.lvbcal-m.spectacle {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--cal-spectacle);
+}
+
+.lvbcal .c-spectacle {
+  --c: var(--cal-spectacle);
+}
+
+.lvbcal-add {
+  display: grid;
+  gap: 8px;
+  margin: 16px auto 0;
+  padding: 14px;
+  max-width: 520px;
+  border: 1px dashed var(--cal-line);
+  border-radius: 8px;
+}
+
+.lvbcal-add h3 {
+  margin: 0;
+  text-align: center;
+  font-family: Rye,serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cal-ink);
+}
+
+.lvbcal-add .rang {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lvbcal-add label {
+  display: grid;
+  gap: 3px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cal-b);
+}
+
+.lvbcal-add input,
+.lvbcal-add select {
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 7px 9px;
+  border: 1px solid var(--cal-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cal-txt);
+}
+
+.lvbcal-add select option {
+  color: #222;
+}
+
+.lvbcal-add button {
+  justify-self: center;
+  padding: 7px 16px;
+  border: 1px solid var(--cal-a);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cal-txt);
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lvbcal-add .etat {
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+  min-height: 1.2em;
+}
+
+.lvbcal-del {
+  margin-left: 8px;
+  padding: 0 6px;
+  border: none;
+  background: none;
+  color: var(--cal-b);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.lvbcal-cache {
+  display: none!important;
+}
+
+.lvbcal-list li:has(.lvbcal-del) {
+  grid-template-columns: 48px 14px minmax(0,1fr) auto auto;
+}
+
+.is-inside .lvbcal-list li:has(.lvbcal-del) {
+  grid-template-columns: 48px minmax(0,1fr) auto auto;
+}
+
+@container (max-width:600px) {
+  .is-inside .lvbcal-list li:has(.lvbcal-del) {
+    grid-template-columns: 48px 14px minmax(0,1fr) auto auto;
+  }
+
+}
+
+[data-color-scheme=dark] .lvbcal {
+  --cal-txt: #c7c7c7;
+  --cal-ink: #e5e5e5;
+  --cal-a: #bdbdbd;
+  --cal-b: #a8a8a8;
+  --cal-today: #e5e5e5;
+}
+
+html:not([data-color-scheme=dark]) .lvbcal {
+  --cal-txt: #313131;
+  --cal-ink: #171717;
+  --cal-a: #4a4a4a;
+  --cal-b: #5a5a5a;
+  --cal-today: #313131;
+}

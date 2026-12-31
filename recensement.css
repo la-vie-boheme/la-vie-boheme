@@ -1,0 +1,106 @@
+/* ============================================================
+   LA VIE BOHÈME · RECENSEMENT
+   Le recensement automatique du mois.
+   ============================================================ */
+
+.lvb-rec {
+  display: grid;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.lvb-rec-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.lvb-rec-head h2 {
+  margin: 0;
+  min-width: 12ch;
+  font-family: var(--fontTitle, serif);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink, inherit);
+}
+
+.lvb-rec-head button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0 !important;
+  border: 1px solid var(--line, currentColor);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.lvb-rec-head button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.lvb-rec-status {
+  text-align: center;
+  font-style: italic;
+}
+
+.lvb-rec h3 {
+  margin: 6px 0 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent2Dark, inherit);
+}
+
+.lvb-rec ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lvb-rec li {
+  display: grid;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid var(--line, rgba(128,128,128,.3));
+  border-radius: 5px;
+}
+
+.lvb-rec-who {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.lvb-rec-n {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.lvb-rec-topics {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.lvb-rec-absent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lvb-rec-absent span {
+  padding: 3px 8px;
+  border: 1px dashed var(--line, rgba(128,128,128,.4));
+  border-radius: 5px;
+  font-size: 12px;
+}

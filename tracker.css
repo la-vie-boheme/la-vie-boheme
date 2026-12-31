@@ -1,0 +1,227 @@
+/* ============================================================
+   LA VIE BOHÈME · TRACKER DES RP
+   Les sections du tracker dans la fiche de liens.
+   ============================================================ */
+
+#rp-tracker .rpt-sections {
+  display: grid;
+  gap: 18px;
+}
+
+#rp-tracker .rpt-sous {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+
+#rp-tracker .rpt-sous h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#rp-tracker .rpt-section .rpt-list {
+  max-height: 260px;
+}
+
+#rp-tracker .rpt-attente-mark {
+  background: #c9a14a;
+}
+
+#rp-tracker .rpt-fini .rpt-item {
+  opacity: .75;
+}
+
+#rp-tracker {
+  /* PERSONNALISATION */
+  --rpt-background: var(--neutral, #eeeeee);
+  --rpt-background-item: var(--neutralDark, #dddddd);
+  --rpt-text: var(--textColor, #444444);
+  --rpt-border: var(--border, #cccccc);
+  --rpt-red: #b66b73;
+  --rpt-green: #779881;
+  --rpt-gray: #999999;
+  --rpt-radius: 5px;
+  --rpt-height: 350px;
+  /* CONTENEUR GENERAL */
+  box-sizing: border-box;
+  width: 100%;
+  margin: 20px 0;
+  padding: 20px;
+  background: var(--rpt-background);
+  color: var(--rpt-text);
+  border-radius: var(--rpt-radius);
+}
+
+/* EN-TETE */
+#rp-tracker .rpt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rpt-border);
+}
+
+#rp-tracker .rpt-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* COMPTEUR */
+#rp-tracker .rpt-counter {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* MESSAGE DE CHARGEMENT */
+#rp-tracker .rpt-loading {
+  margin: 5px 0 15px;
+  font-size: 11px;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+#rp-tracker .rpt-loading[hidden] {
+  display: none !important;
+}
+
+/* LISTE DES RPS */
+#rp-tracker .rpt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: var(--rpt-height);
+  overflow-y: auto;
+  padding-right: 5px;
+  font-size: 11px;
+}
+
+/* CONTENEUR D'UN RP */
+#rp-tracker .rpt-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--rpt-background-item);
+  border-radius: var(--rpt-radius);
+}
+
+/* INDICATEUR DE STATUT */
+#rp-tracker .rpt-marker {
+  display: block;
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* RP A REPONDRE */
+#rp-tracker .rpt-reply {
+  background: var(--rpt-red);
+}
+
+/* RP EN ATTENTE */
+#rp-tracker .rpt-waiting {
+  background: var(--rpt-green);
+}
+
+/* STATUT INCONNU */
+#rp-tracker .rpt-unknown {
+  background: var(--rpt-gray);
+}
+
+/* INFORMATIONS DU RP */
+#rp-tracker .rpt-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* TITRE DU RP */
+#rp-tracker .rpt-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rpt-text);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+#rp-tracker .rpt-title:hover {
+  text-decoration: underline;
+}
+
+/* DERNIERE REPONSE */
+#rp-tracker .rpt-author {
+  margin-top: 4px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+#rp-tracker .rpt-author-name {
+  font-weight: 600;
+}
+
+#rp-tracker .rpt-author-reply {
+  color: var(--rpt-red);
+}
+
+#rp-tracker .rpt-author-waiting {
+  color: var(--rpt-green);
+}
+
+#rp-tracker .rpt-author-unknown {
+  color: var(--rpt-gray);
+}
+
+/* DATE D'OUVERTURE */
+#rp-tracker .rpt-opening {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 3px;
+  text-align: right;
+}
+
+#rp-tracker .rpt-opening-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.7;
+}
+
+#rp-tracker .rpt-opening small {
+  font-size: 10px;
+}
+
+/* VERSION MOBILE */
+@media screen and (max-width: 600px) {
+  #rp-tracker {
+    padding: 12px;
+  }
+
+  #rp-tracker .rpt-item {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  #rp-tracker .rpt-opening {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    text-align: left;
+    gap: 5px;
+  }
+
+}

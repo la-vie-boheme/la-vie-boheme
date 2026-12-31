@@ -1,0 +1,207 @@
+/* ============================================================
+   LA VIE BOHÈME · BANQUE ET BODEGA
+   Les lignes, le solde, les demandes et le bouton « traitée ».
+   ============================================================ */
+
+/* le forum ajoute un <br> à chaque retour à la ligne du message : on les ignore */
+.lvb-bq br {
+  display: none;
+}
+
+.lvb-bq {
+  --b-line: rgba(128, 128, 128, .3);
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.lvb-bq-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 6px;
+}
+
+.lvb-bq-tete h2 {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.lvb-solde {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.lvb-solde b {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.lvb-bq-intro {
+  margin: 0 0 8px;
+  font-size: 11px;
+  opacity: .75;
+}
+
+.lvb-bq-ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 5px 0;
+  border-top: 1px dashed var(--b-line);
+}
+
+.lvb-bq-ligne small {
+  display: block;
+  font-size: 10px;
+  opacity: .6;
+}
+
+.lvb-bq-ligne .prix {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lvb-bq-ligne .act {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: .5;
+}
+
+.lvb-bq-ligne .act.reclamer,
+.lvb-bq-ligne .act.acheter {
+  opacity: 1;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lvb-bq-ligne .act.manque {
+  opacity: .45;
+  cursor: default;
+  text-decoration: none;
+}
+
+.lvb-bq-ouvert {
+  display: grid;
+  gap: 6px;
+  padding: 4px 0 8px 12px;
+}
+
+.lvb-bq-ouvert[hidden] {
+  display: none;
+}
+
+.lvb-bq-ouvert .rang {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.lvb-bq-ouvert input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--b-line);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+}
+
+.lvb-bq-ouvert button {
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lvb-bq-ouvert p {
+  margin: 0;
+  font-size: 11px;
+  font-style: italic;
+  opacity: .8;
+}
+
+.lvb-bq-check {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+}
+
+.lvb-bq-check li::before {
+  content: "○ ";
+}
+
+.lvb-bq-check li.ok::before {
+  content: "✓ ";
+}
+
+/* les demandes postées (réclamations et achats) */
+.lvb-demande {
+  display: grid;
+  gap: 3px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  border: 1px solid rgba(128, 128, 128, .3);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.lvb-demande .d-type {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+.lvb-demande .d-quoi {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lvb-demande .d-etat {
+  justify-self: start;
+  margin-top: 3px;
+  padding: 1px 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: .8;
+}
+
+.lvb-demande .d-etat.attente {
+  border-style: dashed;
+}
+
+.lvb-demande button.d-etat {
+  cursor: pointer;
+}
+
+/* les réponses « traité » restent cachées */
+.post:has(.lvb-bq-traite) {
+  display: none !important;
+}

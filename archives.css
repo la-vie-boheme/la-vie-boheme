@@ -1,0 +1,53 @@
+/* ============================================================
+   LA VIE BOHÈME · SUJETS À ARCHIVER
+   La liste du staff, sous le recensement.
+   ============================================================ */
+
+.lvb-arch {
+  display: grid;
+  gap: 10px;
+  margin: 18px auto 0;
+  padding: 14px;
+  max-width: 640px;
+  border: 1px dashed rgba(128,128,128,.5);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.lvb-arch h3 {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.lvb-arch label {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.lvb-arch small {
+  opacity: .7;
+}
+
+.lvb-arch button {
+  justify-self: center;
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.lvb-arch .etat {
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+}
