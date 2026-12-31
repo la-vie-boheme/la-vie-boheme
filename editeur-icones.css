@@ -210,4 +210,5 @@ img[src*="jdecked/twemoji"] {
 .sceditor-button-source.hover:not(:hover):not(:focus-visible):not(.lvb-ouvert) {
   background: transparent !important;
   box-shadow: none !important;
+  outline: none !important;
 }
