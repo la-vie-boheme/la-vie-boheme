@@ -226,3 +226,6 @@ img[src*="jdecked/twemoji"] {
   outline: 1px solid var(--accentClr, var(--neutralDarker)) !important;
   background: var(--neutral) !important;
 }
+
+/* la boîte des couleurs : seulement le sélecteur, sans la palette de carrés */
+.sceditor-color-picker .sceditor-color-grid { display: none !important; }
