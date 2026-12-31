@@ -82,6 +82,36 @@
   justify-content: center;
   height: 34px;
   padding: 0 !important;
+/* ---------- icônes Phosphor dans la barre de l'éditeur ---------- */
+
+.sceditor-button.lvb-ph > div {
+  display: none !important;
+}
+
+.sceditor-button.lvb-ph {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background-image: none !important;
+  text-indent: 0 !important;
+}
+
+.sceditor-button.lvb-ph > i {
+  font-size: 17px;
+  line-height: 1;
+  text-indent: 0;
+  color: var(--textColor);
+}
+
+.sceditor-button.lvb-ph:hover > i,
+.sceditor-button.lvb-ph.active > i {
+  color: var(--textColorAccent);
+}
+
+.sceditor-button.lvb-ph.disabled > i {
+  opacity: .35;
+}
+
   background: none;
   color: var(--textColorAccent);
   border: 1px solid transparent;
