@@ -206,9 +206,14 @@ img[src*="jdecked/twemoji"] {
   opacity: .35;
 }
 
-/* le bouton « basculer le mode d'édition » : pareil que les autres (l'éditeur le laisse allumé en mode code) */
-.sceditor-button-source.hover:not(:hover):not(:focus-visible):not(.lvb-ouvert) {
+/* le bouton « basculer le mode d'édition » : allumé en mode visuel, éteint en mode code */
+.sceditor-button-source:not(:hover):not(:focus-visible):not(.lvb-visuel) {
   background: transparent !important;
   box-shadow: none !important;
   outline: none !important;
 }
+.sceditor-button-source.lvb-visuel {
+  outline: 1px solid var(--neutralDarker);
+  background: var(--neutral) !important;
+}
+.sceditor-button-source.lvb-visuel > i { color: var(--textColorAccent); }
