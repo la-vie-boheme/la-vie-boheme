@@ -212,3 +212,43 @@
 .post:has(.lvb-bq-traite) {
   display: none !important;
 }
+
+/* ---------- plusieurs choix à la fois ---------- */
+/* la ligne choisie */
+.lvb-bq-ligne.choisie > :first-child { color: var(--textColorAccent); }
+.lvb-bq-ligne .act[aria-pressed="true"] { text-decoration: none; color: var(--accentClr, var(--textColorAccent)); }
+
+/* la barre en bas : nombre de choix, total, bouton */
+.lvb-bq-panier {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--accentClr, var(--b-line));
+  border-radius: 4px;
+}
+.lvb-bq-panier[hidden] { display: none; }
+.lvb-bq-panier .resume { margin: 0; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
+.lvb-bq-panier .resume b { font-size: 13px; letter-spacing: 0; }
+.lvb-bq-panier .trop { color: #c0504d; }
+.lvb-bq-panier button {
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.lvb-bq-panier button:disabled { opacity: .4; cursor: not-allowed; }
+.lvb-bq-panier .etat { flex-basis: 100%; margin: 0; font-size: 11px; font-style: italic; }
+.lvb-bq-panier .etat:empty { display: none; }
+
+/* le total dans la demande envoyée */
+.lvb-demande .d-total { margin-top: 4px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
