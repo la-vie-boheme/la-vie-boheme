@@ -205,3 +205,9 @@ img[src*="jdecked/twemoji"] {
 .sceditor-button.lvb-ph.disabled > i {
   opacity: .35;
 }
+
+/* le bouton « basculer le mode d'édition » : pareil que les autres (l'éditeur le laisse allumé en mode code) */
+.sceditor-button-source.hover:not(:hover):not(:focus-visible):not(.lvb-ouvert) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
