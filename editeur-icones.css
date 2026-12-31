@@ -20,12 +20,23 @@
 .lvb-ico-btn[aria-expanded="true"] > i { color: var(--textColorAccent); }
 
 .lvb-ico-panneau {
+  /* une petite boîte sous le bouton, comme le panneau des couleurs */
+  position: absolute;
+  z-index: 10;
+  width: 300px;
+  max-width: calc(100% - 12px);
+  box-sizing: border-box;
   padding: 6px;
-  margin-bottom: 6px;
   color: var(--textColor);
   background: var(--neutralDark);
   border: var(--border);
   border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+
+.lvb-ico-panneau .lvb-ico-grille {
+  max-height: 220px;
+  overflow-y: auto;
 }
 .lvb-ico-panneau[hidden] { display: none; }
 
