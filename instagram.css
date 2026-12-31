@@ -1425,3 +1425,352 @@ html[data-color-scheme="dark"] .ig-act-item .ig-ic {
   }
 
 }
+
+
+/* ---------- formulaire du profil instagram ---------- */
+
+#lvb-ig-form {
+  max-width: 520px;
+  margin: 0 auto 40px;
+}
+
+#lvb-ig-form .ig-choix label span,
+#lvb-ig-form .ig-outils label span {
+  all: unset;
+  display: inline;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  background: none;
+  width: auto;
+  height: auto;
+}
+
+#lvb-ig-form .ig-choix label,
+#lvb-ig-form .ig-outils label {
+  font-size: 11px;
+  color: inherit;
+}
+
+#lvb-ig-form .ig-outils input {
+  all: revert;
+  margin: 0;
+}
+
+.ig-choix {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 0 0 6px;
+  border: 0;
+  padding: 0;
+}
+
+.ig-choix legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.ig-choix label {
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  opacity: .7;
+}
+
+.ig-choix input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.ig-choix label:has(input:checked) {
+  opacity: 1;
+  font-weight: 600;
+  border-bottom-color: currentColor;
+}
+
+.ig-choix label:has(input:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.ig-aide {
+  text-align: center;
+  font-size: 12px;
+  opacity: .75;
+  margin: 0 0 10px;
+}
+
+.ig-outils {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 14px;
+  font-size: 12px;
+}
+
+#lvb-ig-form username.sans-badge::after {
+  display: none!important;
+}
+
+.ig-outils label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+
+#lvb-ig-form .ig-ed {
+  outline: none;
+  cursor: text;
+  border-bottom: 1px dotted currentColor;
+  min-width: 2ch;
+  display: inline-block;
+}
+
+#lvb-ig-form .ig-ed:empty::before {
+  content: attr(data-ph);
+  opacity: .5;
+  font-style: italic;
+}
+
+#lvb-ig-form .ig-ed:focus {
+  border-bottom-style: solid;
+  background: rgba(127,127,127,.12);
+}
+
+#lvb-ig-form .ig-ed.ig-long {
+  display: block;
+  white-space: pre-wrap;
+}
+
+#lvb-ig-form .ig-cliquable {
+  cursor: pointer;
+}
+
+#lvb-ig-form .ig-cliquable:hover {
+  opacity: .8;
+}
+
+#lvb-ig-form .ig-cliquable:focus-visible {
+  outline: 3px solid #0095f6;
+  outline-offset: 2px;
+}
+
+#lvb-ig-form .ig-plus {
+  display: block;
+  margin: 8px auto;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 1px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #0095f6;
+}
+
+#lvb-ig-form .ig-plus:hover,
+#lvb-ig-form .ig-plus:focus-visible {
+  text-decoration: underline;
+}
+
+.ig-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 22px 0 0;
+}
+
+.ig-actions button {
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+  color: inherit;
+  box-shadow: inset 0 -1px 0 currentColor;
+}
+
+.ig-actions button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.ig-actions .ig-publier {
+  font-weight: 600;
+}
+
+.ig-actions button[disabled] {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.ig-statut {
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  min-height: 1.4em;
+  margin: 8px 0 0;
+}
+
+.ig-dialog {
+  max-width: 420px;
+  width: 90%;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  padding: 20px 22px;
+  background: var(--neutral,#fff);
+  color: var(--textColor,#222);
+  font-size: 13px;
+}
+
+.ig-dialog::backdrop {
+  background: rgba(0,0,0,.45);
+}
+
+.ig-dialog h2 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ig-dialog label {
+  display: grid;
+  gap: 6px;
+}
+
+.ig-dialog .ig-lien {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+}
+
+
+/* ---------- lieu et musique qui défilent ---------- */
+
+.ig-rot {
+  display: inline-grid !important;
+  min-width: 0;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.ig-rot > .loca,
+.ig-rot > .music-info {
+  grid-area: 1 / 1;
+  transform: translateY(110%);
+  opacity: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ig-rot > .ig-on {
+  transform: none;
+  opacity: 1;
+}
+
+.ig-rot > .ig-in {
+  animation: igIn .45s ease both;
+}
+
+.ig-rot > .ig-out {
+  animation: igOut .45s ease both;
+}
+
+@keyframes igIn {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+
+}
+
+@keyframes igOut {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ig-rot > .ig-in,
+  .ig-rot > .ig-out {
+    animation-duration: .01s;
+  }
+
+}
+
+*:has(> highlight) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-width: 0;
+  max-width: 100%;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+}
+
+*:has(> highlight)::-webkit-scrollbar {
+  display: none;
+}
+
+*:has(> highlight).ig-tire {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+*:has(> highlight) {
+  display: flex !important;
+  gap: 0 !important;
+  justify-content: flex-start !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+cadreinsta {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+highlight {
+  flex: 0 0 22.2% !important;
+  width: 22.2% !important;
+  min-width: 0;
+  display: grid !important;
+  justify-items: center;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+}
