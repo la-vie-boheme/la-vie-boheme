@@ -227,5 +227,5 @@ img[src*="jdecked/twemoji"] {
   background: var(--neutral) !important;
 }
 
-/* la boîte des couleurs : seulement le sélecteur, sans la palette de carrés */
-.sceditor-color-picker .sceditor-color-grid { display: none !important; }
+/* la boîte des couleurs reste cachée : le bouton ouvre directement le sélecteur du navigateur */
+.sceditor-dropdown.sceditor-color-picker { opacity: 0 !important; pointer-events: none !important; }
