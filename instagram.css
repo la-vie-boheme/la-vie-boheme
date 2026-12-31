@@ -1765,6 +1765,12 @@ cadreinsta {
   grid-template-columns: minmax(0, 1fr) !important;
 }
 
+/* le cercle autour de la photo de profil : toujours rond */
+cadreinsta nostory {
+  height: auto !important;
+  aspect-ratio: 1;
+}
+
 highlight {
   flex: 0 0 22.2% !important;
   width: 22.2% !important;
