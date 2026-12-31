@@ -158,3 +158,24 @@
 .post:has(.lvb-loge-ligne) {
   display: none !important;
 }
+
+/* ===== onglets et « comment ça marche » ===== */
+/* onglets carrés */
+.lvb-loge-filtres:not(.lvb-loge-quartiers) { display:flex; flex-wrap:wrap; justify-content:center; gap:0 !important; border-bottom:1px solid var(--neutralDarker, #444); margin-bottom:14px; }
+.lvb-loge-filtres:not(.lvb-loge-quartiers) button { border-radius:0 !important; border:0 !important; border-bottom:2px solid transparent !important; background:transparent !important; box-shadow:none !important; padding:8px 16px !important; margin-bottom:-1px; opacity:.7; }
+.lvb-loge-filtres:not(.lvb-loge-quartiers) button[aria-pressed="true"] { border-bottom-color: var(--accentClr, currentColor) !important; color: var(--textColorAccent) !important; opacity:1; }
+.lvb-loge-quartiers button { border-radius:2px !important; }
+.lvb-loge-quartiers button[aria-pressed="true"] { border-color: var(--accentClr, currentColor) !important; }
+/* comment ça marche */
+.lvb-loge-guide .lvb-loge-intro { border:1px solid var(--accentClr, #888); background:var(--neutral); padding:16px 20px; margin-bottom:18px; text-align:center; }
+.lvb-loge-guide h2, .lvb-loge-guide .lvb-prix h3 { font-family:var(--fontTitle); font-weight:400; letter-spacing:3px; color:var(--textColorAccent); }
+.lvb-loge-guide .lvb-prix > p:first-of-type { font-size:12px; opacity:.85; text-align:center; margin:0 auto 14px; max-width:560px; }
+.lvb-loge-guide .lvb-prix h4 { margin:12px 0 0; padding:10px 14px 4px; background:var(--neutral); border-left:3px solid var(--accentClr, #888); color:var(--textColorAccent); letter-spacing:1px; }
+.lvb-loge-guide .lvb-prix h4 + p { margin:0; padding:0 14px 12px; background:var(--neutral); border-left:3px solid var(--accentClr, #888); font-size:12px; line-height:1.6; }
+.lvb-loge-guide .lvb-prix h4 + p i { display:block; color:var(--accentClr); margin-bottom:4px; }
+.lvb-loge-guide .lvb-prix h4 + p b { display:inline-block; margin-top:6px; color:var(--textColorAccent); border-top:1px dashed var(--neutralDarker, #555); padding-top:6px; width:100%; }
+
+.lvb-loge-guide .lvb-prix { max-width:620px; margin:0 auto; }
+.lvb-loge-guide .lvb-prix > h3, .lvb-loge-guide .lvb-prix > p:first-of-type { text-align:center; }
+.lvb-loge-guide .lvb-prix h4 { background: color-mix(in srgb, var(--accentClr, #888) 12%, transparent) !important; }
+.lvb-loge-guide .lvb-prix h4 + p { background: color-mix(in srgb, var(--accentClr, #888) 12%, transparent) !important; }
