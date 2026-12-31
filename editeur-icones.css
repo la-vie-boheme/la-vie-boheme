@@ -213,7 +213,8 @@ img[src*="jdecked/twemoji"] {
   outline: none !important;
 }
 .sceditor-button-source.lvb-visuel {
-  outline: 1px solid var(--neutralDarker);
+  /* le contour prend la couleur du groupe du membre */
+  outline: 1px solid var(--accentClr, var(--neutralDarker)) !important;
   background: var(--neutral) !important;
 }
 .sceditor-button-source.lvb-visuel > i { color: var(--textColorAccent); }
