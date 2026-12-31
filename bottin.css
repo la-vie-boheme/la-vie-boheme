@@ -1,0 +1,137 @@
+/* ============================================================
+   LA VIE BOHÈME · BOTTIN DES AVATARS
+   Le bottin des avatars.
+   ============================================================ */
+
+/* ===== BOTTIN DES AVATARS ===== */
+#lvb-bottin-avatars {
+  max-width: 620px;
+  margin: 0 auto;
+  font-family: var(--font);
+  color: var(--textColor);
+}
+
+.lvb-bav-resume {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: .75;
+}
+
+.lvb-bav-lettre + .lvb-bav-lettre {
+  margin-top: 18px;
+}
+/* la lettre : petite, en Rye, avec une ligne */
+.lvb-bav-titre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  font: 400 15px var(--fontTitle);
+  letter-spacing: 3px;
+  color: var(--accentClrDark);
+}
+
+.lvb-bav-titre::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid color-mix(in srgb, var(--accentClr) 35%, transparent);
+}
+
+.lvb-bav-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* une ligne : avatar .......... personnage */
+.lvb-bav-ligne {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 13px;
+}
+
+.lvb-bav-avatar {
+  font-weight: 500;
+}
+
+.lvb-bav-points {
+  flex: 1;
+  min-width: 20px;
+  border-bottom: 1px dotted color-mix(in srgb, var(--accentClr) 45%, transparent);
+}
+
+.lvb-bav-qui {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 2px 8px;
+  text-align: right;
+}
+/* le personnage, dans la couleur de son groupe */
+.lvb-bav-nom {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--accentClrDark);
+}
+
+.lvb-bav-nom:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lvb-bav-nom:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+}
+
+.lvb-bav-etat {
+  font-size: 11px;
+  font-style: italic;
+  opacity: .7;
+}
+/* réservé : en italique ; expiré (staff seulement) : barré et pâle */
+.lvb-bav-reserve .lvb-bav-avatar {
+  font-style: italic;
+}
+
+.lvb-bav-expire {
+  opacity: .5;
+}
+
+.lvb-bav-expire .lvb-bav-avatar {
+  text-decoration: line-through;
+}
+
+.lvb-bav-doublon {
+  font-style: normal;
+  font-weight: 600;
+  opacity: 1;
+  color: var(--accent2Dark);
+}
+
+.lvb-bav-vide {
+  text-align: center;
+  font-style: italic;
+  opacity: .7;
+}
+
+@media (max-width: 520px) {
+  .lvb-bav-ligne {
+    flex-wrap: wrap;
+  }
+  .lvb-bav-points {
+    display: none;
+  }
+  .lvb-bav-qui {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
