@@ -1,0 +1,1336 @@
+/* ============================================================
+   LA VIE BOHÈME · BALISES
+   Les balises des couleurs de groupe : <perf>, <perfgras>, <perffond>…
+   Les couleurs elles-mêmes sont dans le CSS principal (--groupe-performers, etc.) :
+   changez-les là-bas, les balises suivent.
+   Styles : (rien) texte · gras · ital · titre · sous · flou · fond · fondf (fond foncé)
+            etiq (étiquette) · etiqf (étiquette foncée) · surl (surligné)
+   ============================================================ */
+
+/* ---------- performers ---------- */
+
+perf {
+  color: var(--groupe-performers);
+}
+
+perfgras {
+  color: var(--groupe-performers);
+  font-weight: 700;
+}
+
+perfital {
+  color: var(--groupe-performers);
+  font-style: italic;
+}
+
+perftitre {
+  color: var(--groupe-performers);
+  display: block;
+  margin: 10px 0 4px;
+  font-family: var(--fontTitle);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+perfsous {
+  color: var(--groupe-performers);
+  display: block;
+  margin: 0 0 10px;
+  font-family: var(--font);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+perfflou {
+  color: var(--groupe-performers);
+  filter: blur(4px);
+  transition: filter .3s;
+  cursor: help;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+perfflou:hover,
+perfflou:active,
+perfflou:focus {
+  filter: none;
+}
+
+perffond {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-performers) 70%, black);
+}
+
+perffondf {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #1b1b1b;
+  background: var(--groupe-performers);
+}
+
+perfetiq {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-performers) 70%, black);
+}
+
+perfetiqf {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  background: var(--groupe-performers);
+}
+
+perfsurl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--textColor);
+  padding: 0 2px;
+  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-performers) 55%, transparent);
+}
+
+/* ---------- création ---------- */
+
+crea {
+  color: var(--groupe-creation);
+}
+
+creagras {
+  color: var(--groupe-creation);
+  font-weight: 700;
+}
+
+creaital {
+  color: var(--groupe-creation);
+  font-style: italic;
+}
+
+creatitre {
+  color: var(--groupe-creation);
+  display: block;
+  margin: 10px 0 4px;
+  font-family: var(--fontTitle);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+creasous {
+  color: var(--groupe-creation);
+  display: block;
+  margin: 0 0 10px;
+  font-family: var(--font);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+creaflou {
+  color: var(--groupe-creation);
+  filter: blur(4px);
+  transition: filter .3s;
+  cursor: help;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+creaflou:hover,
+creaflou:active,
+creaflou:focus {
+  filter: none;
+}
+
+creafond {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-creation) 70%, black);
+}
+
+creafondf {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #1b1b1b;
+  background: var(--groupe-creation);
+}
+
+creaetiq {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-creation) 70%, black);
+}
+
+creaetiqf {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  background: var(--groupe-creation);
+}
+
+creasurl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--textColor);
+  padding: 0 2px;
+  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-creation) 55%, transparent);
+}
+
+/* ---------- production ---------- */
+
+prod {
+  color: var(--groupe-production);
+}
+
+prodgras {
+  color: var(--groupe-production);
+  font-weight: 700;
+}
+
+prodital {
+  color: var(--groupe-production);
+  font-style: italic;
+}
+
+prodtitre {
+  color: var(--groupe-production);
+  display: block;
+  margin: 10px 0 4px;
+  font-family: var(--fontTitle);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+prodsous {
+  color: var(--groupe-production);
+  display: block;
+  margin: 0 0 10px;
+  font-family: var(--font);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+prodflou {
+  color: var(--groupe-production);
+  filter: blur(4px);
+  transition: filter .3s;
+  cursor: help;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+prodflou:hover,
+prodflou:active,
+prodflou:focus {
+  filter: none;
+}
+
+prodfond {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-production) 70%, black);
+}
+
+prodfondf {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #1b1b1b;
+  background: var(--groupe-production);
+}
+
+prodetiq {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-production) 70%, black);
+}
+
+prodetiqf {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  background: var(--groupe-production);
+}
+
+prodsurl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--textColor);
+  padding: 0 2px;
+  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-production) 55%, transparent);
+}
+
+/* ---------- administration ---------- */
+
+admin {
+  color: var(--groupe-administration);
+}
+
+admingras {
+  color: var(--groupe-administration);
+  font-weight: 700;
+}
+
+adminital {
+  color: var(--groupe-administration);
+  font-style: italic;
+}
+
+admintitre {
+  color: var(--groupe-administration);
+  display: block;
+  margin: 10px 0 4px;
+  font-family: var(--fontTitle);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+adminsous {
+  color: var(--groupe-administration);
+  display: block;
+  margin: 0 0 10px;
+  font-family: var(--font);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+adminflou {
+  color: var(--groupe-administration);
+  filter: blur(4px);
+  transition: filter .3s;
+  cursor: help;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+adminflou:hover,
+adminflou:active,
+adminflou:focus {
+  filter: none;
+}
+
+adminfond {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-administration) 70%, black);
+}
+
+adminfondf {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #1b1b1b;
+  background: var(--groupe-administration);
+}
+
+adminetiq {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-administration) 70%, black);
+}
+
+adminetiqf {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  background: var(--groupe-administration);
+}
+
+adminsurl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--textColor);
+  padding: 0 2px;
+  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-administration) 55%, transparent);
+}
+
+/* ---------- artisans ---------- */
+
+arti {
+  color: var(--groupe-artisans);
+}
+
+artigras {
+  color: var(--groupe-artisans);
+  font-weight: 700;
+}
+
+artiital {
+  color: var(--groupe-artisans);
+  font-style: italic;
+}
+
+artititre {
+  color: var(--groupe-artisans);
+  display: block;
+  margin: 10px 0 4px;
+  font-family: var(--fontTitle);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+artisous {
+  color: var(--groupe-artisans);
+  display: block;
+  margin: 0 0 10px;
+  font-family: var(--font);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+artiflou {
+  color: var(--groupe-artisans);
+  filter: blur(4px);
+  transition: filter .3s;
+  cursor: help;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+artiflou:hover,
+artiflou:active,
+artiflou:focus {
+  filter: none;
+}
+
+artifond {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-artisans) 70%, black);
+}
+
+artifondf {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #1b1b1b;
+  background: var(--groupe-artisans);
+}
+
+artietiq {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-artisans) 70%, black);
+}
+
+artietiqf {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  background: var(--groupe-artisans);
+}
+
+artisurl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--textColor);
+  padding: 0 2px;
+  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-artisans) 55%, transparent);
+}
+
+/* ---------- new yorkers ---------- */
+
+ny {
+  color: var(--groupe-newyorkers);
+}
+
+nygras {
+  color: var(--groupe-newyorkers);
+  font-weight: 700;
+}
+
+nyital {
+  color: var(--groupe-newyorkers);
+  font-style: italic;
+}
+
+nytitre {
+  color: var(--groupe-newyorkers);
+  display: block;
+  margin: 10px 0 4px;
+  font-family: var(--fontTitle);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+nysous {
+  color: var(--groupe-newyorkers);
+  display: block;
+  margin: 0 0 10px;
+  font-family: var(--font);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+nyflou {
+  color: var(--groupe-newyorkers);
+  filter: blur(4px);
+  transition: filter .3s;
+  cursor: help;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+nyflou:hover,
+nyflou:active,
+nyflou:focus {
+  filter: none;
+}
+
+nyfond {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-newyorkers) 70%, black);
+}
+
+nyfondf {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #1b1b1b;
+  background: var(--groupe-newyorkers);
+}
+
+nyetiq {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-newyorkers) 70%, black);
+}
+
+nyetiqf {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  background: var(--groupe-newyorkers);
+}
+
+nysurl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--textColor);
+  padding: 0 2px;
+  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-newyorkers) 55%, transparent);
+}
+
+/* ---------- touristes ---------- */
+
+tour {
+  color: var(--groupe-touristes);
+}
+
+tourgras {
+  color: var(--groupe-touristes);
+  font-weight: 700;
+}
+
+tourital {
+  color: var(--groupe-touristes);
+  font-style: italic;
+}
+
+tourtitre {
+  color: var(--groupe-touristes);
+  display: block;
+  margin: 10px 0 4px;
+  font-family: var(--fontTitle);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+toursous {
+  color: var(--groupe-touristes);
+  display: block;
+  margin: 0 0 10px;
+  font-family: var(--font);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+tourflou {
+  color: var(--groupe-touristes);
+  filter: blur(4px);
+  transition: filter .3s;
+  cursor: help;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+tourflou:hover,
+tourflou:active,
+tourflou:focus {
+  filter: none;
+}
+
+tourfond {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-touristes) 70%, black);
+}
+
+tourfondf {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #1b1b1b;
+  background: var(--groupe-touristes);
+}
+
+touretiq {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-touristes) 70%, black);
+}
+
+touretiqf {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  background: var(--groupe-touristes);
+}
+
+toursurl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--textColor);
+  padding: 0 2px;
+  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-touristes) 55%, transparent);
+}
+
+/* ---------- sans groupe ---------- */
+
+aucun {
+  color: var(--groupe-aucun);
+}
+
+aucungras {
+  color: var(--groupe-aucun);
+  font-weight: 700;
+}
+
+aucunital {
+  color: var(--groupe-aucun);
+  font-style: italic;
+}
+
+aucuntitre {
+  color: var(--groupe-aucun);
+  display: block;
+  margin: 10px 0 4px;
+  font-family: var(--fontTitle);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+aucunsous {
+  color: var(--groupe-aucun);
+  display: block;
+  margin: 0 0 10px;
+  font-family: var(--font);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+aucunflou {
+  color: var(--groupe-aucun);
+  filter: blur(4px);
+  transition: filter .3s;
+  cursor: help;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+aucunflou:hover,
+aucunflou:active,
+aucunflou:focus {
+  filter: none;
+}
+
+aucunfond {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-aucun) 70%, black);
+}
+
+aucunfondf {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #1b1b1b;
+  background: var(--groupe-aucun);
+}
+
+aucunetiq {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ececec;
+  background: color-mix(in srgb, var(--groupe-aucun) 70%, black);
+}
+
+aucunetiqf {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  background: var(--groupe-aucun);
+}
+
+aucunsurl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--textColor);
+  padding: 0 2px;
+  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-aucun) 55%, transparent);
+}
+
+/* ---------- blanc ---------- */
+
+blanc {
+  color: #fff;
+}
+
+blancgras {
+  color: #fff;
+  font-weight: 700;
+}
+
+blancital {
+  color: #fff;
+  font-style: italic;
+}
+
+blanctitre {
+  color: #fff;
+  display: block;
+  margin: 10px 0 4px;
+  font-family: var(--fontTitle);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+blancsous {
+  color: #fff;
+  display: block;
+  margin: 0 0 10px;
+  font-family: var(--font);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+blancflou {
+  color: #fff;
+  filter: blur(4px);
+  transition: filter .3s;
+  cursor: help;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+blancflou:hover,
+blancflou:active,
+blancflou:focus {
+  filter: none;
+}
+
+blancfond {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ececec;
+  background: color-mix(in srgb, #fff 70%, black);
+}
+
+blancfondf {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #1b1b1b;
+  background: #fff;
+}
+
+blancetiq {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ececec;
+  background: color-mix(in srgb, #fff 70%, black);
+}
+
+blancetiqf {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  background: #fff;
+}
+
+blancsurl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--textColor);
+  padding: 0 2px;
+  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, #fff 55%, transparent);
+}
+
+/* ---------- noir ---------- */
+
+noir {
+  color: #000;
+}
+
+noirgras {
+  color: #000;
+  font-weight: 700;
+}
+
+noirital {
+  color: #000;
+  font-style: italic;
+}
+
+noirtitre {
+  color: #000;
+  display: block;
+  margin: 10px 0 4px;
+  font-family: var(--fontTitle);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+noirsous {
+  color: #000;
+  display: block;
+  margin: 0 0 10px;
+  font-family: var(--font);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+noirflou {
+  color: #000;
+  filter: blur(4px);
+  transition: filter .3s;
+  cursor: help;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+noirflou:hover,
+noirflou:active,
+noirflou:focus {
+  filter: none;
+}
+
+noirfond {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ececec;
+  background: color-mix(in srgb, #000 70%, black);
+}
+
+noirfondf {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #1b1b1b;
+  background: #000;
+}
+
+noiretiq {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ececec;
+  background: color-mix(in srgb, #000 70%, black);
+}
+
+noiretiqf {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  background: #000;
+}
+
+noirsurl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--textColor);
+  padding: 0 2px;
+  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, #000 55%, transparent);
+}
+
+/* ---------- texte ---------- */
+
+texte {
+  color: var(--textColorAccent);
+}
+
+textegras {
+  color: var(--textColorAccent);
+  font-weight: 700;
+}
+
+texteital {
+  color: var(--textColorAccent);
+  font-style: italic;
+}
+
+textetitre {
+  color: var(--textColorAccent);
+  display: block;
+  margin: 10px 0 4px;
+  font-family: var(--fontTitle);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+textesous {
+  color: var(--textColorAccent);
+  display: block;
+  margin: 0 0 10px;
+  font-family: var(--font);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+texteflou {
+  color: var(--textColorAccent);
+  filter: blur(4px);
+  transition: filter .3s;
+  cursor: help;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+texteflou:hover,
+texteflou:active,
+texteflou:focus {
+  filter: none;
+}
+
+textefond {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ececec;
+  background: color-mix(in srgb, var(--textColorAccent) 70%, black);
+}
+
+textefondf {
+  padding: 1px 3px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #1b1b1b;
+  background: var(--textColorAccent);
+}
+
+texteetiq {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ececec;
+  background: color-mix(in srgb, var(--textColorAccent) 70%, black);
+}
+
+texteetiqf {
+  padding: 1px 4px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  background: var(--textColorAccent);
+}
+
+textesurl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--textColor);
+  padding: 0 2px;
+  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--textColorAccent) 55%, transparent);
+}
+
+/* ============================================================
+   LE PANNEAU « AFFICHER LES BALISES » SOUS L'ÉDITEUR
+   ============================================================ */
+
+button.lvb-bal-ouvrir {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 6px;
+  background: var(--neutralDark);
+  color: var(--textColor);
+  border: var(--border);
+  border-radius: 4px;
+  font-family: var(--font);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: lowercase;
+  cursor: pointer;
+}
+
+button.lvb-bal-ouvrir:hover {
+  color: var(--textColorAccent);
+}
+
+.lvb-bal-panneau {
+  padding: 6px;
+  color: var(--textColor);
+  margin-bottom: 6px;
+  background: var(--neutralDark);
+  border: var(--border);
+  border-radius: 4px;
+}
+
+.lvb-bal-aide {
+  color: var(--textColor);
+  margin: 0 0 8px;
+  font-size: 11px;
+  opacity: .75;
+}
+
+.lvb-bal-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0 2px 6px;
+}
+
+.lvb-bal-onglet {
+  padding: 2px 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid transparent !important;
+  color: var(--textColor);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 400;
+  opacity: .6;
+  cursor: pointer;
+}
+
+.lvb-bal-onglet:hover {
+  opacity: 1;
+}
+
+.lvb-bal-onglet[data-v="gras"] {
+  font-weight: 700;
+}
+
+.lvb-bal-onglet[data-v="ital"] {
+  font-style: italic;
+}
+
+.lvb-bal-onglet[data-v="titre"] {
+  font-family: var(--fontTitle);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.lvb-bal-onglet[data-v="flou"] {
+  filter: blur(1.5px);
+}
+
+.lvb-bal-onglet[data-v="sous"] {
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.lvb-bal-onglet[data-v="etiq"],
+.lvb-bal-onglet[data-v="etiqf"],
+.lvb-bal-onglet[data-v="surl"] {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.lvb-bal-grille button > [data-v^="fond"],
+.lvb-bal-grille button > [data-v="surl"] {
+  font-size: 11px;
+}
+
+.lvb-bal-grille button > [data-v^="etiq"] {
+  font-size: 9px;
+}
+
+.lvb-bal-onglet[aria-pressed="true"] {
+  opacity: 1;
+  color: var(--textColorAccent);
+}
+
+.lvb-bal-grille {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.lvb-bal-grille button {
+  padding: 3px 7px;
+  background: none;
+  border: var(--border);
+  border-radius: 3px;
+  line-height: 1.2;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.lvb-bal-grille button:hover,
+.lvb-bal-grille button:focus-visible {
+  border-color: currentColor;
+  outline: none;
+}
+
+.lvb-bal-grille button > * {
+  display: inline !important;
+  margin: 0 !important;
+  font-size: 12px;
+}
+
+.lvb-bal-grille button > [data-v="titre"] {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.lvb-bal-grille button:hover > [data-v="flou"] {
+  filter: blur(4px);
+}
+
+.lvb-bal-grille button > [data-v="sous"] {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* le blanc reste lisible en mode clair */
+.lvb-bal-grille button.lvb-bal-fonce {
+  background: #2a2a2a;
+}
+
+.lvb-bal-grille button.lvb-bal-clair {
+  background: #d8d8d8;
+}
