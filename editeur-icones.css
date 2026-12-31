@@ -213,8 +213,16 @@ img[src*="jdecked/twemoji"] {
   outline: none !important;
 }
 .sceditor-button-source.lvb-visuel {
-  /* le contour prend la couleur du groupe du membre */
-  outline: 1px solid var(--accentClr, var(--neutralDarker)) !important;
   background: var(--neutral) !important;
 }
 .sceditor-button-source.lvb-visuel > i { color: var(--textColorAccent); }
+
+/* tous les boutons « choisis » de l'éditeur (gras actif, alignement, boîte ouverte, mode visuel) :
+   le contour prend la couleur du groupe du membre */
+.sceditor-button.active,
+.sceditor-button.lvb-ouvert,
+.sceditor-button-source.lvb-visuel,
+.lvb-ico-btn[aria-expanded="true"] {
+  outline: 1px solid var(--accentClr, var(--neutralDarker)) !important;
+  background: var(--neutral) !important;
+}
