@@ -1,30 +1,90 @@
 /* ============================================================
    LA VIE BOHÈME · BALISES
    Les balises des couleurs de groupe : <perf>, <perfgras>, <perffond>…
-   Les couleurs elles-mêmes sont dans le CSS principal (--groupe-performers, etc.) :
-   changez-les là-bas, les balises suivent.
    Styles : (rien) texte · gras · ital · titre · sous · flou · fond · fondf (fond foncé)
             etiq (étiquette) · etiqf (étiquette foncée) · surl (surligné)
+
+   1. LES COULEURS : une ligne par groupe. Les couleurs elles-mêmes sont dans le CSS
+      principal (--groupe-performers, etc.) : changez-les là-bas, les balises suivent.
+   2. LES STYLES : écrits une seule fois, pour tous les groupes (var(--bal) = la couleur du groupe).
+   Pour ajouter un groupe : une ligne dans 1., et son préfixe dans chaque liste de 2.
    ============================================================ */
 
-/* ---------- performers ---------- */
+/* ---------- 1. les couleurs ---------- */
 
-perf {
-  color: var(--groupe-performers);
+/* performers */
+perf, perfgras, perfital, perftitre, perfsous, perfflou, perffond, perffondf, perfetiq, perfetiqf, perfsurl {
+  --bal: var(--groupe-performers);
 }
 
-perfgras {
-  color: var(--groupe-performers);
+/* création */
+crea, creagras, creaital, creatitre, creasous, creaflou, creafond, creafondf, creaetiq, creaetiqf, creasurl {
+  --bal: var(--groupe-creation);
+}
+
+/* production */
+prod, prodgras, prodital, prodtitre, prodsous, prodflou, prodfond, prodfondf, prodetiq, prodetiqf, prodsurl {
+  --bal: var(--groupe-production);
+}
+
+/* administration */
+admin, admingras, adminital, admintitre, adminsous, adminflou, adminfond, adminfondf, adminetiq, adminetiqf, adminsurl {
+  --bal: var(--groupe-administration);
+}
+
+/* artisans */
+arti, artigras, artiital, artititre, artisous, artiflou, artifond, artifondf, artietiq, artietiqf, artisurl {
+  --bal: var(--groupe-artisans);
+}
+
+/* new yorkers */
+ny, nygras, nyital, nytitre, nysous, nyflou, nyfond, nyfondf, nyetiq, nyetiqf, nysurl {
+  --bal: var(--groupe-newyorkers);
+}
+
+/* touristes */
+tour, tourgras, tourital, tourtitre, toursous, tourflou, tourfond, tourfondf, touretiq, touretiqf, toursurl {
+  --bal: var(--groupe-touristes);
+}
+
+/* sans groupe */
+aucun, aucungras, aucunital, aucuntitre, aucunsous, aucunflou, aucunfond, aucunfondf, aucunetiq, aucunetiqf, aucunsurl {
+  --bal: var(--groupe-aucun);
+}
+
+/* blanc */
+blanc, blancgras, blancital, blanctitre, blancsous, blancflou, blancfond, blancfondf, blancetiq, blancetiqf, blancsurl {
+  --bal: #fff;
+}
+
+/* noir */
+noir, noirgras, noirital, noirtitre, noirsous, noirflou, noirfond, noirfondf, noiretiq, noiretiqf, noirsurl {
+  --bal: #000;
+}
+
+/* texte */
+texte, textegras, texteital, textetitre, textesous, texteflou, textefond, textefondf, texteetiq, texteetiqf, textesurl {
+  --bal: var(--textColorAccent);
+}
+
+/* ---------- 2. les styles ---------- */
+
+:is(perf, crea, prod, admin, arti, ny, tour, aucun, blanc, noir, texte) {
+  color: var(--bal);
+}
+
+:is(perfgras, creagras, prodgras, admingras, artigras, nygras, tourgras, aucungras, blancgras, noirgras, textegras) {
+  color: var(--bal);
   font-weight: 700;
 }
 
-perfital {
-  color: var(--groupe-performers);
+:is(perfital, creaital, prodital, adminital, artiital, nyital, tourital, aucunital, blancital, noirital, texteital) {
+  color: var(--bal);
   font-style: italic;
 }
 
-perftitre {
-  color: var(--groupe-performers);
+:is(perftitre, creatitre, prodtitre, admintitre, artititre, nytitre, tourtitre, aucuntitre, blanctitre, noirtitre, textetitre) {
+  color: var(--bal);
   display: block;
   margin: 10px 0 4px;
   font-family: var(--fontTitle);
@@ -36,8 +96,8 @@ perftitre {
   text-align: center;
 }
 
-perfsous {
-  color: var(--groupe-performers);
+:is(perfsous, creasous, prodsous, adminsous, artisous, nysous, toursous, aucunsous, blancsous, noirsous, textesous) {
+  color: var(--bal);
   display: block;
   margin: 0 0 10px;
   font-family: var(--font);
@@ -48,8 +108,8 @@ perfsous {
   text-align: center;
 }
 
-perfflou {
-  color: var(--groupe-performers);
+:is(perfflou, creaflou, prodflou, adminflou, artiflou, nyflou, tourflou, aucunflou, blancflou, noirflou, texteflou) {
+  color: var(--bal);
   filter: blur(4px);
   transition: filter .3s;
   cursor: help;
@@ -57,51 +117,51 @@ perfflou {
   user-select: none;
 }
 
-perfflou:hover,
-perfflou:active,
-perfflou:focus {
+:is(perfflou, creaflou, prodflou, adminflou, artiflou, nyflou, tourflou, aucunflou, blancflou, noirflou, texteflou):hover,
+:is(perfflou, creaflou, prodflou, adminflou, artiflou, nyflou, tourflou, aucunflou, blancflou, noirflou, texteflou):active,
+:is(perfflou, creaflou, prodflou, adminflou, artiflou, nyflou, tourflou, aucunflou, blancflou, noirflou, texteflou):focus {
   filter: none;
 }
 
-perffond {
+:is(perffond, creafond, prodfond, adminfond, artifond, nyfond, tourfond, aucunfond, blancfond, noirfond, textefond) {
   padding: 1px 3px;
   border-radius: 2px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1px;
   color: #ececec;
-  background: color-mix(in srgb, var(--groupe-performers) 70%, black);
+  background: color-mix(in srgb, var(--bal) 70%, black);
 }
 
-perffondf {
+:is(perffondf, creafondf, prodfondf, adminfondf, artifondf, nyfondf, tourfondf, aucunfondf, blancfondf, noirfondf, textefondf) {
   padding: 1px 3px;
   border-radius: 2px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1px;
   color: #1b1b1b;
-  background: var(--groupe-performers);
+  background: var(--bal);
 }
 
-perfetiq {
+:is(perfetiq, creaetiq, prodetiq, adminetiq, artietiq, nyetiq, touretiq, aucunetiq, blancetiq, noiretiq, texteetiq) {
   padding: 1px 4px;
   font-size: 9px;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #ececec;
-  background: color-mix(in srgb, var(--groupe-performers) 70%, black);
+  background: color-mix(in srgb, var(--bal) 70%, black);
 }
 
-perfetiqf {
+:is(perfetiqf, creaetiqf, prodetiqf, adminetiqf, artietiqf, nyetiqf, touretiqf, aucunetiqf, blancetiqf, noiretiqf, texteetiqf) {
   padding: 1px 4px;
   font-size: 9px;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #1b1b1b;
-  background: var(--groupe-performers);
+  background: var(--bal);
 }
 
-perfsurl {
+:is(perfsurl, creasurl, prodsurl, adminsurl, artisurl, nysurl, toursurl, aucunsurl, blancsurl, noirsurl, textesurl) {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -110,1067 +170,7 @@ perfsurl {
   text-decoration: none;
   color: var(--textColor);
   padding: 0 2px;
-  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-performers) 55%, transparent);
-}
-
-/* ---------- création ---------- */
-
-crea {
-  color: var(--groupe-creation);
-}
-
-creagras {
-  color: var(--groupe-creation);
-  font-weight: 700;
-}
-
-creaital {
-  color: var(--groupe-creation);
-  font-style: italic;
-}
-
-creatitre {
-  color: var(--groupe-creation);
-  display: block;
-  margin: 10px 0 4px;
-  font-family: var(--fontTitle);
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-creasous {
-  color: var(--groupe-creation);
-  display: block;
-  margin: 0 0 10px;
-  font-family: var(--font);
-  font-size: 10px;
-  line-height: 1.6;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-creaflou {
-  color: var(--groupe-creation);
-  filter: blur(4px);
-  transition: filter .3s;
-  cursor: help;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-creaflou:hover,
-creaflou:active,
-creaflou:focus {
-  filter: none;
-}
-
-creafond {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-creation) 70%, black);
-}
-
-creafondf {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #1b1b1b;
-  background: var(--groupe-creation);
-}
-
-creaetiq {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-creation) 70%, black);
-}
-
-creaetiqf {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #1b1b1b;
-  background: var(--groupe-creation);
-}
-
-creasurl {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--textColor);
-  padding: 0 2px;
-  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-creation) 55%, transparent);
-}
-
-/* ---------- production ---------- */
-
-prod {
-  color: var(--groupe-production);
-}
-
-prodgras {
-  color: var(--groupe-production);
-  font-weight: 700;
-}
-
-prodital {
-  color: var(--groupe-production);
-  font-style: italic;
-}
-
-prodtitre {
-  color: var(--groupe-production);
-  display: block;
-  margin: 10px 0 4px;
-  font-family: var(--fontTitle);
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-prodsous {
-  color: var(--groupe-production);
-  display: block;
-  margin: 0 0 10px;
-  font-family: var(--font);
-  font-size: 10px;
-  line-height: 1.6;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-prodflou {
-  color: var(--groupe-production);
-  filter: blur(4px);
-  transition: filter .3s;
-  cursor: help;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-prodflou:hover,
-prodflou:active,
-prodflou:focus {
-  filter: none;
-}
-
-prodfond {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-production) 70%, black);
-}
-
-prodfondf {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #1b1b1b;
-  background: var(--groupe-production);
-}
-
-prodetiq {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-production) 70%, black);
-}
-
-prodetiqf {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #1b1b1b;
-  background: var(--groupe-production);
-}
-
-prodsurl {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--textColor);
-  padding: 0 2px;
-  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-production) 55%, transparent);
-}
-
-/* ---------- administration ---------- */
-
-admin {
-  color: var(--groupe-administration);
-}
-
-admingras {
-  color: var(--groupe-administration);
-  font-weight: 700;
-}
-
-adminital {
-  color: var(--groupe-administration);
-  font-style: italic;
-}
-
-admintitre {
-  color: var(--groupe-administration);
-  display: block;
-  margin: 10px 0 4px;
-  font-family: var(--fontTitle);
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-adminsous {
-  color: var(--groupe-administration);
-  display: block;
-  margin: 0 0 10px;
-  font-family: var(--font);
-  font-size: 10px;
-  line-height: 1.6;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-adminflou {
-  color: var(--groupe-administration);
-  filter: blur(4px);
-  transition: filter .3s;
-  cursor: help;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-adminflou:hover,
-adminflou:active,
-adminflou:focus {
-  filter: none;
-}
-
-adminfond {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-administration) 70%, black);
-}
-
-adminfondf {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #1b1b1b;
-  background: var(--groupe-administration);
-}
-
-adminetiq {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-administration) 70%, black);
-}
-
-adminetiqf {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #1b1b1b;
-  background: var(--groupe-administration);
-}
-
-adminsurl {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--textColor);
-  padding: 0 2px;
-  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-administration) 55%, transparent);
-}
-
-/* ---------- artisans ---------- */
-
-arti {
-  color: var(--groupe-artisans);
-}
-
-artigras {
-  color: var(--groupe-artisans);
-  font-weight: 700;
-}
-
-artiital {
-  color: var(--groupe-artisans);
-  font-style: italic;
-}
-
-artititre {
-  color: var(--groupe-artisans);
-  display: block;
-  margin: 10px 0 4px;
-  font-family: var(--fontTitle);
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-artisous {
-  color: var(--groupe-artisans);
-  display: block;
-  margin: 0 0 10px;
-  font-family: var(--font);
-  font-size: 10px;
-  line-height: 1.6;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-artiflou {
-  color: var(--groupe-artisans);
-  filter: blur(4px);
-  transition: filter .3s;
-  cursor: help;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-artiflou:hover,
-artiflou:active,
-artiflou:focus {
-  filter: none;
-}
-
-artifond {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-artisans) 70%, black);
-}
-
-artifondf {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #1b1b1b;
-  background: var(--groupe-artisans);
-}
-
-artietiq {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-artisans) 70%, black);
-}
-
-artietiqf {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #1b1b1b;
-  background: var(--groupe-artisans);
-}
-
-artisurl {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--textColor);
-  padding: 0 2px;
-  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-artisans) 55%, transparent);
-}
-
-/* ---------- new yorkers ---------- */
-
-ny {
-  color: var(--groupe-newyorkers);
-}
-
-nygras {
-  color: var(--groupe-newyorkers);
-  font-weight: 700;
-}
-
-nyital {
-  color: var(--groupe-newyorkers);
-  font-style: italic;
-}
-
-nytitre {
-  color: var(--groupe-newyorkers);
-  display: block;
-  margin: 10px 0 4px;
-  font-family: var(--fontTitle);
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-nysous {
-  color: var(--groupe-newyorkers);
-  display: block;
-  margin: 0 0 10px;
-  font-family: var(--font);
-  font-size: 10px;
-  line-height: 1.6;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-nyflou {
-  color: var(--groupe-newyorkers);
-  filter: blur(4px);
-  transition: filter .3s;
-  cursor: help;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-nyflou:hover,
-nyflou:active,
-nyflou:focus {
-  filter: none;
-}
-
-nyfond {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-newyorkers) 70%, black);
-}
-
-nyfondf {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #1b1b1b;
-  background: var(--groupe-newyorkers);
-}
-
-nyetiq {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-newyorkers) 70%, black);
-}
-
-nyetiqf {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #1b1b1b;
-  background: var(--groupe-newyorkers);
-}
-
-nysurl {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--textColor);
-  padding: 0 2px;
-  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-newyorkers) 55%, transparent);
-}
-
-/* ---------- touristes ---------- */
-
-tour {
-  color: var(--groupe-touristes);
-}
-
-tourgras {
-  color: var(--groupe-touristes);
-  font-weight: 700;
-}
-
-tourital {
-  color: var(--groupe-touristes);
-  font-style: italic;
-}
-
-tourtitre {
-  color: var(--groupe-touristes);
-  display: block;
-  margin: 10px 0 4px;
-  font-family: var(--fontTitle);
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-toursous {
-  color: var(--groupe-touristes);
-  display: block;
-  margin: 0 0 10px;
-  font-family: var(--font);
-  font-size: 10px;
-  line-height: 1.6;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-tourflou {
-  color: var(--groupe-touristes);
-  filter: blur(4px);
-  transition: filter .3s;
-  cursor: help;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-tourflou:hover,
-tourflou:active,
-tourflou:focus {
-  filter: none;
-}
-
-tourfond {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-touristes) 70%, black);
-}
-
-tourfondf {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #1b1b1b;
-  background: var(--groupe-touristes);
-}
-
-touretiq {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-touristes) 70%, black);
-}
-
-touretiqf {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #1b1b1b;
-  background: var(--groupe-touristes);
-}
-
-toursurl {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--textColor);
-  padding: 0 2px;
-  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-touristes) 55%, transparent);
-}
-
-/* ---------- sans groupe ---------- */
-
-aucun {
-  color: var(--groupe-aucun);
-}
-
-aucungras {
-  color: var(--groupe-aucun);
-  font-weight: 700;
-}
-
-aucunital {
-  color: var(--groupe-aucun);
-  font-style: italic;
-}
-
-aucuntitre {
-  color: var(--groupe-aucun);
-  display: block;
-  margin: 10px 0 4px;
-  font-family: var(--fontTitle);
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-aucunsous {
-  color: var(--groupe-aucun);
-  display: block;
-  margin: 0 0 10px;
-  font-family: var(--font);
-  font-size: 10px;
-  line-height: 1.6;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-aucunflou {
-  color: var(--groupe-aucun);
-  filter: blur(4px);
-  transition: filter .3s;
-  cursor: help;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-aucunflou:hover,
-aucunflou:active,
-aucunflou:focus {
-  filter: none;
-}
-
-aucunfond {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-aucun) 70%, black);
-}
-
-aucunfondf {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #1b1b1b;
-  background: var(--groupe-aucun);
-}
-
-aucunetiq {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #ececec;
-  background: color-mix(in srgb, var(--groupe-aucun) 70%, black);
-}
-
-aucunetiqf {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #1b1b1b;
-  background: var(--groupe-aucun);
-}
-
-aucunsurl {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--textColor);
-  padding: 0 2px;
-  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--groupe-aucun) 55%, transparent);
-}
-
-/* ---------- blanc ---------- */
-
-blanc {
-  color: #fff;
-}
-
-blancgras {
-  color: #fff;
-  font-weight: 700;
-}
-
-blancital {
-  color: #fff;
-  font-style: italic;
-}
-
-blanctitre {
-  color: #fff;
-  display: block;
-  margin: 10px 0 4px;
-  font-family: var(--fontTitle);
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-blancsous {
-  color: #fff;
-  display: block;
-  margin: 0 0 10px;
-  font-family: var(--font);
-  font-size: 10px;
-  line-height: 1.6;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-blancflou {
-  color: #fff;
-  filter: blur(4px);
-  transition: filter .3s;
-  cursor: help;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-blancflou:hover,
-blancflou:active,
-blancflou:focus {
-  filter: none;
-}
-
-blancfond {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #ececec;
-  background: color-mix(in srgb, #fff 70%, black);
-}
-
-blancfondf {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #1b1b1b;
-  background: #fff;
-}
-
-blancetiq {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #ececec;
-  background: color-mix(in srgb, #fff 70%, black);
-}
-
-blancetiqf {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #1b1b1b;
-  background: #fff;
-}
-
-blancsurl {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--textColor);
-  padding: 0 2px;
-  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, #fff 55%, transparent);
-}
-
-/* ---------- noir ---------- */
-
-noir {
-  color: #000;
-}
-
-noirgras {
-  color: #000;
-  font-weight: 700;
-}
-
-noirital {
-  color: #000;
-  font-style: italic;
-}
-
-noirtitre {
-  color: #000;
-  display: block;
-  margin: 10px 0 4px;
-  font-family: var(--fontTitle);
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-noirsous {
-  color: #000;
-  display: block;
-  margin: 0 0 10px;
-  font-family: var(--font);
-  font-size: 10px;
-  line-height: 1.6;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-noirflou {
-  color: #000;
-  filter: blur(4px);
-  transition: filter .3s;
-  cursor: help;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-noirflou:hover,
-noirflou:active,
-noirflou:focus {
-  filter: none;
-}
-
-noirfond {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #ececec;
-  background: color-mix(in srgb, #000 70%, black);
-}
-
-noirfondf {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #1b1b1b;
-  background: #000;
-}
-
-noiretiq {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #ececec;
-  background: color-mix(in srgb, #000 70%, black);
-}
-
-noiretiqf {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #1b1b1b;
-  background: #000;
-}
-
-noirsurl {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--textColor);
-  padding: 0 2px;
-  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, #000 55%, transparent);
-}
-
-/* ---------- texte ---------- */
-
-texte {
-  color: var(--textColorAccent);
-}
-
-textegras {
-  color: var(--textColorAccent);
-  font-weight: 700;
-}
-
-texteital {
-  color: var(--textColorAccent);
-  font-style: italic;
-}
-
-textetitre {
-  color: var(--textColorAccent);
-  display: block;
-  margin: 10px 0 4px;
-  font-family: var(--fontTitle);
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-textesous {
-  color: var(--textColorAccent);
-  display: block;
-  margin: 0 0 10px;
-  font-family: var(--font);
-  font-size: 10px;
-  line-height: 1.6;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-texteflou {
-  color: var(--textColorAccent);
-  filter: blur(4px);
-  transition: filter .3s;
-  cursor: help;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-texteflou:hover,
-texteflou:active,
-texteflou:focus {
-  filter: none;
-}
-
-textefond {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #ececec;
-  background: color-mix(in srgb, var(--textColorAccent) 70%, black);
-}
-
-textefondf {
-  padding: 1px 3px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #1b1b1b;
-  background: var(--textColorAccent);
-}
-
-texteetiq {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #ececec;
-  background: color-mix(in srgb, var(--textColorAccent) 70%, black);
-}
-
-texteetiqf {
-  padding: 1px 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #1b1b1b;
-  background: var(--textColorAccent);
-}
-
-textesurl {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--textColor);
-  padding: 0 2px;
-  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--textColorAccent) 55%, transparent);
+  box-shadow: inset 0 -0.6em 0 color-mix(in srgb, var(--bal) 55%, transparent);
 }
 
 /* ============================================================
