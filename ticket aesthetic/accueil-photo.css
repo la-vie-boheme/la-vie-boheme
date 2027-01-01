@@ -26,3 +26,8 @@
   background-image: url("https://www.aht.li/4004306/night_mode.jpg");
   opacity: .28;
 }
+
+/* la photo garde la même taille quand la page grandit ou rétrécit (onglets, « tout afficher »…) : elle suit l'écran, pas la hauteur du sujet */
+.lvb-fond {
+  background-attachment: fixed;
+}
