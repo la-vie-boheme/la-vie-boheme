@@ -27,7 +27,9 @@
   opacity: .28;
 }
 
-/* la photo garde la même taille quand la page grandit ou rétrécit (onglets, « tout afficher »…) : elle suit l'écran, pas la hauteur du sujet */
-.lvb-fond {
-  background-attachment: fixed;
+/* dans un sujet, la photo a une hauteur fixe (celle de l'écran) : elle ne change ni de taille ni de luminosité
+   quand le sujet grandit ou rétrécit (onglets, « tout afficher »…) */
+.lvb-sujet .lvb-fond {
+  bottom: auto;
+  height: min(100vh, calc(100% - 16px));
 }
